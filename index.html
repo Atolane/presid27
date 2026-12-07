@@ -439,6 +439,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 @media(max-width:560px){.news{grid-template-columns:minmax(0,1fr);gap:6px}}
 .news h3 a{color:inherit;text-decoration:none}.news h3 a:after{content:' →';color:var(--blue2)}.news h3 a:hover{text-decoration:underline}
 .art{max-width:720px;margin:0 auto}
+.hello p{font-size:16px;line-height:1.55;margin:10px 0}.hello p b{color:var(--blue2)}
 .pmbox{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0 4px;font-size:13px;color:var(--mute);line-height:1.5}
 .pmbox b{display:block;color:var(--ink);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}.pmbox p{margin:4px 0}.pmbox p b{display:inline;text-transform:none;letter-spacing:0;font-size:13px}.pmbox a{color:var(--mute)}
 .sl .pms{display:block;margin-top:8px;font-size:12px;opacity:.8}
@@ -1050,7 +1051,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-privacy]'))ret
   <h3 style="margin-top:16px">Ce que Présid'27 collecte : rien</h3>
   <p>Pas de compte, pas de cookie, pas de publicité, pas de statistiques de visite, pas de traceur. Aucune donnée ne nous est envoyée.</p>
   <h3>Ce qui reste sur ton téléphone</h3>
-  <p>Pour te simplifier la vie, l'appli garde quelques réglages <b>uniquement dans ton navigateur</b> : tes réponses au Match, ton profil « Pour toi », l'onglet ouvert, la story déjà vue et le bandeau d'installation masqué. Personne d'autre n'y a accès, et tu peux tout effacer ici :</p>
+  <p>Pour te simplifier la vie, l'appli garde quelques réglages <b>uniquement dans ton navigateur</b> : tes réponses au Match, ton profil « Pour toi », l'onglet ouvert, la story déjà vue, le message d'accueil déjà lu et le bandeau d'installation masqué. Personne d'autre n'y a accès, et tu peux tout effacer ici :</p>
   <button class="btn" id="wipe">Effacer mes données</button>
   <h3 style="margin-top:18px">Mentions légales</h3>
   <p><b>Éditeur :</b> Présid'27 est édité à titre non professionnel par un particulier, qui a communiqué son identité à l'hébergeur (article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique). Projet indépendant, non partisan, sans publicité ni but commercial, lié à aucun candidat, parti ou média, et sans aucun financement.</p>
@@ -1102,6 +1103,15 @@ if(BLACKOUT){
   if(!TICKER.length&&$('#flash'))$('#flash').style.display='none';
 }
 window.addEventListener('hashchange',route);route();
+/* Message d'accueil, affiché une seule fois (première visite) */
+if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.userAgent)){store.set('p27hello','1');setTimeout(()=>{
+  $('#sheet').innerHTML=`<img src="icon-192.png" alt="" style="width:56px;height:56px;border-radius:14px"><h2 id="mtitle">Bienvenue sur Présid'27</h2>
+  <div class="hello"><p><b>Neutre, promis.</b> Tous les candidats ont le même traitement, aucun camp n'est mis en avant et le site n'est lié à aucun parti. Chaque info renvoie à sa source : tu peux toujours vérifier.</p>
+  <p><b>Une erreur ?</b> Une info fausse, une source pas fiable, un oubli : viens me voir, je corrige.</p>
+  <p class="src">Pas de pub, pas de compte, aucune donnée collectée.</p></div>
+  <div class="acts"><button class="btn" id="hok">C'est parti</button></div>`;
+  $('#modal').classList.add('on');$('#hok').focus();$('#hok').onclick=()=>$('#modal').classList.remove('on');
+},350)}
 /* Swipe gauche/droite pour changer de rubrique, comme Snapchat */
 let sx=null,sy=0;
 document.addEventListener('touchstart',e=>{if($('#modal').classList.contains('on')||$('#sv').classList.contains('on')||e.target.closest('.chips,.deck,.scroll,table,input,select,textarea,.tabbar,#hemi,.flash')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
