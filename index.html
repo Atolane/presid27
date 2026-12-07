@@ -269,6 +269,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .kv div{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:14px}.kv b{display:block;font-size:17px}
 .th{margin:14px 0 0;padding:0;list-style:none}.th li{padding:10px 0;border-top:1px solid var(--line)}.th li b{display:block;font-size:13px;color:var(--mute);text-transform:none}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.disc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--soft);color:var(--ink);text-decoration:none;border:1px solid var(--line)}.disc span{display:flex;flex-direction:column;gap:3px;min-width:0}.disc b{font-size:16px}.disc small{font-size:13px;color:var(--mute)}.disc svg{flex:none;color:var(--blue2)}.disc:hover{border-color:var(--blue2)}
 .btn{min-height:44px;padding:10px 18px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
 .btn.ghost{background:var(--soft);color:var(--ink)}
 @media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr)}}
@@ -521,7 +522,8 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
   <div class="mcard"><h2>Quelles sources</h2>
   <ul><li>Des médias reconnus : AFP, presse nationale et régionale, chaînes parlementaires (LCP, Public Sénat), radios et télés publiques.</li>
   <li>Les instituts de sondage et la Commission des sondages, les sites officiels (gouvernement, service-public.fr) et les sites de campagne pour les programmes.</li>
-  <li>Jamais de réseaux sociaux, de blogs ou de sites anonymes comme seule source. Si une info ne vient que d'une source fragile, on ne la publie pas.</li></ul></div>
+  <li>Jamais de réseaux sociaux, de blogs ou de sites anonymes comme seule source. Si une info ne vient que d'une source fragile, on ne la publie pas.</li>
+  <li>Le bouton « Découvrir » de chaque fiche candidat mène à son article Wikipédia en français, la même source pour tous, pour connaître son parcours en détail. Wikipédia sert à aller plus loin, pas à écrire nos fiches : les infos du site viennent toujours des sources citées dessous.</li></ul></div>
 
   <div class="mcard"><h2>Les sondages</h2>
   <ul><li>On montre les fourchettes de la plus grosse enquête récente, avec sa fiche technique : institut, commanditaire, dates, échantillon, marge d'erreur.</li>
@@ -704,6 +706,17 @@ const C = [
  {id:'asselineau',n:'François Asselineau',p:'UPR',b:'x',x:null,age:69,role:'Président de l\'UPR',st:'Candidat déclaré',poll:null,bio:'Partisan d\'une sortie de l\'UE, de l\'euro et de l\'OTAN.',t:{},s:['te']},
  {id:'branco',n:'Juan Branco',p:'Les Ruches',b:'x',x:null,age:37,role:'Avocat et essayiste',st:'Candidat déclaré',poll:null,bio:'Soutenu par le mouvement des Ruches.',t:{},s:['lcpList']},
 ];
+/* Lien « Découvrir » de chaque candidat : article Wikipédia en français (même source pour tous).
+   Ajouter une ligne pour tout nouveau candidat. Sans article, mettre une autre page fiable : [nom du site, adresse]. */
+const DECOUVRIR = {
+ lepen:'Marine_Le_Pen', melenchon:'Jean-Luc_Mélenchon', lisnard:'David_Lisnard', glucksmann:'Raphaël_Glucksmann',
+ philippe:'Édouard_Philippe', attal:'Gabriel_Attal', retailleau:'Bruno_Retailleau', zemmour:'Éric_Zemmour',
+ villepin:'Dominique_de_Villepin', riner:'Teddy_Riner', tondelier:'Marine_Tondelier', polony:'Natacha_Polony',
+ roussel:'Fabien_Roussel', arthaud:'Nathalie_Arthaud', kazib:'Anasse_Kazib', batho:'Delphine_Batho',
+ cazeneuve:'Bernard_Cazeneuve', bertrand:'Xavier_Bertrand', nda:'Nicolas_Dupont-Aignan', philippot:'Florian_Philippot',
+ asselineau:'François_Asselineau', branco:'Juan_Branco',
+ labib:['LCP','https://lcp.fr/actualites/presidentielle-2027-philippe-poutou-renonce-a-se-presenter-et-se-range-derriere-jean-luc'],
+};
 const MAIN = ['lepen','melenchon','lisnard','glucksmann','philippe','attal','retailleau','zemmour'];
 /* Quiz Match : 30 affirmations, 8 thèmes. th = thème, s = affirmation, c = explication neutre (bouton i),
    p = positions sourcées des candidats (1 d'accord, -1 pas d'accord ; absent = pas de position publique trouvée).
@@ -1000,6 +1013,7 @@ const openC=id=>{
   $('#sheet').innerHTML=`<button class="x" id="mx" aria-label="Fermer">×</button>${av(c,64)}<h2 id="mtitle">${c.n}</h2><div class="src"><span class="dot" style="background:${col(c)}"></span> ${c.p} · ${BLOCS[c.b][0]}</div>
   <div class="kv"><div>Sondages<b>${pollTxt(c)}</b>${c.poll?`<small class="src" style="display:block;margin-top:4px">${pm(c.pk||POLL_DEF,1)}</small>`:''}</div><div>Statut<b style="font-size:14px">${c.st}</b></div><div>${c.age?'Âge':'Fonction'}<b style="font-size:${c.age?17:14}px">${c.age?c.age+' ans':c.role}</b></div></div>
   <p>${c.age?`<b>${c.role}.</b> `:''}${c.bio}${c.prev?` <span class="src">(${c.prev})</span>`:''}</p>
+  ${(()=>{const w=DECOUVRIR[c.id],u=Array.isArray(w)?w[1]:w?'https://fr.wikipedia.org/wiki/'+encodeURIComponent(w):'https://fr.wikipedia.org/w/index.php?search='+encodeURIComponent(c.n),site=Array.isArray(w)?w[0]:'Wikipédia';return `<a class="disc" href="${u}" target="_blank" rel="noopener"><span><b>Découvrir ${c.n}</b><small>${site==='Wikipédia'?'Parcours complet sur Wikipédia, avec ses sources':`Pas encore de page Wikipédia : article de ${site} sur sa candidature`}</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`})()}
   ${th?`<h3 style="margin-top:18px">Ses propositions</h3><ul class="th">${th}</ul>`:'<p class="src">Pas encore de propositions détaillées dans les sources consultées.</p>'}
   <p class="src" style="margin-top:14px">Sources : ${c.s.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a>`).join(' · ')}</p>
   <div class="acts"><button class="btn" id="mcopy">Copier le lien</button>${MAIN.includes(c.id)?`<a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#duel">Comparer</a>`:''}</div>`;

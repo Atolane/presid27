@@ -40,6 +40,7 @@ Tous les textes respectent le contraste WCAG AA (4,5:1, ou 3:1 pour les gros tit
 
 - **Oui** : AFP (y compris reprise intégrale par un autre site, en le signalant), presse nationale et régionale (Le Monde, Le Figaro, Libération, Les Echos, Le Parisien, Ouest-France…), LCP, Public Sénat, franceinfo, France 24, RFI, Euronews, radios et télés nationales, Toute l'Europe, Acteurs publics, L'Express, instituts de sondage, Commission des sondages, sites officiels (gouvernement, service-public.fr, Conseil constitutionnel), sites de campagne officiels pour les programmes.
 - **Non** comme source : réseaux sociaux, blogs, Wikipédia, agrégateurs de contenus, sites anonymes ou peu connus (Cryptoast, Touch Actu, Le Tribunal du Net, Quartz FR…). Si une info ne vient que d'une source fragile, on ne la publie pas.
+- **Exception « Découvrir »** : chaque fiche candidat a un bouton « Découvrir » vers son article Wikipédia en français (constante `DECOUVRIR`, juste après `C`). C'est un lien pour aller plus loin, pas une source des fiches. Pour un nouveau candidat, ajouter une ligne dans `DECOUVRIR` (titre exact de l'article) ; sans article Wikipédia, mettre `['Nom du média', 'adresse']` vers un article fiable sur sa candidature. Sans ligne, le bouton lance une recherche Wikipédia.
 - La page `#methode` (« Notre méthode ») explique ces règles au public : la garder à jour si elles changent.
 
 ## Règles légales sur les sondages (à respecter à chaque mise à jour)
