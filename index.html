@@ -46,6 +46,8 @@
    PICTURE: compte à rebours géant + hémicycle des candidats dimensionné par les sondages.
    COLOUR and TYPE: bleu électrique dominant, blanc papier, rouge Marianne en accent ; Archivo large très gras + Inter.
    LAYOUT: une vue par onglet, nav du bas sur mobile, cartes en grille fluide, contenu max 1180px. */
+/* Pas de zoom au double appui (le zoom à deux doigts reste possible) */
+*{touch-action:manipulation}
 :root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#090b26);--ink:light-dark(#0e1033,#eef0ff);--mute:light-dark(#555a80,#a3a8d6);--card:light-dark(#ffffff,#13163d);--line:light-dark(#e1e3f2,#262a5c);--blue:#2b35ff;--blue2:light-dark(#2b35ff,#7f88ff);--red:#ff3d55;--soft:light-dark(#eceeff,#1b1f52)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
