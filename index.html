@@ -439,7 +439,16 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 @media(max-width:560px){.news{grid-template-columns:minmax(0,1fr);gap:6px}}
 .news h3 a{color:inherit;text-decoration:none}.news h3 a:after{content:' →';color:var(--blue2)}.news h3 a:hover{text-decoration:underline}
 .art{max-width:720px;margin:0 auto}
-.hello p{font-size:16px;line-height:1.55;margin:10px 0}.hello p b{color:var(--blue2)}
+.hello{max-width:460px;margin:0 auto}
+.hello .hh{display:flex;align-items:center;gap:12px;margin:2px 0 14px}.hello .hh img{width:48px;height:48px;border-radius:13px;flex:none}
+.hello .hh h2{font-size:22px;margin:0;line-height:1.1}.hello .hh span{font-size:14px;color:var(--mute)}
+.hello ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hello li{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.45}
+.hello li b{display:block;font-size:15px;margin-bottom:2px}
+.hello .hi{flex:none;width:32px;height:32px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center}.hello .hi svg{width:17px;height:17px}
+.hello li:nth-child(2) .hi{background:#5a45c8}.hello li:nth-child(3) .hi{background:var(--red)}
+.hello #hok{width:100%;margin-top:14px;justify-content:center}
+.hello .hf{text-align:center;font-size:12.5px;color:var(--mute);margin:10px 0 0}
 .pmbox{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0 4px;font-size:13px;color:var(--mute);line-height:1.5}
 .pmbox b{display:block;color:var(--ink);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}.pmbox p{margin:4px 0}.pmbox p b{display:inline;text-transform:none;letter-spacing:0;font-size:13px}.pmbox a{color:var(--mute)}
 .sl .pms{display:block;margin-top:8px;font-size:12px;opacity:.8}
@@ -1105,11 +1114,7 @@ if(BLACKOUT){
 window.addEventListener('hashchange',route);route();
 /* Message d'accueil, affiché une seule fois (première visite) */
 if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.userAgent)){store.set('p27hello','1');setTimeout(()=>{
-  $('#sheet').innerHTML=`<img src="icon-192.png" alt="" style="width:56px;height:56px;border-radius:14px"><h2 id="mtitle">Bienvenue sur Présid'27</h2>
-  <div class="hello"><p><b>À quoi ça sert ?</b> Suivre la présidentielle 2027 sans y passer des heures. Chaque jour, l'essentiel des actus en 30 secondes, les sondages expliqués simplement, les propositions de chaque candidat et ce qu'elles changent pour toi. Avec le Match, tu découvres de qui tu es le plus proche.</p><p><b>Neutre, promis.</b> Tous les candidats ont le même traitement, aucun camp n'est mis en avant et le site n'est lié à aucun parti. Chaque info renvoie à sa source : tu peux toujours vérifier.</p>
-  <p><b>Une erreur ?</b> Une info fausse, une source pas fiable, un oubli : viens me voir, je corrige.</p>
-  <p class="src">Pas de pub, pas de compte, aucune donnée collectée.</p></div>
-  <div class="acts"><button class="btn" id="hok">C'est parti</button></div>`;
+  $('#sheet').innerHTML=`<div class="hello"><div class="hh"><img src="icon-192.png" alt=""><div><h2 id="mtitle">Bienvenue sur Présid'27</h2><span>La présidentielle 2027, simplement.</span></div></div><ul><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>À quoi ça sert</b>L'essentiel de la campagne en 30 secondes par jour : actus, sondages expliqués, propositions des candidats et ce qu'elles changent pour toi. Le Match te dit de qui tu es proche.</div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><div><b>Neutre, promis</b>Même traitement pour tous les candidats, aucun parti derrière. Chaque info renvoie à sa source.</div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5v.01"/></svg></span><div><b>Une erreur ?</b>Une info fausse, une source pas fiable, un oubli : viens me voir, je corrige.</div></li></ul><button class="btn" id="hok">C'est parti</button><p class="hf">Sans pub · sans compte · aucune donnée collectée</p></div>`;
   $('#modal').classList.add('on');$('#hok').focus();$('#hok').onclick=()=>$('#modal').classList.remove('on');
 },350)}
 /* Swipe gauche/droite pour changer de rubrique, comme Snapchat */
