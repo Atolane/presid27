@@ -7,6 +7,11 @@
 <meta name="description" content="Suivre la présidentielle française 2027 : candidats, positions, sondages, actus, quiz Match et agenda.">
 <meta name="theme-color" content="#2b35ff">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Présid'27">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b35ff'/%3E%3Crect x='14' y='30' width='36' height='22' rx='4' fill='%23fff'/%3E%3Crect x='22' y='12' width='20' height='24' rx='3' fill='%23ff3d55'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap">
@@ -115,6 +120,17 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .tapl,.tapr{position:absolute;top:70px;bottom:0;z-index:2;background:transparent;border:0;cursor:pointer}.tapl{left:0;width:32%}.tapr{right:0;width:68%}
 </style>
 <section class="view" id="v-brief" aria-label="Brief">
+  <style>
+  .inst{display:none;align-items:center;gap:12px;margin-bottom:14px;padding:12px 14px;border-radius:20px;background:var(--ink);color:var(--bg)}
+  .inst.on{display:flex}
+  .inst img{width:46px;height:46px;border-radius:12px;flex:none}
+  .inst b{display:block;font-size:16px}.inst small{display:block;font-size:13px;opacity:.8;line-height:1.35}
+  .inst .btn{flex:none;background:var(--red);padding:10px 14px}
+  .inst .x2{flex:none;width:36px;height:36px;border:0;background:transparent;color:inherit;font-size:22px;cursor:pointer;opacity:.7}
+  .guide ol{padding-left:22px;margin:12px 0}.guide li{margin:8px 0}
+  .guide .ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--soft);vertical-align:middle;margin:0 2px}
+  </style>
+  <div class="inst" id="inst" role="region" aria-label="Installer l'appli"><img src="icon-192.png" alt=""><span style="flex:1"><b>Installe l'appli</b><small id="insttxt">Sur ton écran d'accueil, gratuit.</small></span><button class="btn" id="instbtn">Installer</button><button class="x2" id="instx" aria-label="Masquer">×</button></div>
   <button class="storyrow" id="storyopen" aria-label="Voir la story du jour"><span class="ring" id="ring"><span>Story</span></span><span><b>Story du jour</b><small id="storysub">Le point présidentielle en 30 secondes</small></span></button>
   <div class="hero">
     <div class="count">
@@ -824,6 +840,32 @@ const draw=()=>{
 };
 draw();
 $('#profils').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;prof=b.dataset.p;store.set('p27prof',prof);draw()});
+}
+
+/* ======================= INSTALLATION (PWA) ======================= */
+{
+const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const inapp=/Instagram|FBAN|FBAV|Snapchat|TikTok|musical_ly|Twitter|LinkedInApp/i.test(ua);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const framed=window.self!==window.top;
+let deferred=null;
+const box=$('#inst');
+const show=()=>{if(standalone||framed||store.get('p27inst',0)>Date.now())return;box.classList.add('on')};
+if(inapp)$('#insttxt').textContent="Ouvre d'abord ce lien dans Safari ou Chrome pour pouvoir l'installer.";
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show()});
+window.addEventListener('appinstalled',()=>{box.classList.remove('on');toast('Appli installée !')});
+if(ios||inapp)show(); else setTimeout(()=>{if(!deferred)show()},2500);
+$('#instx').onclick=()=>{box.classList.remove('on');store.set('p27inst',Date.now()+14*864e5)};
+$('#instbtn').onclick=async()=>{
+  if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;return}
+  const share='<span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><rect x="4" y="11" width="16" height="10" rx="2"/></svg></span>';
+  const steps=inapp?`<p>Tu es dans le navigateur intégré d'une appli (Insta, Snap, TikTok…), qui ne permet pas d'installer.</p><ol><li>Touche le menu <b>⋯</b> en haut à droite.</li><li>Choisis <b>« Ouvrir dans le navigateur »</b> (Safari ou Chrome).</li><li>Reviens sur cette page et touche <b>Installer</b>.</li></ol>`
+   :ios?`<ol><li>Touche le bouton <b>Partager</b> ${share} en bas de Safari (ou en haut à droite dans Chrome).</li><li>Fais défiler et choisis <b>« Sur l'écran d'accueil »</b>.</li><li>Touche <b>Ajouter</b>. L'icône Présid'27 apparaît avec tes autres applis.</li></ol>`
+   :`<ol><li>Ouvre le menu du navigateur (<b>⋮</b> dans Chrome, en haut à droite).</li><li>Choisis <b>« Installer l'application »</b> ou <b>« Ajouter à l'écran d'accueil »</b>.</li><li>Confirme. L'icône Présid'27 apparaît avec tes autres applis.</li></ol>`;
+  $('#sheet').innerHTML=`<button class="x" id="mx" aria-label="Fermer">×</button><img src="icon-192.png" alt="" style="width:64px;height:64px;border-radius:16px"><h2 id="mtitle">Installer Présid'27</h2><div class="guide">${steps}<p class="src">C'est gratuit, sans compte et sans store. L'appli se met à jour toute seule chaque matin.</p></div>`;
+  $('#modal').classList.add('on');$('#mx').onclick=()=>$('#modal').classList.remove('on');
+};
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!framed){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 
 /* ======================= ROUTAGE ======================= */

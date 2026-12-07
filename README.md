@@ -27,7 +27,14 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18
 2. Branche `main`, dossier `/ (root)` → *Save*
 3. L'appli est en ligne à `https://<ton-pseudo>.github.io/<nom-du-repo>/` en une minute environ.
 
-Sur mobile, « Ajouter à l'écran d'accueil » l'installe comme une appli.
+## Installer l'appli sur son téléphone
+
+Pas de store : Présid'27 est une appli web installable (PWA).
+- **Android / Chrome** : bouton « Installer » sur la page d'accueil de l'appli (ou menu ⋮ → « Installer l'application »).
+- **iPhone** : bouton « Installer » qui montre la marche à suivre (Partager → « Sur l'écran d'accueil »).
+- Depuis Insta, Snap ou TikTok : ouvrir d'abord le lien dans Safari ou Chrome.
+
+L'appli installée s'ouvre en plein écran, se met à jour toute seule et garde la dernière version consultée pour fonctionner hors connexion (`sw.js`).
 
 ## Mettre à jour les données
 
