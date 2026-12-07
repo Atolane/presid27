@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Présid'27 · Présidentielle 2027</title>
 <meta name="description" content="Suivre la présidentielle française 2027 : candidats, positions, sondages, actus, quiz Match et agenda.">
 <meta name="theme-color" content="#2b35ff">
@@ -20,7 +20,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;font-stretch:118%;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4.4vw,44px);font-weight:900}h3{font-size:19px;font-weight:800}
 a{color:var(--blue2)}button{font:inherit;color:inherit}
@@ -42,23 +42,23 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:62px}
 .logo{display:flex;align-items:center;gap:10px;font:900 21px/1 Archivo,sans-serif;font-stretch:120%;text-decoration:none;color:var(--ink)}
 .logo svg{width:32px;height:32px}
 .ptitle{font:800 15px/1 Inter;color:var(--mute);padding-left:12px;border-left:1px solid var(--line)}
 .jtop{font:800 14px/1 Inter;background:var(--red);color:#fff;padding:7px 10px;border-radius:999px;white-space:nowrap;margin-left:auto}
-.tabbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;width:min(560px,calc(100% - 16px));display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;padding:6px;border-radius:26px;background:color-mix(in srgb,#090b26 90%,transparent);backdrop-filter:blur(16px);box-shadow:0 12px 34px -12px rgba(5,6,30,.55)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;height:calc(72px + env(safe-area-inset-bottom));padding:0 max(8px,calc((100% - 640px)/2)) env(safe-area-inset-bottom);background:#090b26;border-top:1px solid #262a5c}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:18px;text-decoration:none;color:#9ca2d8;font:600 10.5px/1 Inter;transition:color .2s,transform .2s}
 .tabbar a svg{width:24px;height:24px}
 .tabbar a[aria-current=page]{color:#fff}.tabbar a[aria-current=page] svg{transform:scale(1.12)}
 .tabbar a[aria-current=page]::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);margin-top:1px}
 .tabbar a:not([aria-current=page])::after{content:"";width:5px;height:5px;margin-top:1px}
-.tabbar .cta{margin-top:-26px}
-.tabbar .cta span{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;border:4px solid var(--bg);box-shadow:0 8px 20px -6px rgba(43,53,255,.7)}
-.tabbar .cta[aria-current=page] span{background:var(--red);box-shadow:0 8px 20px -6px rgba(255,61,85,.7)}
+.tabbar .cta{padding:0}
+.tabbar .cta span{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;box-shadow:0 8px 20px -6px rgba(43,53,255,.7)}
+.tabbar a.cta::after{display:none}.tabbar .cta[aria-current=page] span{background:var(--red);box-shadow:0 8px 20px -6px rgba(255,61,85,.7)}
 .tabbar .cta svg{width:28px;height:28px}
-@media(max-width:430px){.tabbar a{font-size:9.5px;letter-spacing:-.01em}}@media(max-width:380px){.tabbar a{font-size:9px}.tabbar a svg{width:22px;height:22px}.tabbar .cta span{width:56px;height:56px}}
+@media(max-width:430px){.tabbar a{font-size:9.5px;letter-spacing:-.01em}}@media(max-width:380px){.tabbar a{font-size:9px}.tabbar a svg{width:22px;height:22px}.tabbar .cta span{width:50px;height:50px}}
 </style>
 <header class="top"><div class="wrap">
   <a class="logo" href="#brief" aria-label="Présid'27 accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2b35ff"/><rect x="14" y="30" width="36" height="22" rx="4" fill="#fff"/><rect x="22" y="12" width="20" height="24" rx="3" fill="#ff3d55"/><rect x="18" y="28" width="28" height="4" rx="2" fill="#0e1033"/></svg>Présid'27</a>
@@ -335,7 +335,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="sheet" id="sheet"></div></div>
-<div id="toast" role="status" style="position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60"></div>
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60"></div>
 
 
 <script>
