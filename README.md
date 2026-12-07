@@ -47,6 +47,7 @@ Tout est dans `index.html`, dans le bloc `DONNÉES (à mettre à jour)` en haut 
 - `NEWS` : le fil d'actus (date, rubrique, titre, résumé, pourquoi c'est important, sources)
 - `AGENDA`, `AGG` (agrégateurs), `DUELS` (seconds tours), `MOOD` (chiffres d'opinion)
 - `Q` : les affirmations du quiz Match et la position de chaque candidat (`1` d'accord, `-1` contre, absent = pas de position publique)
+- `TICKER` : le bandeau « Flash » qui défile en haut du Brief (4 à 6 titres courts : rubrique, titre, lien)
 - `STORY` : la story du jour (date `d` et 4 à 6 écrans `slides` : `k` sur-titre, `h` titre, `t` texte, `bg` couleur, `go` lien optionnel)
 - `PROFILS` : « Ce que ça change pour toi », les mesures de chaque candidat par profil (lycéen, étudiant, jeune actif ; la retraite reprend le thème Retraites)
 

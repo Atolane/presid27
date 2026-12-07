@@ -148,7 +148,22 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .shead button{margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:28px;cursor:pointer}
 .tapl,.tapr{position:absolute;top:70px;bottom:0;z-index:2;background:transparent;border:0;cursor:pointer}.tapl{left:0;width:32%}.tapr{right:0;width:68%}
 </style>
+<style>
+.flash{display:flex;align-items:stretch;margin:0 0 14px;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);min-height:44px}
+.flash .lab{flex:none;display:flex;align-items:center;gap:7px;padding:0 12px;background:var(--red);color:#fff;font:800 13px/1 Inter;white-space:nowrap}
+.flash .lab i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.flash .win{flex:1;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 24px),transparent)}
+.flash .rail{display:flex;width:max-content;height:100%;align-items:center;animation:marq var(--dur,40s) linear infinite}
+.flash:hover .rail,.flash.hold .rail{animation-play-state:paused}
+.flash a{display:inline-flex;align-items:center;gap:10px;padding:0 18px;white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;height:100%}
+.flash a b{color:var(--red);font-weight:800}
+.flash a::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--mute);margin-left:18px}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.flash .win{overflow-x:auto}.flash .rail{animation:none}}
+</style>
 <section class="view" id="v-brief" aria-label="Brief">
+  <div class="flash" id="flash" role="region" aria-label="Les infos importantes du moment"><span class="lab"><i aria-hidden="true"></i>Flash</span><div class="win"><div class="rail" id="rail"></div></div></div>
   <style>
   .inst{display:none;align-items:center;gap:12px;margin-bottom:14px;padding:12px 14px;border-radius:20px;background:var(--ink);color:var(--bg)}
   .inst.on{display:flex}
@@ -620,6 +635,15 @@ const NEWS = [
  {d:'2026-10-11',g:'Campagne',h:'Glucksmann gagne la primaire sociale-démocrate',t:'66,17 % dès le 1er tour, loin devant Olivier Faure (14,46 %).',w:'Il devient le candidat du PS, de Place publique et de leurs alliés.',s:[['RTS','https://www.rts.ch/info/monde/2026/article/presidentielle-2027-en-france-raphael-glucksmann-candidat-de-la-gauche-sociale-democrate-29382642.html']]},
  {d:'2026-07-07',g:'Justice',h:'Marine Le Pen condamnée en appel, mais éligible',t:'Trois ans de prison dont un ferme sous bracelet, peine d\'inéligibilité ramenée à 15 mois fermes, déjà purgés. Elle s\'est pourvue en cassation.',w:'La Cour de cassation doit trancher avant le 1er tour ; une audience sur ses QPC est fixée au 16 décembre.',s:[['Toute l\'Europe','https://www.touteleurope.eu/vie-politique-des-etats-membres/proces-des-assistants-du-rn-marine-le-pen-condamnee-en-appel-mais-eligible-a-l-election-presidentielle-2027/'],['Le Club des juristes','https://www.leclubdesjuristes.com/droit/affaire-des-assistants-parlementaires-du-fn-la-defense-de-marine-le-pen-devoile-ses-arguments-a-la-cour-de-cassation-18085/']]},
 ];
+/* Bandeau défilant : 4 à 6 titres courts (moins de 90 caractères), les plus importants du moment */
+const TICKER = [
+ ['Jeunesse',"Lecornu annonce 2 Md€, 100 000 boursiers et 60 000 places en plus dans le supérieur",'#actus'],
+ ['Sondage',"Harris : Lisnard (16 %) à un point de Mélenchon (17 %), Le Pen toujours en tête",'#sondages'],
+ ['Budget',"Vote du Sénat ce mercredi sur le budget 2027, le 49.3 se rapproche",'#actus'],
+ ['Gauche',"Les adhérents écologistes votent du 10 au 13 décembre sur un ralliement à Mélenchon",'#candidats'],
+ ['Justice',"Pourvoi de Marine Le Pen : audience sur ses QPC le 16 décembre à la Cour de cassation",'#voter'],
+ ['Parcoursup',"Les formations 2027 sont consultables dès le 17 décembre, vœux du 18 janvier au 11 mars",'#voter'],
+];
 const STORY = {d:'2026-12-07', slides:[
  {k:"Lundi 7 décembre",h:"J-132 avant le 1er tour",t:"Ton point présidentielle en 30 secondes. Tape à droite pour avancer, à gauche pour revenir.",bg:'#2b35ff'},
  {k:"Jeunesse",h:"2 milliards pour les lycéens et étudiants",t:"Lecornu annonce 100 000 boursiers de plus, 60 000 places dans le supérieur, des classes de seconde à 28 et un Parcoursup qui devra expliquer ses refus avant d'être remplacé en 2028. Le mouvement réclamait 250 000 places : réponse des syndicats attendue.",bg:'#ff3d55',go:'#actus'},
@@ -684,6 +708,9 @@ $('#jtop').textContent='J-'+days; $('#jbig').textContent='J-'+days;
 {const T=new Date(2027,3,18,8,0,0),p2=n=>String(n).padStart(2,'0');const tick=()=>{let d=Math.max(0,T-new Date());const D=Math.floor(d/864e5);d-=D*864e5;const H=Math.floor(d/36e5);d-=H*36e5;const M=Math.floor(d/6e4);const S=Math.floor((d-M*6e4)/1e3);$('#td').textContent=D;$('#th').textContent=p2(H);$('#tm').textContent=p2(M);$('#ts').textContent=p2(S)};tick();setInterval(tick,1000);}
 const countUp=root=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.querySelectorAll('[data-cu]').forEach(el=>{const raw=el.dataset.cu,m=raw.match(/(\d+(?:,\d+)?)/);if(!m)return;const target=parseFloat(m[1].replace(',','.')),dec=m[1].includes(',')?1:0,t0=performance.now(),dur=900;const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=raw.replace(m[1],(target*e).toFixed(dec).replace('.',','));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})};
 $('#tldr').innerHTML=TLDR.map(([b,t,k])=>`<div class="card"><b data-cu="${k==='days'?'J-'+days:b}">${k==='days'?'J-'+days:b}</b>${t}</div>`).join('');
+{const items=TICKER.map(([k,t,go])=>`<a href="${go}"><b>${k}</b>${t}</a>`).join('');$('#rail').innerHTML=items+items.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
+ const rail=$('#rail');requestAnimationFrame(()=>{rail.style.setProperty('--dur',Math.max(25,rail.scrollWidth/2/55)+'s')});
+ const fl=$('#flash');fl.addEventListener('touchstart',()=>fl.classList.add('hold'),{passive:true});fl.addEventListener('touchend',()=>setTimeout(()=>fl.classList.remove('hold'),1200),{passive:true});}
 const nextI = AGENDA.findIndex(a=>ld(a[0])>=today);
 $('#agenda').innerHTML=AGENDA.map((a,i)=>`<li class="${ld(a[0])<today?'past':''}${i===nextI?' next':''}"><time>${a[1]}</time><div>${a[2]}<div class="k">${a[3]}${i===nextI?' · prochaine étape':''}</div></div></li>`).join('');
 $('#gloss').innerHTML=GLOSS.map(([t,d])=>`<div class="card"><dt>${t}</dt><dd>${d}</dd></div>`).join('');
@@ -942,7 +969,7 @@ $('#nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)retur
 window.addEventListener('hashchange',route);route();
 /* Swipe gauche/droite pour changer de rubrique, comme Snapchat */
 let sx=null,sy=0;
-document.addEventListener('touchstart',e=>{if($('#modal').classList.contains('on')||$('#sv').classList.contains('on')||e.target.closest('.chips,.deck,.scroll,table,input,select,textarea,.tabbar,#hemi')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchstart',e=>{if($('#modal').classList.contains('on')||$('#sv').classList.contains('on')||e.target.closest('.chips,.deck,.scroll,table,input,select,textarea,.tabbar,#hemi,.flash')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.6)return;const cur=VIEWS.findIndex(v=>$('#v-'+v).classList.contains('on'));const nx=cur+(dx<0?1:-1);if(nx>=0&&nx<VIEWS.length)location.hash=VIEWS[nx]},{passive:true});
 }
 </script>
