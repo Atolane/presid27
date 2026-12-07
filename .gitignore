@@ -1,3 +1,4 @@
 *.png
 !icon-*.png
 !apple-touch-icon.png
+!og.png

@@ -5,7 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Présid'27 · Présidentielle 2027</title>
 <link rel="canonical" href="https://presid27.fr/">
-<meta name="description" content="Suivre la présidentielle française 2027 : candidats, positions, sondages, actus, quiz Match et agenda.">
+<meta name="description" content="Suis la présidentielle 2027 en 30 secondes : sondages, candidats, positions, actus du jour et quiz Match pour savoir de qui tu es proche. Gratuit, neutre, sans pub.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Présid'27">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://presid27.fr/">
+<meta property="og:title" content="Présid'27 · La présidentielle 2027 en 30 secondes">
+<meta property="og:description" content="Sondages, candidats, actus du jour et quiz Match pour savoir de qui tu es proche. Neutre, sourcé, sans pub.">
+<meta property="og:image" content="https://presid27.fr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Présid'27 : la présidentielle 2027 en 30 secondes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Présid'27 · La présidentielle 2027 en 30 secondes">
+<meta name="twitter:description" content="Sondages, candidats, actus du jour et quiz Match. Neutre, sourcé, sans pub.">
+<meta name="twitter:image" content="https://presid27.fr/og.png">
 <meta name="theme-color" content="#2b35ff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,8 +28,18 @@
 <meta name="apple-mobile-web-app-title" content="Présid'27">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b35ff'/%3E%3Crect x='14' y='30' width='36' height='22' rx='4' fill='%23fff'/%3E%3Crect x='22' y='12' width='20' height='24' rx='3' fill='%23ff3d55'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/archivo-black.woff" as="font" type="font/woff" crossorigin>
+<style>
+/* Polices hébergées avec l'appli (aucune connexion à Google). Inter et Archivo Black, licence SIL OFL 1.1 : voir fonts/. */
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff) format("woff")}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff) format("woff")}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff) format("woff")}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-700.woff) format("woff")}
+@font-face{font-family:Inter;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/inter-800.woff) format("woff")}
+@font-face{font-family:Inter;font-style:normal;font-weight:900;font-display:swap;src:url(fonts/inter-900.woff) format("woff")}
+@font-face{font-family:Archivo;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/archivo-black.woff) format("woff")}
+</style>
 <style>
 /* VOICE: énergique, clair, neutre — un média d'info pour les 16-30 ans, jamais partisan.
    IDEA: le bulletin de vote et l'hémicycle — chaque écran se lit comme une affiche électorale officielle.
@@ -62,6 +86,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips .chip{flex:none}@media(min-width:821px){.chips{flex-wrap:wrap}}
 .src{font-size:13px;color:var(--mute)}.src a{color:var(--mute)}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.lnk{background:none;border:0;padding:0;color:var(--blue2);text-decoration:underline;font:inherit;cursor:pointer;min-height:auto}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--blue2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -212,7 +237,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
       <div id="nextstep"></div>
     </div>
   </div>
-  <p class="src" style="margin-top:30px">Présid'27 · appli d'info indépendante et non partisane. <span class="updl">Données à jour …</span>, chaque info renvoie à sa source. Classement gauche-droite indicatif, selon l'usage des principaux médias.</p>
+  <p class="src" style="margin-top:30px">Présid'27 · appli d'info indépendante et non partisane. <span class="updl">Données à jour …</span>, chaque info renvoie à sa source. Classement gauche-droite indicatif, selon l'usage des principaux médias. <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
 </section>
 
 <!-- ===================== CANDIDATS ===================== -->
@@ -342,7 +367,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 </style>
 <section class="view" id="v-match" aria-label="Match">
   <h2>Match : de qui es-tu le plus proche ?</h2>
-  <p class="lede">13 affirmations tirées des programmes. Glisse à droite si t'es d'accord, à gauche sinon (ou utilise les boutons, ou les flèches du clavier). Le score ne compte que les sujets sur lesquels chaque candidat a pris position publiquement.</p>
+  <p class="lede">15 affirmations tirées des programmes. Glisse à droite si t'es d'accord, à gauche sinon (ou utilise les boutons, ou les flèches du clavier). Le score ne compte que les sujets sur lesquels chaque candidat a pris position publiquement ; il faut au moins 3 sujets comparables pour être classé.</p>
   <div class="mwrap">
     <div>
       <div class="deck" id="deck"></div>
@@ -443,6 +468,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
     <h2>Le dico de la campagne</h2>
     <p class="lede">Les mots que tu vas entendre partout d'ici avril.</p>
     <dl class="gloss" id="gloss"></dl>
+    <p class="src" style="margin-top:24px">Présid'27 ne collecte aucune donnée personnelle. <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
   </div>
 </section>
 
@@ -562,14 +588,16 @@ const C = [
 const MAIN = ['lepen','melenchon','lisnard','glucksmann','philippe','attal','retailleau','zemmour'];
 /* Match : positions 1 = d'accord, -1 = contre, absent = pas de position publique trouvée */
 const Q = [
- {s:'On doit pouvoir partir à la retraite avant 62 ans, en revenant sur la réforme de 2023.',c:'La réforme de 2023 porte l\'âge légal progressivement à 64 ans.',p:{lepen:1,melenchon:1,lisnard:-1,philippe:-1,retailleau:-1}},
+ {s:'L\'âge légal de départ à la retraite doit rester à 64 ans, voire augmenter.',c:'La réforme de 2023 porte l\'âge légal progressivement à 64 ans.',p:{lepen:-1,melenchon:-1,lisnard:1,philippe:1,retailleau:1}},
  {s:'Une part de capitalisation doit compléter nos retraites.',c:'Capitalisation : chacun épargne pour sa propre retraite, placée sur les marchés.',p:{lepen:1,melenchon:-1,lisnard:1,philippe:1,retailleau:1}},
- {s:'Il faut réduire fortement le nombre de fonctionnaires.',c:'Les projets vont de -100 000 postes à des centaines de milliers de départs non remplacés.',p:{melenchon:-1,lisnard:1,philippe:1,attal:1,retailleau:1}},
+ {s:'Il faut garder au moins autant de fonctionnaires qu\'aujourd\'hui.',c:'Plusieurs candidats veulent en supprimer, de 100 000 postes à des centaines de milliers de départs non remplacés.',p:{melenchon:1,lisnard:-1,philippe:-1,attal:-1,retailleau:-1}},
  {s:'Pour augmenter les salaires, mieux vaut baisser les cotisations qu\'augmenter le Smic par décision de l\'État.',c:'Le Smic est à 1 502 € net depuis le 1er décembre 2026.',p:{melenchon:-1,lisnard:1,attal:1}},
  {s:'Il faut réduire nettement l\'immigration (titres de séjour, regroupement familial).',c:'Le regroupement familial permet à un étranger installé de faire venir sa famille.',p:{lepen:1,melenchon:-1,philippe:1,retailleau:1,zemmour:1}},
  {s:'La France doit continuer à miser sur le nucléaire.',c:'Six nouveaux réacteurs EPR2 sont déjà annoncés.',p:{glucksmann:1,philippe:1}},
  {s:'Les impôts de production des entreprises doivent baisser fortement, voire disparaître.',c:'Ce sont des taxes payées par les entreprises même sans bénéfice.',p:{lisnard:1,philippe:1,retailleau:1}},
  {s:'Il faut rétablir l\'impôt sur la fortune (ISF).',c:'L\'ISF a été remplacé en 2018 par un impôt sur la seule fortune immobilière.',p:{melenchon:1}},
+ {s:'Parcoursup doit être gardé, quitte à l\'améliorer.',c:'Parcoursup sert à entrer dans le supérieur depuis 2018. Le gouvernement prévoit de le remplacer pour la session 2028.',p:{lepen:-1,melenchon:-1,lisnard:-1,glucksmann:-1,philippe:1,attal:1,retailleau:-1}},
+ {s:'Le service civique ou national doit rester volontaire pour les jeunes.',c:'Aujourd\'hui, le service national universel (SNU) n\'est pas obligatoire. Plusieurs candidats veulent le rendre obligatoire.',p:{melenchon:-1,glucksmann:-1,philippe:-1,attal:-1}},
  {s:'Il faut revenir sur les 35 heures.',c:'La durée légale du travail est de 35 heures par semaine depuis 2000.',p:{philippe:1}},
  {s:'Les grandes réformes doivent passer par un référendum.',c:'Retraites, immigration, règle d\'or : plusieurs candidats promettent de consulter directement les Français.',p:{lepen:1,lisnard:1,attal:1,retailleau:1}},
  {s:'La France devrait quitter l\'OTAN.',c:'L\'OTAN est l\'alliance militaire qui réunit notamment les États-Unis et la plupart des pays européens.',p:{melenchon:1}},
@@ -649,7 +677,7 @@ const STORY = {d:'2026-12-07', slides:[
  {k:"Sondages",h:"Lisnard à un point de Mélenchon",t:"Le baromètre Harris le crédite de 16 %, juste derrière Mélenchon (17 %). Marine Le Pen reste nettement en tête. Au second tour testé, Le Pen et Lisnard seraient à 50-50.",bg:'#0e1033',go:'#sondages'},
  {k:"Gauche",h:"Les Écologistes votent cette semaine",t:"Du 10 au 13 décembre, les adhérents choisissent : garder Marine Tondelier candidate ou se rallier à Jean-Luc Mélenchon.",bg:'#c2456e',go:'#candidats'},
  {k:"Budget",h:"Le 49.3 se rapproche",t:"L'Assemblée a rejeté le budget 2027. Le gouvernement s'autorise le 49.3, au risque d'une motion de censure. Date à retenir : le 17 décembre.",bg:'#b7791f',go:'#actus'},
- {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"13 affirmations, deux minutes, et tu sais quels candidats pensent comme toi.",bg:'#2b35ff',go:'#match',cta:"Faire le Match"},
+ {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"15 affirmations, deux minutes, et tu sais quels candidats pensent comme toi.",bg:'#2b35ff',go:'#match',cta:"Faire le Match"},
 ]};
 /* Ce que ça change pour toi : mesures par profil et par candidat (absent = rien de précis trouvé) */
 const PROFILS = {
@@ -812,15 +840,20 @@ const renderDeck=()=>{
   renderRes(); bindDrag(); $('#share').disabled=scores().length<1;
 };
 const renderRes=()=>{
-  const sc=MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).sort((a,b)=>(b.n>=2)-(a.n>=2)||b.v-a.v||b.n-a.n);
-  $('#rows').innerHTML=ans.filter(Boolean).length?sc.map(r=>{const c=by(r.id);return `<div class="row"><span style="font-weight:700;font-size:14px">${c.n}</span><i><em style="width:${r.n?r.v*100:0}%;background:${col(c)}"></em></i><b>${r.n?Math.round(r.v*100)+' %':'–'}</b></div><div class="src" style="margin:-6px 0 4px">${r.n?`${r.m} accord${r.m>1?'s':''} sur ${r.n} sujet${r.n>1?'s':''} comparable${r.n>1?'s':''}`:'Aucun sujet comparable pour l\'instant'}</div>`}).join(''):'<p class="src">Réponds à au moins une affirmation.</p>';
+  const sc=MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).sort((a,b)=>(b.n>=3)-(a.n>=3)||b.v-a.v||b.n-a.n);
+  let rank=0,prevKey=null;
+  $('#rows').innerHTML=ans.filter(Boolean).length?sc.map((r,i)=>{const c=by(r.id),pc=Math.round(r.v*100),key=r.n>=3?pc:null;
+    const tie=key!==null&&key===prevKey; if(!tie)rank=i+1; prevKey=key;
+    const tieNext=key!==null&&sc[i+1]&&sc[i+1].n>=3&&Math.round(sc[i+1].v*100)===pc;
+    const note=r.n===0?"Aucun sujet comparable pour l'instant":`${r.m} accord${r.m>1?'s':''} sur ${r.n} sujet${r.n>1?'s':''} comparable${r.n>1?'s':''}${(tie||tieNext)?' · à égalité':''}${r.n>0&&r.n<3?' · peu de données, score peu fiable':''}`;
+    return `<div class="row"><span style="font-weight:700;font-size:14px">${r.n>=3?rank+'. ':''}${c.n}</span><i><em style="width:${r.n?r.v*100:0}%;background:${col(c)}"></em></i><b>${r.n?pc+' %':'–'}</b></div><div class="src" style="margin:-6px 0 4px">${note}</div>`}).join(''):'<p class="src">Réponds à au moins une affirmation.</p>';
 };
 const burst=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#2b35ff','#ff3d55','#e3a21a','#3a6fd8','#e0628d','#22c55e'];for(let i=0;i<34;i++){const d=document.createElement('i');d.className='burst';const a=Math.random()*Math.PI*2,r=120+Math.random()*220;d.style.cssText=`background:${cs[i%cs.length]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-60}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*120}ms`;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}};
 const answer=v=>{if(ans.length>=Q.length)return;const qc=$('#qc');ans.push(v);store.set('p27ans',ans);if(ans.length===Q.length)setTimeout(burst,250);if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
   if(qc){qc.style.transform=`translateX(${v===1?140:v===-1?-140:0}%) rotate(${v*14}deg)`;qc.style.opacity=0;setTimeout(renderDeck,220)}else renderDeck()};
 $('#byes').onclick=()=>answer(1);$('#bno').onclick=()=>answer(-1);$('#bskip').onclick=()=>answer(0);
 $('#reset').onclick=()=>{ans=[];store.set('p27ans',ans);renderDeck()};
-const scores=()=>MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).filter(r=>r.n>=2).sort((a,b)=>b.v-a.v||b.n-a.n);
+const scores=()=>MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).filter(r=>r.n>=3).sort((a,b)=>b.v-a.v||b.n-a.n);
 $('#share').onclick=async()=>{
   const top=scores().slice(0,3); if(!top.length)return;
   try{await document.fonts.ready}catch(e){}
@@ -832,7 +865,7 @@ $('#share').onclick=async()=>{
   x.font='500 46px Inter, sans-serif';x.globalAlpha=.85;x.fillText('Les candidats les plus proches',80,420);x.fillText('de mes idées :',80,480);x.globalAlpha=1;
   top.forEach((r,i)=>{const c=by(r.id),y=640+i*300;
     x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.roundRect(60,y-90,W-120,250,40);x.fill();
-    x.fillStyle='#fff';x.font='900 72px Archivo, Inter, sans-serif';x.fillText((i+1)+'. '+c.n,110,y);
+    x.fillStyle='#fff';{const t=(i+1)+'. '+c.n;let fs=72;do{x.font=`900 ${fs}px Archivo, Inter, sans-serif`;fs-=2}while(x.measureText(t).width>W-220&&fs>36);x.fillText(t,110,y);}
     x.font='600 38px Inter, sans-serif';x.globalAlpha=.8;x.fillText(c.p,110,y+56);x.globalAlpha=1;
     x.fillStyle='rgba(255,255,255,.25)';x.beginPath();x.roundRect(110,y+92,W-480,26,13);x.fill();
     x.fillStyle='#fff';x.beginPath();x.roundRect(110,y+92,Math.max(26,(W-480)*r.v),26,13);x.fill();
@@ -937,6 +970,23 @@ $('#instbtn').onclick=async()=>{
 };
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!framed){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
+
+/* ======================= CONFIDENTIALITÉ ======================= */
+document.addEventListener('click',e=>{if(!e.target.closest('[data-privacy]'))return;
+  $('#sheet').innerHTML=`<button class="x" id="mx" aria-label="Fermer">×</button><h2 id="mtitle">Confidentialité et mentions</h2>
+  <h3 style="margin-top:16px">Ce que Présid'27 collecte : rien</h3>
+  <p>Pas de compte, pas de cookie, pas de publicité, pas de statistiques de visite, pas de traceur. Aucune donnée ne nous est envoyée.</p>
+  <h3>Ce qui reste sur ton téléphone</h3>
+  <p>Pour te simplifier la vie, l'appli garde quelques réglages <b>uniquement dans ton navigateur</b> : tes réponses au Match, ton profil « Pour toi », l'onglet ouvert, la story déjà vue et le bandeau d'installation masqué. Personne d'autre n'y a accès, et tu peux tout effacer ici :</p>
+  <button class="btn" id="wipe">Effacer mes données</button>
+  <h3 style="margin-top:18px">Hébergement</h3>
+  <p>Le site est hébergé par GitHub Pages (GitHub, Inc., États-Unis). Comme tout hébergeur, GitHub reçoit l'adresse IP des visiteurs pour afficher le site et le protéger ; Présid'27 n'y a pas accès. Les polices de caractères sont hébergées avec l'appli : aucune connexion à Google. Nom de domaine enregistré chez IONOS.</p>
+  <h3>Éditeur et neutralité</h3>
+  <p>Présid'27 est un projet personnel, indépendant, non partisan et sans but commercial. Il n'est lié à aucun candidat, parti ou média. Chaque information renvoie à sa source ; le classement gauche-droite et le quiz Match sont indicatifs.</p>
+  <p class="src">Polices Inter et Archivo Black, sous licence SIL Open Font License 1.1.</p>`;
+  $('#modal').classList.add('on');$('#mx').onclick=()=>$('#modal').classList.remove('on');
+  $('#wipe').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('p27')).forEach(k=>localStorage.removeItem(k))}catch(x){}toast('Données effacées');setTimeout(()=>location.reload(),700)};
+});
 
 /* ======================= ROUTAGE ======================= */
 const VIEWS=['brief','candidats','positions','match','sondages','actus','voter'];

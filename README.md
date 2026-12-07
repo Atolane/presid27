@@ -21,7 +21,8 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18
 - **Neutralité** : même structure et même traitement pour chaque candidat. Le classement gauche-droite suit l'usage des principaux médias et reste indicatif.
 - **Tout est sourcé** : chaque proposition, chiffre et actu renvoie à son article d'origine.
 - **Honnêteté** : quand un candidat n'a rien publié de précis sur un thème, l'appli l'écrit au lieu d'inventer.
-- **Vie privée** : les réponses au quiz restent dans le navigateur (localStorage), rien n'est envoyé.
+- **Vie privée** : aucun cookie, aucun traceur, aucune statistique ; les réponses au quiz restent dans le navigateur (localStorage) et s'effacent depuis « Confidentialité et mentions ». Les polices (Inter, Archivo Black, licence OFL) sont hébergées dans `fonts/` : aucune connexion à Google.
+- **Partage** : `og.png` sert d'aperçu quand on envoie le lien (WhatsApp, Insta, Discord…).
 
 ## Mettre en ligne (GitHub Pages)
 
