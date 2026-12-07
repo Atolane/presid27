@@ -126,6 +126,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
       <h3>L'hémicycle des intentions de vote</h3>
       <div class="src">Candidats placés de gauche à droite selon le classement usuel des médias ; taille = milieu de la fourchette Ipsos/CEVIPOF de décembre.</div>
       <div class="fig" id="hemi"></div>
+      <a href="#echiquier" style="display:inline-block;font-weight:700;font-size:14px;margin:2px 0 6px">Comprendre l'échiquier gauche-droite →</a>
     </div>
   </div>
 
@@ -186,7 +187,11 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 
 <!-- ===================== POSITIONS ===================== -->
 <style>
-.spec{margin:10px 0 34px}
+.seg{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:15;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;margin:14px 0 20px;border-radius:16px;background:var(--soft)}
+.seg button{min-height:42px;border:0;border-radius:12px;background:transparent;font-weight:700;font-size:15px;cursor:pointer;color:var(--mute)}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -2px rgba(10,12,50,.25)}
+.sub{display:none}.sub.on{display:block;animation:in .3s ease}
+.spec{margin:10px 0 10px}
 .axis2{position:relative;margin:18px 0 8px;padding:0 4px}
 .axis2 .bar2{height:14px;border-radius:9px;background:linear-gradient(90deg,#8e1b2e,#d6304f,#e0628d,#e3a21a,#3a6fd8,#5a45c8)}
 .axis2 .nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:-22px}
@@ -215,24 +220,33 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 </style>
 <section class="view" id="v-positions" aria-label="Positions">
   <h2>Qui pense quoi ?</h2>
-  <p class="lede">Ce que ça change pour toi, le positionnement de chacun sur l'échiquier, puis leurs propositions thème par thème. Chaque ligne vient d'une source citée ; quand rien de précis n'a été publié, on l'écrit.</p>
+  <div class="seg" id="seg" role="tablist" aria-label="Sous-rubriques de Positions">
+    <button role="tab" data-s="echiquier">Échiquier</button><button role="tab" data-s="pourtoi">Pour toi</button><button role="tab" data-s="themes">Thèmes</button><button role="tab" data-s="duel">Duel</button>
+  </div>
+  <div class="sub" data-sub="echiquier">
+  <h3 style="font-size:26px">L'échiquier politique, en clair</h3>
+  <p class="lede" style="margin-bottom:0">On range les candidats sur une ligne, de la gauche à la droite. En gros, plus on va à <b>gauche</b>, plus on veut que l'État intervienne pour réduire les inégalités (impôts sur les plus riches, services publics, salaires). Plus on va à <b>droite</b>, plus on veut alléger l'État et les impôts, et durcir la sécurité et l'immigration. Les « extrêmes » sont aux deux bouts.</p>
+  <div class="spec" id="spec"></div>
+  </div>
+  <div class="sub" data-sub="pourtoi">
   <div class="card" style="background:var(--blue);color:#fff;border:0;margin-bottom:14px">
     <h3 style="font-size:26px">Ce que ça change pour toi</h3>
     <p style="margin:6px 0 12px;opacity:.9">Choisis ton profil : on te montre les mesures de chaque candidat qui te concernent directement.</p>
     <div class="chips" id="profils" role="group" aria-label="Choisir ton profil"></div>
   </div>
-  <div class="pgrid" id="pmgrid" style="margin-bottom:34px"></div>
-  <h3 style="font-size:26px">L'échiquier politique, en clair</h3>
-  <p class="lede" style="margin-bottom:0">On range les candidats sur une ligne, de la gauche à la droite. En gros, plus on va à <b>gauche</b>, plus on veut que l'État intervienne pour réduire les inégalités (impôts sur les plus riches, services publics, salaires). Plus on va à <b>droite</b>, plus on veut alléger l'État et les impôts, et durcir la sécurité et l'immigration. Les « extrêmes » sont aux deux bouts.</p>
-  <div class="spec" id="spec"></div>
-  <h3>Propositions par thème</h3>
+  <div class="pgrid" id="pmgrid" ></div>
+  </div>
+  <div class="sub" data-sub="themes">
+  <p class="lede" style="margin:0 0 6px">Choisis un thème et compare ce que propose chaque candidat.</p>
   <div class="chips" id="themes" role="group" aria-label="Choisir un thème" style="margin-top:10px"></div>
   <div class="pgrid" id="pgrid"></div>
-  <div class="duel">
-    <h2>Mode duel</h2>
+  </div>
+  <div class="sub" data-sub="duel">
+  <div>
     <p class="lede">Deux candidats face à face, sur tous les thèmes.</p>
     <div class="bar"><select class="sel" id="d1" aria-label="Candidat 1"></select><select class="sel" id="d2" aria-label="Candidat 2"></select></div>
     <table class="stack" id="dtab"></table>
+  </div>
   </div>
 </section>
 
@@ -653,7 +667,7 @@ const openC=id=>{
   <p>${c.age?`<b>${c.role}.</b> `:''}${c.bio}${c.prev?` <span class="src">(${c.prev})</span>`:''}</p>
   ${th?`<h3 style="margin-top:18px">Ses propositions</h3><ul class="th">${th}</ul>`:'<p class="src">Pas encore de propositions détaillées dans les sources consultées.</p>'}
   <p class="src" style="margin-top:14px">Sources : ${c.s.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a>`).join(' · ')}</p>
-  <div class="acts"><button class="btn" id="mcopy">Copier le lien</button>${MAIN.includes(c.id)?`<a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#positions">Comparer</a>`:''}</div>`;
+  <div class="acts"><button class="btn" id="mcopy">Copier le lien</button>${MAIN.includes(c.id)?`<a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#duel">Comparer</a>`:''}</div>`;
   $('#modal').classList.add('on'); $('#mx').focus();
   $('#mx').onclick=closeM;
   $('#mcopy').onclick=()=>{navigator.clipboard.writeText(location.href).then(()=>toast('Lien copié'),()=>toast('Copie impossible ici'))};
@@ -802,10 +816,16 @@ $('#profils').addEventListener('click',e=>{const b=e.target.closest('[data-p]');
 
 /* ======================= ROUTAGE ======================= */
 const VIEWS=['brief','candidats','positions','match','sondages','actus','voter'];
+const SUBS=['echiquier','pourtoi','themes','duel'];
+let sub=store.get('p27sub','echiquier');if(!SUBS.includes(sub))sub='echiquier';
+const setSub=k=>{sub=k;store.set('p27sub',k);document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===k));document.querySelectorAll('.sub').forEach(d=>d.classList.toggle('on',d.dataset.sub===k))};
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;setSub(b.dataset.s);history.replaceState(null,'','#'+b.dataset.s);window.scrollTo({top:0})});
+setSub(sub);
 const TITLES={brief:'Brief',candidats:'Candidats',positions:'Positions',match:'Match',sondages:'Sondages',actus:'Actus',voter:'Voter'};
 const route=()=>{
   let h=location.hash.slice(1)||'brief';let cid=null;
   if(h.startsWith('candidat-')){cid=h.slice(9);h='candidats'}
+  if(SUBS.includes(h)){setSub(h);h='positions'}
   if(!VIEWS.includes(h))h='brief';
   VIEWS.forEach(v=>$('#v-'+v).classList.toggle('on',v===h));
   document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
