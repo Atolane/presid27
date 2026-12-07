@@ -24,6 +24,10 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18
 - **Vie privée** : aucun cookie, aucun traceur, aucune statistique ; les réponses au quiz restent dans le navigateur (localStorage) et s'effacent depuis « Confidentialité et mentions ». Les polices (Inter, Archivo Black, licence OFL) sont hébergées dans `fonts/` : aucune connexion à Google.
 - **Partage** : `og.png` sert d'aperçu quand on envoie le lien (WhatsApp, Insta, Discord…).
 
+## Couleurs et contraste
+
+Tous les textes respectent le contraste WCAG AA (4,5:1, ou 3:1 pour les gros titres), en mode clair comme en mode sombre. Couleurs de fond autorisées pour la story : `#2b35ff`, `#e0213f`, `#0e1033`, `#c2456e`, `#9c6a12` (texte blanc). Sur une couleur de famille politique, utiliser `onCol(couleur)` pour choisir automatiquement un texte blanc ou foncé. Toute nouvelle couleur doit être vérifiée avant d'être ajoutée.
+
 ## Sources autorisées
 
 - **Oui** : AFP (y compris reprise intégrale par un autre site, en le signalant), presse nationale et régionale (Le Monde, Le Figaro, Libération, Les Echos, Le Parisien, Ouest-France…), LCP, Public Sénat, franceinfo, France 24, RFI, Euronews, radios et télés nationales, Toute l'Europe, Acteurs publics, L'Express, instituts de sondage, Commission des sondages, sites officiels (gouvernement, service-public.fr, Conseil constitutionnel), sites de campagne officiels pour les programmes.

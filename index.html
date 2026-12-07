@@ -48,7 +48,7 @@
    LAYOUT: une vue par onglet, nav du bas sur mobile, cartes en grille fluide, contenu max 1180px. */
 /* Pas de zoom au double appui (le zoom à deux doigts reste possible) */
 *{touch-action:manipulation}
-:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#090b26);--ink:light-dark(#0e1033,#eef0ff);--mute:light-dark(#555a80,#a3a8d6);--card:light-dark(#ffffff,#13163d);--line:light-dark(#e1e3f2,#262a5c);--blue:#2b35ff;--blue2:light-dark(#2b35ff,#7f88ff);--red:#ff3d55;--soft:light-dark(#eceeff,#1b1f52)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#090b26);--ink:light-dark(#0e1033,#eef0ff);--mute:light-dark(#555a80,#a3a8d6);--card:light-dark(#ffffff,#13163d);--line:light-dark(#e1e3f2,#262a5c);--blue:#2b35ff;--blue2:light-dark(#2b35ff,#7f88ff);--red:#e0213f;--ring:light-dark(transparent,rgba(255,255,255,.6));--bub:light-dark(#ffffff,#c9cdf5);--redt:light-dark(#c8102e,#ff7a8a);--soft:light-dark(#eceeff,#1b1f52)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;overflow-x:clip}main{overflow-x:clip}
@@ -87,7 +87,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips .chip{flex:none}@media(min-width:821px){.chips{flex-wrap:wrap}}
 .src{font-size:13px;color:var(--mute)}.src a{color:var(--mute)}
-.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block;box-shadow:0 0 0 1.5px var(--ring)}
 .lnk{background:none;border:0;padding:0;color:var(--blue2);text-decoration:underline;font:inherit;cursor:pointer;min-height:auto}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--blue2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -113,7 +113,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .tabbar a:not([aria-current=page])::after{content:"";width:5px;height:5px;margin-top:1px}
 .tabbar .cta{padding:0}
 .tabbar .cta span{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;box-shadow:0 8px 20px -6px rgba(43,53,255,.7)}
-.tabbar a.cta::after{display:none}.tabbar .cta[aria-current=page] span{background:var(--red);box-shadow:0 8px 20px -6px rgba(255,61,85,.7)}
+.tabbar a.cta::after{display:none}.tabbar .cta[aria-current=page] span{background:var(--red);box-shadow:0 8px 20px -6px rgba(224,33,63,.7)}
 .tabbar .cta svg{width:28px;height:28px}
 @media(max-width:430px){.tabbar a{font-size:9.5px;letter-spacing:-.01em}}@media(max-width:380px){.tabbar a{font-size:9px}.tabbar a svg{width:22px;height:22px}.tabbar .cta span{width:50px;height:50px}}
 </style>
@@ -146,7 +146,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
 .tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .tl time{font:800 15px/1.2 Archivo,sans-serif;font-stretch:110%;white-space:nowrap}
-.tl li.past{opacity:.5}.tl li.next time{color:var(--red)}
+.tl li.past{opacity:.72}.tl li.next time{color:var(--redt)}
 .tl .k{font-size:12px;font-weight:700;color:var(--mute)}
 .howto{display:grid;gap:12px}.howto .card h3{margin-bottom:6px}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
@@ -165,7 +165,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .sframe{position:relative;width:min(460px,100%);height:min(820px,100%);overflow:hidden;border-radius:0}
 @media(min-width:600px){.sframe{border-radius:24px;height:min(820px,calc(100% - 40px))}}
 .sl{position:absolute;inset:0;padding:calc(64px + env(safe-area-inset-top)) 26px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:16px;color:#fff;animation:in .3s ease}
-.sl .k{font:800 14px/1 Inter;opacity:.85}
+.sl .k{font:800 14px/1 Inter;letter-spacing:.02em}
 .sl h2{font-size:clamp(34px,9vw,46px);color:inherit}
 .sl p{font-size:19px;line-height:1.45;margin:0;max-width:30ch}
 .sl .go{align-self:flex-start;margin-top:10px;background:#fff;color:#0e1033;text-decoration:none;display:inline-flex;align-items:center;position:relative;z-index:3}
@@ -184,7 +184,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .flash .rail{display:flex;width:max-content;height:100%;align-items:center;animation:marq var(--dur,40s) linear infinite}
 .flash:hover .rail,.flash.hold .rail{animation-play-state:paused}
 .flash a{display:inline-flex;align-items:center;gap:10px;padding:0 18px;white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;height:100%}
-.flash a b{color:var(--red);font-weight:800}
+.flash a b{color:var(--redt);font-weight:800}
 .flash a::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--mute);margin-left:18px}
 @keyframes marq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.flash .win{overflow-x:auto}.flash .rail{animation:none}}
@@ -246,6 +246,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 <!-- ===================== CANDIDATS ===================== -->
 <style>
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search::placeholder{color:var(--mute);opacity:1}
 .search{flex:1 1 220px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .cand{display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;transition:transform .15s}
@@ -353,7 +354,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 .deck{position:relative;height:360px;touch-action:pan-y}
 .qc{position:absolute;inset:0;border-radius:28px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;background:var(--blue);color:#fff;box-shadow:0 18px 40px -18px rgba(20,25,120,.6);user-select:none;cursor:grab;transition:transform .25s,opacity .25s}
 .qc.back{transform:translateY(14px) scale(.95);opacity:.55;background:var(--soft);color:var(--ink);box-shadow:none}
-.qc .n{font-weight:700;opacity:.8;font-size:14px}
+.qc .n{font-weight:700;font-size:14px;opacity:.9}
 .qc .s{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,32px);line-height:1.12;font-stretch:112%}
 .qc .ctx{font-size:14px;opacity:.85}
 .qc .stamp{position:absolute;top:22px;right:22px;font:900 18px/1 Archivo;padding:8px 12px;border:3px solid #fff;border-radius:10px;opacity:0;transform:rotate(8deg)}
@@ -393,7 +394,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 .rows .r{display:grid;grid-template-columns:170px minmax(0,1fr) 96px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 .rows .r span{font-weight:700;display:flex;gap:8px;align-items:center}
 .track{position:relative;height:18px;border-radius:9px;background:var(--soft)}
-.track em{position:absolute;top:0;bottom:0;border-radius:9px;min-width:8px}
+.track em{position:absolute;top:0;bottom:0;border-radius:9px;min-width:8px;box-shadow:inset 0 0 0 1.5px var(--ring)}
 .rows .r b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .axis{display:grid;grid-template-columns:170px minmax(0,1fr) 96px;gap:12px;font-size:12px;color:var(--mute)}
 .axis div{display:flex;justify-content:space-between}
@@ -778,10 +779,10 @@ const TICKER = [
 /* STORY : n = id d'une actu de NEWS (le bouton « Voir plus » ouvre sa page) ; sinon go = rubrique */
 const STORY = {d:'2026-12-07', slides:[
  {k:"Lundi 7 décembre",h:"J-132 avant le 1er tour",t:"Ton point présidentielle en 30 secondes. Tape à droite pour avancer, à gauche pour revenir.",bg:'#2b35ff'},
- {k:"Jeunesse",h:"2 milliards pour les lycéens et étudiants",t:"Lecornu annonce 100 000 boursiers de plus, 60 000 places dans le supérieur, des classes de seconde à 28 et un Parcoursup qui devra expliquer ses refus avant d'être remplacé en 2028. Le mouvement réclamait 250 000 places : réponse des syndicats attendue.",bg:'#ff3d55',n:'lecornu-annonce-2-milliards'},
+ {k:"Jeunesse",h:"2 milliards pour les lycéens et étudiants",t:"Lecornu annonce 100 000 boursiers de plus, 60 000 places dans le supérieur, des classes de seconde à 28 et un Parcoursup qui devra expliquer ses refus avant d'être remplacé en 2028. Le mouvement réclamait 250 000 places : réponse des syndicats attendue.",bg:'#e0213f',n:'lecornu-annonce-2-milliards'},
  {k:"Sondages",h:"Lisnard à un point de Mélenchon",t:"Le baromètre Harris le crédite de 16 %, juste derrière Mélenchon (17 %). Marine Le Pen reste nettement en tête. Au second tour testé, Le Pen et Lisnard seraient à 50-50.",bg:'#0e1033',n:'lisnard-16-point-melenchon',pk:'harris'},
  {k:"Gauche",h:"Les Écologistes votent cette semaine",t:"Du 10 au 13 décembre, les adhérents choisissent : garder Marine Tondelier candidate ou se rallier à Jean-Luc Mélenchon.",bg:'#c2456e',n:'accord-lfi-ecologistes-tondelier'},
- {k:"Budget",h:"Le 49.3 se rapproche",t:"L'Assemblée a rejeté le budget 2027. Le gouvernement s'autorise le 49.3, au risque d'une motion de censure. Date à retenir : le 17 décembre.",bg:'#b7791f',n:'budget-2027-gouvernement-prepare'},
+ {k:"Budget",h:"Le 49.3 se rapproche",t:"L'Assemblée a rejeté le budget 2027. Le gouvernement s'autorise le 49.3, au risque d'une motion de censure. Date à retenir : le 17 décembre.",bg:'#9c6a12',n:'budget-2027-gouvernement-prepare'},
  {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"15 affirmations, deux minutes, et tu sais quels candidats pensent comme toi.",bg:'#2b35ff',go:'#match',cta:"Faire le Match"},
 ]};
 /* Ce que ça change pour toi : mesures par profil et par candidat (absent = rien de précis trouvé) */
@@ -852,7 +853,9 @@ const days = Math.max(0,Math.round((ELECTION-today)/864e5));
 const fmt = d=>ld(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
 const toast = m=>{const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,1800)};
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const av = (c,size)=>`<span class="av" style="background:${col(c)}${size?`;width:${size}px;height:${size}px`:''}">${ini(c.n)}</span>`;
+/* Couleur de texte lisible (blanc ou encre) sur un fond coloré, selon le contraste WCAG */
+const onCol=h=>{const L=x=>{const v=parseInt(x,16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};const m=String(h).replace('#','');if(m.length!==6)return '#fff';const l=.2126*L(m.slice(0,2))+.7152*L(m.slice(2,4))+.0722*L(m.slice(4,6));return 1.05/(l+.05)>=4.5?'#fff':'#0e1033'};
+const av = (c,size)=>`<span class="av" style="background:${col(c)};color:${onCol(col(c))}${size?`;width:${size}px;height:${size}px`:''}">${ini(c.n)}</span>`;
 {const [d,h]=UPDATED.split('T'),[hh,mm]=(h||'00:00').split(':');const dd=ld(d);const day=(dd-today)/864e5===0?'aujourd\'hui':dd.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});const txt=`À jour ${day==='aujourd\'hui'?day:'le '+day} à ${+hh} h ${mm}`;
 document.querySelectorAll('.upd').forEach(e=>e.textContent=txt);document.querySelectorAll('.updl').forEach(e=>e.textContent=`Données à jour le ${dd.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} à ${+hh} h ${mm}`);}
 
@@ -888,7 +891,7 @@ const drawHemi=()=>{
     let anc=sm?'middle':dx>0.35?'start':dx<-0.35?'end':'middle', lx=sm?x:px, ly=sm?(outer?y-off-fs-2:y+off+fs):anc==='middle'?(outer?py-fs-2:py+fs):py-fs*0.35;
     const x0=anc==='start'?lx:anc==='end'?lx-tw:lx-tw/2;
     if(x0<2||x0+tw>W-2){anc='middle';lx=Math.min(W-tw/2-3,Math.max(tw/2+3,x));ly=outer?y-off-fs-2:y+off+fs}    const t=`text-anchor="${anc}" font-size="${fs}" paint-order="stroke" stroke="var(--card)" stroke-width="4" fill="var(--ink)"`;
-    g+=`<a href="#candidat-${c.id}">${rk<=2?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`:''}<circle class="${hemiAnim?'bub':''}" style="animation-delay:${120+i*60}ms" cx="${x}" cy="${y}" r="${r}" fill="${col(c)}" stroke="var(--card)" stroke-width="2"><title>${c.n} · ${pt}</title></circle>${rk<=3&&r>=13?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="${sm?13:15}" font-weight="900" fill="#fff">${rk}</text>`:''}<text x="${lx}" y="${ly}" ${t} font-weight="800">${name}</text><text x="${lx}" y="${ly+fs+1}" ${t} font-weight="500">${pt}</text></a>`;
+    g+=`<a href="#candidat-${c.id}">${rk<=2?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`:''}<circle class="${hemiAnim?'bub':''}" style="animation-delay:${120+i*60}ms" cx="${x}" cy="${y}" r="${r}" fill="${col(c)}" stroke="var(--bub)" stroke-width="2"><title>${c.n} · ${pt}</title></circle>${rk<=3&&r>=13?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="${sm?13:15}" font-weight="900" fill="${onCol(col(c))}">${rk}</text>`:''}<text x="${lx}" y="${ly}" ${t} font-weight="800">${name}</text><text x="${lx}" y="${ly+fs+1}" ${t} font-weight="500">${pt}</text></a>`;
   });
   setTimeout(()=>{hemiAnim=false},50);
   hemiEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Candidats rangés de gauche à droite, taille selon les sondages">${g}</svg>`;
@@ -939,8 +942,8 @@ const FAM={eg:"Veulent rompre avec le capitalisme : le pouvoir aux travailleurs,
  ed:"Forte baisse de l'immigration, « priorité nationale » pour les Français, plus de souveraineté face à l'Union européenne.",
  x:"Refusent le clivage gauche-droite ou le dépassent, souvent autour d'un autre combat (sortie de l'UE pour certains)."};
 const chip=c=>`<a href="#candidat-${c.id}">${av(c)}${sn(c)}</a>`;
-$('#spec').innerHTML=`<div class="axis2" aria-hidden="true"><div class="bar2"></div><div class="nums">${order.map((b,i)=>`<span style="border-color:${BLOCS[b][1]};color:${BLOCS[b][1]}">${i+1}</span>`).join('')}</div><div class="ends"><span>← Gauche</span><span>Droite →</span></div></div>
-<div class="fams">${[...order,'x'].map((b,i)=>`<div class="card fam" style="border-left-color:${BLOCS[b][1]}"><div class="fh"><i style="background:${BLOCS[b][1]}">${b==='x'?'?':i+1}</i><b>${BLOCS[b][0]}</b></div><p>${FAM[b]}</p><div class="who2">${C.filter(c=>c.b===b).sort((a,z)=>mid(z)-mid(a)||(a.x??0)-(z.x??0)).map(chip).join('')}</div></div>`).join('')}</div>
+$('#spec').innerHTML=`<div class="axis2" aria-hidden="true"><div class="bar2"></div><div class="nums">${order.map((b,i)=>`<span style="border-color:${BLOCS[b][1]};color:var(--ink)">${i+1}</span>`).join('')}</div><div class="ends"><span>← Gauche</span><span>Droite →</span></div></div>
+<div class="fams">${[...order,'x'].map((b,i)=>`<div class="card fam" style="border-left-color:${BLOCS[b][1]}"><div class="fh"><i style="background:${BLOCS[b][1]};color:${onCol(BLOCS[b][1])}">${b==='x'?'?':i+1}</i><b>${BLOCS[b][0]}</b></div><p>${FAM[b]}</p><div class="who2">${C.filter(c=>c.b===b).sort((a,z)=>mid(z)-mid(a)||(a.x??0)-(z.x??0)).map(chip).join('')}</div></div>`).join('')}</div>
 <details class="why2"><summary>Pourquoi on dit « gauche » et « droite » ?</summary><p>Ça date de la Révolution : en 1789, à l'Assemblée, les partisans d'un pouvoir fort du roi s'asseyaient à droite du président, ceux qui voulaient le limiter à gauche. L'expression est restée. Ce classement suit l'usage des grands médias ; il reste indicatif et certains candidats contestent l'étiquette qu'on leur donne. Touche un nom pour voir sa fiche.</p></details>`;
 let theme=store.get('p27theme','retraites');
 const renderThemes=()=>{
@@ -963,7 +966,7 @@ const renderDeck=()=>{
   const i=ans.length;
   $('#prog').style.width=(i/Q.length*100)+'%';
   if(i>=Q.length){deck.innerHTML=`<div class="qc" style="cursor:default"><div class="n">Terminé</div><div class="s">Voilà ton classement.</div><div class="ctx">Regarde le détail par candidat dans la rubrique Positions pour aller plus loin.</div></div>`;}
-  else deck.innerHTML=(Q[i+1]?`<div class="qc back"><div class="n">${i+2} / ${Q.length}</div><div class="s">${Q[i+1].s}</div><div class="ctx"></div></div>`:'')+`<div class="qc" id="qc" tabindex="0"><span class="stamp" id="stamp"></span><div class="n">${i+1} / ${Q.length}</div><div class="s">${Q[i].s}</div><div class="ctx">${Q[i].c}</div></div>`;
+  else deck.innerHTML=(Q[i+1]?`<div class="qc back" aria-hidden="true"><div class="n">${i+2} / ${Q.length}</div><div class="s">${Q[i+1].s}</div><div class="ctx"></div></div>`:'')+`<div class="qc" id="qc" tabindex="0"><span class="stamp" id="stamp"></span><div class="n">${i+1} / ${Q.length}</div><div class="s">${Q[i].s}</div><div class="ctx">${Q[i].c}</div></div>`;
   ['bno','bskip','byes'].forEach(id=>$('#'+id).disabled=i>=Q.length);
   renderRes(); bindDrag(); $('#share').disabled=scores().length<1;
 };
@@ -987,7 +990,7 @@ $('#share').onclick=async()=>{
   try{await document.fonts.ready}catch(e){}
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   x.fillStyle='#2b35ff';x.fillRect(0,0,W,H);
-  x.fillStyle='#ff3d55';x.beginPath();x.arc(W+40,-40,300,0,Math.PI*2);x.fill();
+  x.fillStyle='#e0213f';x.beginPath();x.arc(W+40,-40,300,0,Math.PI*2);x.fill();
   x.fillStyle='#fff';x.font='700 44px Inter, sans-serif';x.fillText("Présid'27 · Présidentielle 2027",80,150);
   x.font='900 112px Archivo, Inter, sans-serif';x.fillText('Mon Match',80,330);
   x.font='500 46px Inter, sans-serif';x.globalAlpha=.85;x.fillText('Les candidats les plus proches',80,420);x.fillText('de mes idées :',80,480);x.globalAlpha=1;
@@ -1019,7 +1022,7 @@ renderDeck();
 const pl=C.filter(c=>c.poll).sort((a,b)=>mid(b)-mid(a));
 $('#polls').innerHTML=pl.map(c=>`<div class="r"><span><span class="dot" style="background:${col(c)}"></span>${sn(c)}</span><div class="track"><em style="left:${c.poll[0]/40*100}%;width:${(c.poll[1]-c.poll[0])/40*100}%;background:${col(c)}"></em></div><b>${pollTxt(c)}</b></div>`).join('');
 $('#agg').innerHTML=`<thead><tr><th>Agrégateur</th><th>Le Pen</th><th>Mélenchon</th><th>Lisnard</th></tr></thead><tbody>${AGG.map(a=>`<tr><td><a href="${a[5]}" target="_blank" rel="noopener">${a[0]}</a> <span class="src">${a[1]}</span></td><td data-l="Le Pen">${pct(a[2])} %</td><td data-l="Mélenchon">${pct(a[3])} %</td><td data-l="Lisnard">${a[4]?pct(a[4])+' %':'–'}</td></tr>`).join('')}</tbody>`;
-$('#duels').innerHTML=DUELS.map(([a,va,b,vb])=>{const A=by(a),B=by(b);return `<div class="split"><div style="width:${va}%;background:${col(A)}">${sn(A)} ${va} %</div><div style="width:${vb}%;background:${col(B)};justify-content:flex-end">${vb} % ${sn(B)}</div></div>`}).join('')+`<p class="src">Le duel Le Pen-Mélenchon est le plus testé (29 sondages selon Sondax). Sources : <a href="https://sondax.fr/">Sondax</a>, <a href="${S.harris[1]}">Toute l'Europe</a>.</p>`;
+$('#duels').innerHTML=DUELS.map(([a,va,b,vb])=>{const A=by(a),B=by(b);return `<div class="split"><div style="width:${va}%;background:${col(A)};color:${onCol(col(A))}">${sn(A)} ${va} %</div><div style="width:${vb}%;background:${col(B)};color:${onCol(col(B))};justify-content:flex-end">${vb} % ${sn(B)}</div></div>`}).join('')+`<p class="src">Le duel Le Pen-Mélenchon est le plus testé (29 sondages selon Sondax). Sources : <a href="https://sondax.fr/">Sondax</a>, <a href="${S.harris[1]}">Toute l'Europe</a>.</p>`;
 $('#pm1').innerHTML=pmBox([POLL_DEF,...new Set(C.filter(c=>c.pk&&c.poll).map(c=>c.pk))]);$('#pm2').innerHTML=pmBox(['harris']);$('#pm3').innerHTML=pmBox([POLL_DEF]);
 $('#candmeta').innerHTML=`<p class="src">Sondages : ${[POLL_DEF,...new Set(C.filter(c=>c.pk&&c.poll).map(c=>c.pk))].map(k=>pm(k,1)).join(' ; ')}. Tout sondage est affecté d'une marge d'erreur ; fiche technique complète dans Sondages.</p>`;
 $('#mood').innerHTML=MOOD.map(([b,t])=>`<div class="card"><b data-cu="${b}">${b}</b><p>${t}</p></div>`).join('');
@@ -1061,7 +1064,7 @@ $('#sbars').innerHTML=STORY.slides.map(()=>'<i><em></em></i>').join('');
 const bars=[...document.querySelectorAll('#sbars em')];
 const show=i=>{si=i;elapsed=0;const x=STORY.slides[i];
   bars.forEach((b,j)=>b.style.width=j<i?'100%':'0');
-  $('#sframe').style.background=x.bg;
+  $('#sframe').style.background=({'#ff3d55':'#e0213f','#b7791f':'#9c6a12'})[x.bg]||x.bg;
   $('#sslide').innerHTML=`<div class="sl"><div class="k">${x.k}</div><h2>${x.h}</h2><p>${x.t}</p>${x.pk?`<small class="pms">Sondage ${pm(x.pk,1)}. Tout sondage a une marge d'erreur.</small>`:''}${(x.n&&NB[x.n])||x.go?`<a class="btn go" href="${x.n&&NB[x.n]?'#actu-'+x.n:x.go}" data-go>${x.cta||'Voir plus'}</a>`:''}</div>`;
   t0=performance.now();};
 const tick=now=>{if(!sv.classList.contains('on'))return;if(!paused){const p=Math.min(1,(elapsed+now-t0)/DUR);bars[si].style.width=(p*100)+'%';if(p>=1){next();}}timer=requestAnimationFrame(tick)};
