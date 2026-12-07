@@ -93,7 +93,29 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 @media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.tldr{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.tldr{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.storyrow{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding:12px 14px;border-radius:22px;background:var(--card);border:1px solid var(--line);cursor:pointer;width:100%;text-align:left}
+.ring{width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(var(--red),#ff9f43,var(--blue),var(--red));flex:none}
+.ring.seen{background:var(--line)}
+.ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--blue);border:3px solid var(--card);color:#fff;font:900 15px/1 Archivo,sans-serif;font-stretch:112%}
+.storyrow b{display:block;font-size:17px}.storyrow small{color:var(--mute);font-size:14px}
+.sv{position:fixed;inset:0;z-index:70;background:#000;display:none;align-items:center;justify-content:center}
+.sv.on{display:flex}
+.sframe{position:relative;width:min(460px,100%);height:min(820px,100%);overflow:hidden;border-radius:0}
+@media(min-width:600px){.sframe{border-radius:24px;height:min(820px,calc(100% - 40px))}}
+.sl{position:absolute;inset:0;padding:calc(64px + env(safe-area-inset-top)) 26px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:16px;color:#fff;animation:in .3s ease}
+.sl .k{font:800 14px/1 Inter;opacity:.85}
+.sl h2{font-size:clamp(34px,9vw,46px);color:inherit}
+.sl p{font-size:19px;line-height:1.45;margin:0;max-width:30ch}
+.sl .go{align-self:flex-start;margin-top:10px;background:#fff;color:#0e1033;text-decoration:none;display:inline-flex;align-items:center;position:relative;z-index:3}
+.bars{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:4px;z-index:4}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}.bars i em{display:block;height:100%;width:0;background:#fff}
+.shead{position:absolute;top:calc(24px + env(safe-area-inset-top));left:14px;right:8px;display:flex;align-items:center;gap:10px;z-index:4;color:#fff;font-weight:700;font-size:14px}
+.shead button{margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:28px;cursor:pointer}
+.tapl,.tapr{position:absolute;top:70px;bottom:0;z-index:2;background:transparent;border:0;cursor:pointer}.tapl{left:0;width:32%}.tapr{right:0;width:68%}
+</style>
 <section class="view" id="v-brief" aria-label="Brief">
+  <button class="storyrow" id="storyopen" aria-label="Voir la story du jour"><span class="ring" id="ring"><span>Story</span></span><span><b>Story du jour</b><small id="storysub">Le point présidentielle en 30 secondes</small></span></button>
   <div class="hero">
     <div class="count">
       <small>Avant le 1er tour de la présidentielle</small>
@@ -182,7 +204,14 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 </style>
 <section class="view" id="v-positions" aria-label="Positions">
   <h2>Qui pense quoi ?</h2>
-  <p class="lede">Le positionnement de chacun sur l'échiquier, puis leurs propositions thème par thème. Chaque ligne vient d'une source citée ; quand rien de précis n'a été publié, on l'écrit.</p>
+  <p class="lede">Ce que ça change pour toi, le positionnement de chacun sur l'échiquier, puis leurs propositions thème par thème. Chaque ligne vient d'une source citée ; quand rien de précis n'a été publié, on l'écrit.</p>
+  <div class="card" style="background:var(--blue);color:#fff;border:0;margin-bottom:14px">
+    <h3 style="font-size:26px">Ce que ça change pour toi</h3>
+    <p style="margin:6px 0 12px;opacity:.9">Choisis ton profil : on te montre les mesures de chaque candidat qui te concernent directement.</p>
+    <div class="chips" id="profils" role="group" aria-label="Choisir ton profil"></div>
+  </div>
+  <div class="pgrid" id="pmgrid" style="margin-bottom:34px"></div>
+  <h3>L'échiquier politique</h3>
   <div class="spec" id="spec"></div>
   <h3>Propositions par thème</h3>
   <div class="chips" id="themes" role="group" aria-label="Choisir un thème" style="margin-top:10px"></div>
@@ -228,7 +257,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
       <h3>Ton classement</h3>
       <p class="src">Il se remplit au fil de tes réponses.</p>
       <div id="rows"></div>
-      <div class="acts"><button class="btn ghost" id="reset">Recommencer</button></div>
+      <div class="acts"><button class="btn" id="share" disabled>Partager mon résultat</button><button class="btn ghost" id="reset">Recommencer</button></div>
       <p class="warn">Outil ludique et indicatif : il couvre 8 candidats et quelques sujets seulement. Rien ne remplace la lecture des programmes. Aucune réponse ne quitte ton appareil.</p>
     </div>
   </div>
@@ -334,6 +363,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 </nav>
 
 
+<div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Story du jour"><div class="sframe" id="sframe"><div class="bars" id="sbars"></div><div class="shead"><span>Présid'27 · <span id="sdate"></span></span><button id="sclose" aria-label="Fermer la story">×</button></div><div id="sslide"></div><button class="tapl" id="sprev" aria-label="Story précédente"></button><button class="tapr" id="snext" aria-label="Story suivante"></button></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="sheet" id="sheet"></div></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60"></div>
 
@@ -503,6 +533,44 @@ const NEWS = [
  {d:'2026-10-11',g:'Campagne',h:'Glucksmann gagne la primaire sociale-démocrate',t:'66,17 % dès le 1er tour, loin devant Olivier Faure (14,46 %).',w:'Il devient le candidat du PS, de Place publique et de leurs alliés.',s:[['RTS','https://www.rts.ch/info/monde/2026/article/presidentielle-2027-en-france-raphael-glucksmann-candidat-de-la-gauche-sociale-democrate-29382642.html']]},
  {d:'2026-07-07',g:'Justice',h:'Marine Le Pen condamnée en appel, mais éligible',t:'Trois ans de prison dont un ferme sous bracelet, peine d\'inéligibilité ramenée à 15 mois fermes, déjà purgés. Elle s\'est pourvue en cassation.',w:'La Cour de cassation doit trancher avant le 1er tour ; une audience sur ses QPC est fixée au 16 décembre.',s:[['Toute l\'Europe','https://www.touteleurope.eu/vie-politique-des-etats-membres/proces-des-assistants-du-rn-marine-le-pen-condamnee-en-appel-mais-eligible-a-l-election-presidentielle-2027/'],['Le Club des juristes','https://www.leclubdesjuristes.com/droit/affaire-des-assistants-parlementaires-du-fn-la-defense-de-marine-le-pen-devoile-ses-arguments-a-la-cour-de-cassation-18085/']]},
 ];
+const STORY = {d:'2026-12-07', slides:[
+ {k:"Lundi 7 décembre",h:"J-132 avant le 1er tour",t:"Ton point présidentielle en 30 secondes. Tape à droite pour avancer, à gauche pour revenir.",bg:'#2b35ff'},
+ {k:"Jeunesse",h:"Lecornu répond aux lycéens à 15 h 30",t:"Après deux mois et demi de blocages, le Premier ministre présente ses mesures : places en plus dans le supérieur, bourses pour les classes moyennes. Une nouvelle mobilisation est appelée le 19 décembre.",bg:'#ff3d55',go:'#actus'},
+ {k:"Sondages",h:"Lisnard à un point de Mélenchon",t:"Le baromètre Harris le crédite de 16 %, juste derrière Mélenchon (17 %). Marine Le Pen reste nettement en tête. Au second tour testé, Le Pen et Lisnard seraient à 50-50.",bg:'#0e1033',go:'#sondages'},
+ {k:"Gauche",h:"Les Écologistes votent cette semaine",t:"Du 10 au 13 décembre, les adhérents choisissent : garder Marine Tondelier candidate ou se rallier à Jean-Luc Mélenchon.",bg:'#c2456e',go:'#candidats'},
+ {k:"Budget",h:"Le 49.3 se rapproche",t:"L'Assemblée a rejeté le budget 2027. Le gouvernement s'autorise le 49.3, au risque d'une motion de censure. Date à retenir : le 17 décembre.",bg:'#b7791f',go:'#actus'},
+ {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"13 affirmations, deux minutes, et tu sais quels candidats pensent comme toi.",bg:'#2b35ff',go:'#match',cta:"Faire le Match"},
+]};
+/* Ce que ça change pour toi : mesures par profil et par candidat (absent = rien de précis trouvé) */
+const PROFILS = {
+ lyceen:{l:"Lycéen·ne",s:[['L\'Express Éducation, étudiants','https://lexpress-education.com/actualites/presidentielle-2027-candidats-mesures-etudiants/'],['L\'Express Éducation, Le Pen vs Glucksmann','https://lexpress-education.com/actualites/presidentielle-2027-le-pen-glucksmann-promesses-jeunes/']],m:{
+  lepen:"Supprimer Parcoursup : entrée en fac sur la seule note du bac, avancé à fin mai. Permis pris en charge l'année des 18 ans pour un casier vierge. Exclusion des plus de 16 ans auteurs de dégradations ; une infirmière par établissement.",
+  melenchon:"Abolir Parcoursup au profit d'une plateforme nationale sans sélection, avec 250 000 places en plus. Garantie d'autonomie dès 16 ans en voie professionnelle.",
+  lisnard:"Supprimer Parcoursup.",
+  glucksmann:"Remplacer Parcoursup après des états généraux de l'orientation. Service civique obligatoire de 10 mois (volet militaire volontaire). Module « Médias et influence » au lycée ; veut « bannir » TikTok.",
+  philippe:"Garder Parcoursup en l'améliorant. Service national obligatoire, militaire ou civique. Lycées plus autonomes (horaires, rythmes, uniforme facultatif).",
+  attal:"Réformer Parcoursup avec du mentorat, des stages et des épreuves finales au bac. Un mois d'engagement civique obligatoire avant 25 ans.",
+  retailleau:"Nouvelle plateforme et sélection « au mérite » à l'université ; plus de classes prépas et d'internats. Suppression du SNU."}},
+ etudiant:{l:"Étudiant·e",s:[['L\'Express Éducation, étudiants','https://lexpress-education.com/actualites/presidentielle-2027-candidats-mesures-etudiants/'],['L\'Express Éducation, Le Pen vs Glucksmann','https://lexpress-education.com/actualites/presidentielle-2027-le-pen-glucksmann-promesses-jeunes/']],m:{
+  lepen:"Prime de 20 % du salaire pour les étudiants qui travaillent (200 € max par mois, 300 € pour les boursiers). Fin de la CVEC (105 €). Trains sur les places invendues pour les 18-25 ans. APL réservées aux Français et aux étrangers ayant travaillé 5 ans à temps plein.",
+  melenchon:"Garantie d'autonomie de 1 337 € par mois si tu n'es plus rattaché au foyer fiscal de tes parents. Études gratuites jusqu'au doctorat. 30 000 logements par an, APL +10 %, repas à 1 € au Crous.",
+  lisnard:"Doubler le nombre d'étudiants en médecine d'ici 2030.",
+  glucksmann:"Stages de plus de 2 mois payés au moins 1 000 € par mois. Pass mobilité à 1 € par jour pour les moins de 25 ans. « Capital formation universel » (montant non annoncé).",
+  philippe:"Pas d'aide directe. Alternance généralisée à l'université, 100 000 ingénieurs formés par an. Droits d'inscription plus élevés pour les étudiants extra-européens.",
+  attal:"Garantie universelle des loyers pour étudiants et jeunes actifs, Visale étendue. Futurs profs payés pendant leur master.",
+  retailleau:"Diviser par deux le nombre d'étudiants étrangers. Internes en médecine générale mieux payés.",
+  zemmour:"Supprimer le numerus clausus en médecine."}},
+ actif:{l:"Jeune actif·ve",s:[['L\'Express Éducation, Le Pen vs Glucksmann','https://lexpress-education.com/actualites/presidentielle-2027-le-pen-glucksmann-promesses-jeunes/'],['LCP, le RN et les jeunes','https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut'],['Public Sénat, projet Philippe','https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et']],m:{
+  lepen:"Pas d'impôt sur le revenu avant 30 ans, jusqu'à 4 Smic. Priorité nationale pour les HLM. Pas de hausse du Smic proposée.",
+  melenchon:"Smic à 1 700 € net. Blocage des prix des produits de première nécessité.",
+  lisnard:"Hausser le salaire net en baissant les cotisations (120 Md€ prévus pour ça).",
+  glucksmann:"Smic à 1 700 € net. CSG progressive : environ +130 € par mois pour un célibataire au Smic.",
+  philippe:"Frais de notaire supprimés pour un premier achat avant 35 ans. 350 € d'allocations dès le 1er enfant. Retour sur les 35 heures, heures sup défiscalisées. Chômage indemnisé 12 mois maximum.",
+  attal:"Garantie universelle des loyers. Objectif : un salaire médian au niveau des États-Unis, avec une TVA sociale.",
+  retailleau:"Heures supplémentaires sans cotisations. Aides non contributives plafonnées à 70 % du Smic."}},
+ retraite:{l:"Ta future retraite",s:[['Euronews, réforme RN','https://fr.euronews.com/2026/11/17/dose-de-capitalisation-depart-de-60-a-62-ans-marine-le-pen-devoile-sa-reforme-des-retraite'],['LCP, programme LFI','https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841'],['Public Sénat, plan Retailleau','https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu']],m:{}}
+};
+MAIN.forEach(id=>{const c=C.find(x=>x.id===id);if(c.t.retraites)PROFILS.retraite.m[id]=c.t.retraites});
 const TLDR = [['Place libre','Emmanuel Macron ne peut pas se représenter après deux mandats : aucun président sortant dans la course.'],['31 %','Marine Le Pen en tête de la moyenne des sondages, devant Mélenchon (17 %) et Lisnard (14 %).'],['≈40','personnes ont annoncé leur candidature. Il faudra 500 parrainages pour être sur le bulletin.'],['65 %','des 18-24 ans se disent certains d\'aller voter : 22 points de plus qu\'il y a cinq ans.']];
 
 /* ======================= UTILITAIRES ======================= */
@@ -606,7 +674,7 @@ const renderDeck=()=>{
   if(i>=Q.length){deck.innerHTML=`<div class="qc" style="cursor:default"><div class="n">Terminé</div><div class="s">Voilà ton classement.</div><div class="ctx">Regarde le détail par candidat dans la rubrique Positions pour aller plus loin.</div></div>`;}
   else deck.innerHTML=(Q[i+1]?`<div class="qc back"><div class="n">${i+2} / ${Q.length}</div><div class="s">${Q[i+1].s}</div><div class="ctx"></div></div>`:'')+`<div class="qc" id="qc" tabindex="0"><span class="stamp" id="stamp"></span><div class="n">${i+1} / ${Q.length}</div><div class="s">${Q[i].s}</div><div class="ctx">${Q[i].c}</div></div>`;
   ['bno','bskip','byes'].forEach(id=>$('#'+id).disabled=i>=Q.length);
-  renderRes(); bindDrag();
+  renderRes(); bindDrag(); $('#share').disabled=scores().length<1;
 };
 const renderRes=()=>{
   const sc=MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).sort((a,b)=>(b.n>=2)-(a.n>=2)||b.v-a.v||b.n-a.n);
@@ -616,6 +684,32 @@ const answer=v=>{if(ans.length>=Q.length)return;const qc=$('#qc');ans.push(v);st
   if(qc){qc.style.transform=`translateX(${v===1?140:v===-1?-140:0}%) rotate(${v*14}deg)`;qc.style.opacity=0;setTimeout(renderDeck,220)}else renderDeck()};
 $('#byes').onclick=()=>answer(1);$('#bno').onclick=()=>answer(-1);$('#bskip').onclick=()=>answer(0);
 $('#reset').onclick=()=>{ans=[];store.set('p27ans',ans);renderDeck()};
+const scores=()=>MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).filter(r=>r.n>=2).sort((a,b)=>b.v-a.v||b.n-a.n);
+$('#share').onclick=async()=>{
+  const top=scores().slice(0,3); if(!top.length)return;
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle='#2b35ff';x.fillRect(0,0,W,H);
+  x.fillStyle='#ff3d55';x.beginPath();x.arc(W+40,-40,300,0,Math.PI*2);x.fill();
+  x.fillStyle='#fff';x.font='700 44px Inter, sans-serif';x.fillText("Présid'27 · Présidentielle 2027",80,150);
+  x.font='900 112px Archivo, Inter, sans-serif';x.fillText('Mon Match',80,330);
+  x.font='500 46px Inter, sans-serif';x.globalAlpha=.85;x.fillText('Les candidats les plus proches',80,420);x.fillText('de mes idées :',80,480);x.globalAlpha=1;
+  top.forEach((r,i)=>{const c=by(r.id),y=640+i*300;
+    x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.roundRect(60,y-90,W-120,250,40);x.fill();
+    x.fillStyle='#fff';x.font='900 72px Archivo, Inter, sans-serif';x.fillText((i+1)+'. '+c.n,110,y);
+    x.font='600 38px Inter, sans-serif';x.globalAlpha=.8;x.fillText(c.p,110,y+56);x.globalAlpha=1;
+    x.fillStyle='rgba(255,255,255,.25)';x.beginPath();x.roundRect(110,y+92,W-480,26,13);x.fill();
+    x.fillStyle='#fff';x.beginPath();x.roundRect(110,y+92,Math.max(26,(W-480)*r.v),26,13);x.fill();
+    x.font='900 64px Archivo, Inter, sans-serif';x.textAlign='right';x.fillText(Math.round(r.v*100)+' %',W-110,y+122);x.textAlign='left';});
+  x.fillStyle='#fff';x.font='600 40px Inter, sans-serif';x.fillText('Fais le tien sur Présid\'27',80,1620);
+  x.font='500 34px Inter, sans-serif';x.globalAlpha=.8;x.fillText('Quiz ludique et non partisan, d\'après les programmes.',80,1680);x.fillText(location.protocol.startsWith('http')&&!/claude/.test(location.host)?location.host+location.pathname:'atolane.github.io/presid27',80,1736);x.globalAlpha=1;
+  const url=cv.toDataURL('image/png');
+  const txt="Mon Match Présid'27 : "+top.map((r,i)=>(i+1)+'. '+by(r.id).n+' ('+Math.round(r.v*100)+' %)').join(', ')+'. Et toi ?';
+  $('#sheet').innerHTML=`<button class="x" id="mx" aria-label="Fermer">×</button><h2 id="mtitle">Ton résultat à partager</h2><p class="src">Sur téléphone : appui long sur l'image pour l'enregistrer, puis poste-la en story.</p><img src="${url}" alt="Mon Match : ${top.map(r=>by(r.id).n).join(', ')}" style="width:100%;max-width:340px;display:block;margin:14px auto;border-radius:18px"><div class="acts"><button class="btn" id="sh1">Partager</button><a class="btn ghost" id="sh2" href="${url}" download="mon-match-presid27.png" style="text-decoration:none;display:inline-flex;align-items:center">Télécharger</a><button class="btn ghost" id="sh3">Copier le texte</button></div>`;
+  $('#modal').classList.add('on');$('#mx').onclick=()=>$('#modal').classList.remove('on');
+  $('#sh3').onclick=()=>navigator.clipboard.writeText(txt).then(()=>toast('Texte copié'),()=>toast('Copie impossible ici'));
+  $('#sh1').onclick=async()=>{try{const blob=await (await fetch(url)).blob();const f=new File([blob],'mon-match-presid27.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:txt});else if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);toast('Texte copié : colle-le où tu veux')}}catch(e){toast('Partage impossible ici : appui long sur l\'image')}};
+};
 document.addEventListener('keydown',e=>{if(!$('#v-match').classList.contains('on')||e.target.matches('input,select'))return;if(e.key==='ArrowRight')answer(1);if(e.key==='ArrowLeft')answer(-1);if(e.key==='ArrowDown'){e.preventDefault();answer(0)}});
 function bindDrag(){const qc=$('#qc');if(!qc)return;let x0=null,dx=0;
   qc.onpointerdown=e=>{x0=e.clientX;dx=0;qc.setPointerCapture(e.pointerId);qc.style.transition='none'};
@@ -644,6 +738,44 @@ $('#une').innerHTML=[...NEWS].sort((a,b)=>ld(b.d)-ld(a.d)).slice(0,3).map(card).
 renderNews();
 $('#ntags').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;tagF=b.dataset.g;renderNews()});
 
+/* ======================= STORY ======================= */
+{
+const sv=$('#sv');let si=0,timer=null,t0=0,elapsed=0,paused=false;const DUR=6500;
+const seen=()=>store.get('p27story','')===STORY.d;
+const ringUp=()=>{$('#ring').classList.toggle('seen',seen());$('#storysub').textContent=(seen()?'Déjà vue · ':'Nouvelle · ')+STORY.slides.length+' écrans, 30 secondes'};
+ringUp();$('#sdate').textContent=fmt(STORY.d);
+$('#sbars').innerHTML=STORY.slides.map(()=>'<i><em></em></i>').join('');
+const bars=[...document.querySelectorAll('#sbars em')];
+const show=i=>{si=i;elapsed=0;const x=STORY.slides[i];
+  bars.forEach((b,j)=>b.style.width=j<i?'100%':'0');
+  $('#sframe').style.background=x.bg;
+  $('#sslide').innerHTML=`<div class="sl"><div class="k">${x.k}</div><h2>${x.h}</h2><p>${x.t}</p>${x.go?`<a class="btn go" href="${x.go}" data-go>${x.cta||'Voir plus'}</a>`:''}</div>`;
+  t0=performance.now();};
+const tick=now=>{if(!sv.classList.contains('on'))return;if(!paused){const p=Math.min(1,(elapsed+now-t0)/DUR);bars[si].style.width=(p*100)+'%';if(p>=1){next();}}timer=requestAnimationFrame(tick)};
+const next=()=>{if(si<STORY.slides.length-1)show(si+1);else close()};
+const prev=()=>show(Math.max(0,si-1));
+const open=()=>{sv.classList.add('on');show(0);store.set('p27story',STORY.d);ringUp();cancelAnimationFrame(timer);timer=requestAnimationFrame(tick);$('#sclose').focus()};
+const close=()=>{sv.classList.remove('on');cancelAnimationFrame(timer)};
+$('#storyopen').onclick=open;$('#sclose').onclick=close;$('#snext').onclick=next;$('#sprev').onclick=prev;
+$('#sslide').addEventListener('click',e=>{if(e.target.closest('[data-go]'))close()});
+const hold=v=>{if(v){if(!paused){elapsed+=performance.now()-t0;paused=true}}else if(paused){paused=false;t0=performance.now()}};
+['#snext','#sprev'].forEach(q=>{const b=$(q);b.addEventListener('pointerdown',()=>{b._h=setTimeout(()=>{hold(true);b._held=true},220)});b.addEventListener('pointerup',e=>{clearTimeout(b._h);if(b._held){b._held=false;hold(false);e.preventDefault();b._skip=true}});b.addEventListener('click',e=>{if(b._skip){b._skip=false;e.stopImmediatePropagation()}},true)});
+document.addEventListener('keydown',e=>{if(!sv.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();if(e.key===' '){e.preventDefault();hold(!paused)}});
+let ty=null;sv.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});sv.addEventListener('touchend',e=>{if(ty!==null&&e.changedTouches[0].clientY-ty>90)close();ty=null},{passive:true});
+}
+
+/* ======================= POUR TOI ======================= */
+{
+let prof=store.get('p27prof','etudiant');if(!PROFILS[prof])prof='etudiant';
+const draw=()=>{
+  $('#profils').innerHTML=Object.entries(PROFILS).map(([k,v])=>`<button class="chip" data-p="${k}" aria-pressed="${prof===k}" style="${prof===k?'background:#fff;color:#0e1033;border-color:#fff':'background:transparent;color:#fff;border-color:rgba(255,255,255,.45)'}">${v.l}</button>`).join('');
+  const P=PROFILS[prof];
+  $('#pmgrid').innerHTML=MAIN.map(by).map(c=>`<div class="card"><div class="who">${av(c,40)}<div><b>${c.n}</b><span>${c.p}</span></div></div>${P.m[c.id]?`<p>${P.m[c.id]}</p>`:'<p class="none">Rien de précis publié pour ce profil dans nos sources.</p>'}</div>`).join('')+`<p class="src" style="grid-column:1/-1">Sources : ${P.s.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(' · ')}</p>`;
+};
+draw();
+$('#profils').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;prof=b.dataset.p;store.set('p27prof',prof);draw()});
+}
+
 /* ======================= ROUTAGE ======================= */
 const VIEWS=['brief','candidats','positions','match','sondages','actus','voter'];
 const TITLES={brief:'Brief',candidats:'Candidats',positions:'Positions',match:'Match',sondages:'Sondages',actus:'Actus',voter:'Voter'};
@@ -661,7 +793,7 @@ const route=()=>{
 window.addEventListener('hashchange',route);route();
 /* Swipe gauche/droite pour changer de rubrique, comme Snapchat */
 let sx=null,sy=0;
-document.addEventListener('touchstart',e=>{if($('#modal').classList.contains('on')||e.target.closest('.chips,.deck,.scroll,table,input,select,textarea,.tabbar,#hemi')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchstart',e=>{if($('#modal').classList.contains('on')||$('#sv').classList.contains('on')||e.target.closest('.chips,.deck,.scroll,table,input,select,textarea,.tabbar,#hemi')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.6)return;const cur=VIEWS.findIndex(v=>$('#v-'+v).classList.contains('on'));const nx=cur+(dx<0?1:-1);if(nx>=0&&nx<VIEWS.length)location.hash=VIEWS[nx]},{passive:true});
 }
 </script>

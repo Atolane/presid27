@@ -1,17 +1,18 @@
 # Présid'27 🗳️
 
-Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18 avril, second tour le 2 mai 2027), pensée pour les 16-30 ans : rapide, mobile d'abord, mode sombre automatique, zéro pub, zéro tracking.
+Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18 avril, second tour le 2 mai 2027), pensée pour les 16-30 ans : rapide, mobile d'abord, une rubrique par page avec une barre d'onglets en bas, mode sombre automatique, zéro pub, zéro tracking.
 
 ## Les rubriques
 
 | Rubrique | Ce qu'on y trouve |
 | --- | --- |
-| **Brief** | Compte à rebours J-xx, hémicycle des intentions de vote, l'essentiel en 30 secondes, agenda des échéances, « Voter 101 » (inscription, procuration, parrainages) et le dico de la campagne |
+| **Brief** | Story du jour à faire défiler, compte à rebours J-xx, hémicycle des intentions de vote, l'essentiel en 30 secondes, les 3 dernières actus et les prochaines dates |
 | **Candidats** | Toutes les candidatures déclarées, filtrables par famille politique et par recherche, avec une fiche détaillée (statut, sondages, propositions, sources) et un lien partageable |
-| **Positions** | L'échiquier gauche-droite, les propositions thème par thème (retraites, économie, immigration, écologie…) et un **mode duel** pour comparer deux candidats |
-| **Match** | Un quiz à swiper : 13 affirmations tirées des programmes, ton classement de proximité avec 8 candidats |
+| **Positions** | « Ce que ça change pour toi » selon ton profil, l'échiquier gauche-droite, les propositions thème par thème (retraites, économie, immigration, écologie…) et un **mode duel** pour comparer deux candidats |
+| **Match** | Un quiz à swiper : 13 affirmations tirées des programmes, ton classement de proximité avec 8 candidats, et une image format story pour partager ton résultat |
 | **Sondages** | Fourchettes du 1er tour, moyennes des agrégateurs, seconds tours testés et l'humeur du pays |
 | **Actus** | Uniquement les infos majeures, chacune avec un résumé et un « pourquoi c'est important » |
+| **Voter** | L'agenda complet jusqu'au second tour, le mode d'emploi du vote (inscription, procuration, parrainages) et le dico de la campagne |
 
 ## Principes
 
@@ -37,6 +38,8 @@ Tout est dans `index.html`, dans le bloc `DONNÉES (à mettre à jour)` en haut 
 - `NEWS` : le fil d'actus (date, rubrique, titre, résumé, pourquoi c'est important, sources)
 - `AGENDA`, `AGG` (agrégateurs), `DUELS` (seconds tours), `MOOD` (chiffres d'opinion)
 - `Q` : les affirmations du quiz Match et la position de chaque candidat (`1` d'accord, `-1` contre, absent = pas de position publique)
+- `STORY` : la story du jour (date `d` et 4 à 6 écrans `slides` : `k` sur-titre, `h` titre, `t` texte, `bg` couleur, `go` lien optionnel)
+- `PROFILS` : « Ce que ça change pour toi », les mesures de chaque candidat par profil (lycéen, étudiant, jeune actif ; la retraite reprend le thème Retraites)
 
 Pas de build, pas de dépendance : on modifie, on commit, c'est en ligne.
 
