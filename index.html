@@ -1106,7 +1106,7 @@ window.addEventListener('hashchange',route);route();
 /* Message d'accueil, affiché une seule fois (première visite) */
 if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.userAgent)){store.set('p27hello','1');setTimeout(()=>{
   $('#sheet').innerHTML=`<img src="icon-192.png" alt="" style="width:56px;height:56px;border-radius:14px"><h2 id="mtitle">Bienvenue sur Présid'27</h2>
-  <div class="hello"><p><b>Neutre, promis.</b> Tous les candidats ont le même traitement, aucun camp n'est mis en avant et le site n'est lié à aucun parti. Chaque info renvoie à sa source : tu peux toujours vérifier.</p>
+  <div class="hello"><p><b>À quoi ça sert ?</b> Suivre la présidentielle 2027 sans y passer des heures. Chaque jour, l'essentiel des actus en 30 secondes, les sondages expliqués simplement, les propositions de chaque candidat et ce qu'elles changent pour toi. Avec le Match, tu découvres de qui tu es le plus proche.</p><p><b>Neutre, promis.</b> Tous les candidats ont le même traitement, aucun camp n'est mis en avant et le site n'est lié à aucun parti. Chaque info renvoie à sa source : tu peux toujours vérifier.</p>
   <p><b>Une erreur ?</b> Une info fausse, une source pas fiable, un oubli : viens me voir, je corrige.</p>
   <p class="src">Pas de pub, pas de compte, aucune donnée collectée.</p></div>
   <div class="acts"><button class="btn" id="hok">C'est parti</button></div>`;
