@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Présid'27 · Présidentielle 2027</title>
+<meta name="description" content="Suivre la présidentielle française 2027 : candidats, positions, sondages, actus, quiz Match et agenda.">
+<meta name="theme-color" content="#2b35ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232b35ff'/%3E%3Crect x='14' y='30' width='36' height='22' rx='4' fill='%23fff'/%3E%3Crect x='22' y='12' width='20' height='24' rx='3' fill='%23ff3d55'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: énergique, clair, neutre — un média d'info pour les 16-30 ans, jamais partisan.
+   IDEA: le bulletin de vote et l'hémicycle — chaque écran se lit comme une affiche électorale officielle.
+   PICTURE: compte à rebours géant + hémicycle des candidats dimensionné par les sondages.
+   COLOUR and TYPE: bleu électrique dominant, blanc papier, rouge Marianne en accent ; Archivo large très gras + Inter.
+   LAYOUT: une vue par onglet, nav du bas sur mobile, cartes en grille fluide, contenu max 1180px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5fb,#090b26);--ink:light-dark(#0e1033,#eef0ff);--mute:light-dark(#555a80,#a3a8d6);--card:light-dark(#ffffff,#13163d);--line:light-dark(#e1e3f2,#262a5c);--blue:#2b35ff;--blue2:light-dark(#2b35ff,#7f88ff);--red:#ff3d55;--soft:light-dark(#eceeff,#1b1f52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;font-stretch:118%;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,44px);font-weight:900}h3{font-size:19px;font-weight:800}
+a{color:var(--blue2)}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.view{display:none;padding:28px 0 40px}.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lede{color:var(--mute);max-width:62ch;margin:10px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chips .chip{flex:none}@media(min-width:821px){.chips{flex-wrap:wrap}}
+.src{font-size:13px;color:var(--mute)}.src a{color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--blue2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;font:900 21px/1 Archivo,sans-serif;font-stretch:120%;text-decoration:none;color:var(--ink)}
+.logo svg{width:32px;height:32px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{display:flex;align-items:center;gap:7px;padding:9px 13px;border-radius:12px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+.nav a svg{width:20px;height:20px}
+.nav a[aria-current=page]{color:var(--ink);background:var(--soft)}
+.jtop{font:800 14px/1 Inter;background:var(--red);color:#fff;padding:7px 10px;border-radius:999px;white-space:nowrap}
+@media(max-width:820px){.nav{position:fixed;left:0;right:0;bottom:0;margin:0;justify-content:space-around;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30}
+.nav a{flex-direction:column;gap:3px;font-size:11px;padding:6px 4px;min-width:52px}.top .jtop{margin-left:auto}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#brief" aria-label="Présid'27 accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2b35ff"/><rect x="14" y="30" width="36" height="22" rx="4" fill="#fff"/><rect x="22" y="12" width="20" height="24" rx="3" fill="#ff3d55"/><rect x="18" y="28" width="28" height="4" rx="2" fill="#0e1033"/></svg>Présid'27</a>
+  <nav class="nav" id="nav" aria-label="Rubriques">
+    <a href="#brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9H4z"/></svg>Brief</a>
+    <a href="#candidats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6.2 4 1.8 4.5 4.5"/></svg>Candidats</a>
+    <a href="#positions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M7 7l-4 5 4 5M17 7l4 5-4 5"/></svg>Positions</a>
+    <a href="#match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="3" transform="rotate(-8 12 12)"/><path d="M9 12l2 2 4-4"/></svg>Match</a>
+    <a href="#sondages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sondages</a>
+    <a href="#actus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>Actus</a>
+  </nav>
+  <span class="jtop" id="jtop">J-…</span>
+</div></header>
+
+<main class="wrap">
+
+<!-- ===================== BRIEF ===================== -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:stretch}
+.count{background:var(--blue);color:#fff;border-radius:28px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.count::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:var(--red);opacity:.9}
+.count small{font-weight:700;opacity:.85;position:relative;z-index:1}
+.big{font:900 clamp(92px,15vw,168px)/.85 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;position:relative;z-index:1}
+.count p{margin:0;position:relative;z-index:1;font-weight:600;max-width:24ch}
+.hemi{padding:14px 14px 8px}.hemi .fig{position:relative;width:100%;height:clamp(250px,34vw,380px)}.hemi svg{position:absolute;inset:0;width:100%;height:100%}
+.hemi h3{font-size:17px}
+.tldr{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tldr .card b{display:block;font:900 28px/1 Archivo,sans-serif;font-stretch:115%;margin-bottom:6px;color:var(--blue2)}
+.tldr .card{font-size:15px}
+.sec{margin-top:36px}.sec>h2{margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl time{font:800 15px/1.2 Archivo,sans-serif;font-stretch:110%;white-space:nowrap}
+.tl li.past{opacity:.5}.tl li.next time{color:var(--red)}
+.tl .k{font-size:12px;font-weight:700;color:var(--mute)}
+.howto{display:grid;gap:12px}.howto .card h3{margin-bottom:6px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gloss dt{font-weight:800}.gloss dd{margin:4px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.tldr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tldr{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-brief" aria-label="Brief">
+  <div class="hero">
+    <div class="count">
+      <small>Avant le 1er tour de la présidentielle</small>
+      <div class="big" id="jbig">J-…</div>
+      <p>1er tour le <b>dimanche 18 avril 2027</b>, second tour le <b>dimanche 2 mai</b>.</p>
+    </div>
+    <div class="card hemi">
+      <h3>L'hémicycle des intentions de vote</h3>
+      <div class="src">Candidats placés de gauche à droite selon le classement usuel des médias ; taille = milieu de la fourchette Ipsos/CEVIPOF de décembre.</div>
+      <div class="fig" id="hemi"></div>
+    </div>
+  </div>
+
+  <div class="tldr" id="tldr"></div>
+
+  <div class="sec two">
+    <div>
+      <h2>Agenda</h2>
+      <p class="lede">Les prochaines échéances qui comptent, de la politique en général jusqu'au second tour.</p>
+      <ul class="tl" id="agenda"></ul>
+    </div>
+    <div>
+      <h2>Voter 101</h2>
+      <p class="lede">Le minimum pour ne pas rater ta première (ou deuxième) présidentielle.</p>
+      <div class="howto">
+        <div class="card"><h3>S'inscrire sur les listes</h3>À 18 ans tu es en principe inscrit d'office si tu as fait ton recensement. Sinon : en mairie ou par courrier jusqu'au <b>vendredi 12 mars 2027</b> ; en ligne, la date limite tombe un peu plus tôt. Vérifie ta situation sur <a href="https://www.service-public.fr">service-public.fr</a>.</div>
+        <div class="card"><h3>Absent le jour J ?</h3>Fais une procuration sur <a href="https://www.maprocuration.gouv.fr">maprocuration.gouv.fr</a>, puis valide-la au commissariat ou à la gendarmerie. Le mandataire peut voter dans une autre commune que la tienne.</div>
+        <div class="card"><h3>Les 500 parrainages</h3>Pour être sur le bulletin, chaque candidat doit réunir 500 signatures d'élus d'au moins 30 départements ou collectivités, envoyées au Conseil constitutionnel avant le <b>12 mars 2027 à 18 h</b>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>Le dico de la campagne</h2>
+    <p class="lede">Les mots que tu vas entendre partout d'ici avril.</p>
+    <dl class="gloss" id="gloss"></dl>
+  </div>
+</section>
+
+<!-- ===================== CANDIDATS ===================== -->
+<style>
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search{flex:1 1 220px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cand{display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;transition:transform .15s}
+.cand:hover{transform:translateY(-3px)}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font:900 19px/1 Archivo,sans-serif;font-stretch:115%;flex:none}
+.who b{display:block;font-size:17px;line-height:1.2}.who span{font-size:14px;color:var(--mute)}.who .av{color:#fff;font-size:inherit}
+.st{font-size:13px;font-weight:600;color:var(--mute)}
+.pl{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px}
+.pl i{flex:1;height:8px;border-radius:9px;background:var(--soft);position:relative;overflow:hidden}
+.pl i em{position:absolute;inset:0 auto 0 0;border-radius:9px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,6,25,.55);display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal.on{display:flex}
+.sheet{background:var(--card);width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px max(4vw,18px) 32px;animation:up .3s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:821px){.modal{align-items:center;padding:24px}.sheet{border-radius:26px}}
+.sheet .x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
+.sheet h2{font-size:clamp(26px,5vw,38px);margin:8px 0 4px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.kv div{background:var(--soft);border-radius:14px;padding:10px 12px;font-size:14px}.kv b{display:block;font-size:17px}
+.th{margin:14px 0 0;padding:0;list-style:none}.th li{padding:10px 0;border-top:1px solid var(--line)}.th li b{display:block;font-size:13px;color:var(--mute);text-transform:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+@media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-candidats" aria-label="Candidats">
+  <h2>Qui se présente ?</h2>
+  <p class="lede">Les candidatures déclarées au 7 décembre 2026, plus celles en suspens. Touche une carte pour la fiche complète. Ordre : sondages d'abord, puis ordre alphabétique.</p>
+  <div class="bar"><input class="search" id="q" type="search" placeholder="Chercher un nom, un parti…" aria-label="Chercher un candidat"></div>
+  <div class="chips" id="blocs" role="group" aria-label="Filtrer par famille politique"></div>
+  <div class="grid" id="cards" style="margin-top:12px"></div>
+  <p class="src" style="margin-top:18px">Une quarantaine de personnes ont annoncé leur candidature ; seules celles qui réuniront 500 parrainages figureront sur le bulletin. Liste complète : <a href="https://poligraph.fr/elections/presidentielle-2027/candidats">Poligraph</a>, <a href="https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932">LCP</a>.</p>
+</section>
+
+<!-- ===================== POSITIONS ===================== -->
+<style>
+.spec{margin:8px 0 30px}
+.spec .grad{height:12px;border-radius:9px;background:linear-gradient(90deg,#8e1b2e,#d6304f,#ef7aa0,#f2b632,#3a6fd8,#5a45c8)}
+.spec .cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.spec .cols div{font-size:14px}.spec .cols b{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.spec .cols span{display:block;font-weight:600;line-height:1.35}
+.spec .hors{margin-top:10px;font-size:14px;color:var(--mute)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:14px}
+.pgrid .card p{margin:8px 0 0;font-size:15px}.pgrid .none{color:var(--mute);font-style:italic}
+.duel{margin-top:36px}
+.sel{min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;font-size:16px;flex:1 1 180px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
+@media(max-width:700px){.spec .cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--mute);font-size:13px}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before{display:none}}
+</style>
+<section class="view" id="v-positions" aria-label="Positions">
+  <h2>Qui pense quoi ?</h2>
+  <p class="lede">Le positionnement de chacun sur l'échiquier, puis leurs propositions thème par thème. Chaque ligne vient d'une source citée ; quand rien de précis n'a été publié, on l'écrit.</p>
+  <div class="spec" id="spec"></div>
+  <h3>Propositions par thème</h3>
+  <div class="chips" id="themes" role="group" aria-label="Choisir un thème" style="margin-top:10px"></div>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="duel">
+    <h2>Mode duel</h2>
+    <p class="lede">Deux candidats face à face, sur tous les thèmes.</p>
+    <div class="bar"><select class="sel" id="d1" aria-label="Candidat 1"></select><select class="sel" id="d2" aria-label="Candidat 2"></select></div>
+    <table class="stack" id="dtab"></table>
+  </div>
+</section>
+
+<!-- ===================== MATCH ===================== -->
+<style>
+.mwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.deck{position:relative;height:360px;touch-action:pan-y}
+.qc{position:absolute;inset:0;border-radius:28px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;background:var(--blue);color:#fff;box-shadow:0 18px 40px -18px rgba(20,25,120,.6);user-select:none;cursor:grab;transition:transform .25s,opacity .25s}
+.qc.back{transform:translateY(14px) scale(.95);opacity:.55;background:var(--soft);color:var(--ink);box-shadow:none}
+.qc .n{font-weight:700;opacity:.8;font-size:14px}
+.qc .s{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,32px);line-height:1.12;font-stretch:112%}
+.qc .ctx{font-size:14px;opacity:.85}
+.qc .stamp{position:absolute;top:22px;right:22px;font:900 18px/1 Archivo;padding:8px 12px;border:3px solid #fff;border-radius:10px;opacity:0;transform:rotate(8deg)}
+.mb{display:flex;gap:10px;margin-top:18px}.mb .btn{flex:1}
+.mb .no{background:var(--red)}.mb .skip{background:var(--soft);color:var(--ink)}
+.prog{height:6px;border-radius:6px;background:var(--soft);margin-top:14px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.res .row{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:10px;align-items:center;padding:8px 0}
+.res .row i{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;display:block}.res .row i em{display:block;height:100%;border-radius:9px}
+.res .row b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.mwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.res .row{grid-template-columns:110px minmax(0,1fr) 58px}}
+</style>
+<section class="view" id="v-match" aria-label="Match">
+  <h2>Match : de qui es-tu le plus proche ?</h2>
+  <p class="lede">13 affirmations tirées des programmes. Glisse à droite si t'es d'accord, à gauche sinon (ou utilise les boutons, ou les flèches du clavier). Le score ne compte que les sujets sur lesquels chaque candidat a pris position publiquement.</p>
+  <div class="mwrap">
+    <div>
+      <div class="deck" id="deck"></div>
+      <div class="mb"><button class="btn no" id="bno">Pas d'accord</button><button class="btn skip" id="bskip">Je passe</button><button class="btn" id="byes">D'accord</button></div>
+      <div class="prog"><i id="prog" style="width:0"></i></div>
+    </div>
+    <div class="card res" id="res">
+      <h3>Ton classement</h3>
+      <p class="src">Il se remplit au fil de tes réponses.</p>
+      <div id="rows"></div>
+      <div class="acts"><button class="btn ghost" id="reset">Recommencer</button></div>
+      <p class="warn">Outil ludique et indicatif : il couvre 8 candidats et quelques sujets seulement. Rien ne remplace la lecture des programmes. Aucune réponse ne quitte ton appareil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SONDAGES ===================== -->
+<style>
+.rows .r{display:grid;grid-template-columns:170px minmax(0,1fr) 96px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rows .r span{font-weight:700;display:flex;gap:8px;align-items:center}
+.track{position:relative;height:18px;border-radius:9px;background:var(--soft)}
+.track em{position:absolute;top:0;bottom:0;border-radius:9px;min-width:8px}
+.rows .r b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:170px minmax(0,1fr) 96px;gap:12px;font-size:12px;color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.split{display:flex;height:46px;border-radius:14px;overflow:hidden;margin:10px 0 6px;font-weight:800;color:#fff}
+.split div{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stats b{display:block;font:900 clamp(32px,4vw,44px)/1 Archivo,sans-serif;font-stretch:115%;color:var(--blue2)}
+.stats p{margin:6px 0 0;font-size:14px}
+@media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rows .r,.axis{grid-template-columns:104px minmax(0,1fr) 76px;gap:8px}.rows .r span{font-size:14px}}
+</style>
+<section class="view" id="v-sondages" aria-label="Sondages">
+  <h2>Ce que disent les sondages</h2>
+  <p class="lede">Un sondage, c'est une photo à un instant T, pas une prédiction. Les barres montrent la fourchette obtenue selon les hypothèses testées (qui est candidat au centre, à droite…), dans la plus grosse enquête du moment.</p>
+  <div class="card">
+    <h3>1er tour : fourchettes de décembre</h3>
+    <p class="src">Ipsos bva / CEVIPOF / Le Monde, 26 nov.–3 déc. 2026, 12 490 inscrits. Zemmour : Toluna Harris Interactive, 2–3 déc. Lecture : Lisnard obtient 13,5 % à 17 % selon les scénarios.</p>
+    <div class="rows" id="polls"></div>
+    <div class="axis"><span></span><div><span>0 %</span><span>10</span><span>20</span><span>30</span><span>40 %</span></div><span></span></div>
+  </div>
+  <div class="sec duo">
+    <div class="card"><h3>Moyennes des agrégateurs</h3><p class="src">Calculées sur tous les sondages publiés.</p><table class="stack" id="agg"></table></div>
+    <div class="card"><h3>Seconds tours testés</h3><p class="src">Toluna Harris Interactive pour M6, RTL et L'Express, 2–3 déc. 2026.</p><div id="duels"></div></div>
+  </div>
+  <div class="sec">
+    <h2>L'humeur du pays</h2>
+    <p class="lede">Même enquête Ipsos/CEVIPOF : ce qui pèsera dans le vote.</p>
+    <div class="stats" id="mood"></div>
+    <p class="src" style="margin-top:12px">Source : <a href="https://www.ipsos.com/fr-fr/presidentielle-2027-intentions-de-vote-enquete-electorale-decembre-2026">Ipsos bva / CEVIPOF, décembre 2026</a>.</p>
+  </div>
+</section>
+
+<!-- ===================== ACTUS ===================== -->
+<style>
+.feed{display:grid;gap:14px;margin-top:12px}
+.news{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px}
+.news time{font:900 22px/1 Archivo,sans-serif;font-stretch:115%}
+.news time small{display:block;font:600 12px Inter;color:var(--mute);margin-top:4px}
+.news h3{font-size:20px;margin:6px 0}
+.news p{margin:6px 0}.news .why{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px}
+.news .why b{color:var(--blue2)}
+.new{background:var(--red);color:#fff}
+@media(max-width:560px){.news{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="view" id="v-actus" aria-label="Actualités">
+  <h2>Les actus qui comptent</h2>
+  <p class="lede">Uniquement l'essentiel pour la présidentielle et la vie politique : chaque info a son résumé et son « pourquoi c'est important ». Mise à jour : 7 décembre 2026.</p>
+  <div class="chips" id="ntags" role="group" aria-label="Filtrer les actus"></div>
+  <div class="feed" id="feed"></div>
+</section>
+
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="sheet" id="sheet"></div></div>
+<div id="toast" role="status" style="position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60"></div>
+
+<footer class="wrap" style="padding:20px 0 30px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)">
+  Présid'27 · appli d'info indépendante et non partisane. Données arrêtées au 7 décembre 2026, chaque info renvoie à sa source. Classement gauche-droite indicatif, selon l'usage des principaux médias.
+</footer>
+
+<script>
+{
+/* ======================= DONNÉES (à mettre à jour) ======================= */
+const UPDATED = '2026-12-07';
+const ELECTION = new Date(2027,3,18);
+const BLOCS = {eg:['Extrême gauche','#8e1b2e'],gr:['Gauche radicale','#d6304f'],g:['Gauche et écologistes','#e0628d'],c:['Centre','#e3a21a'],d:['Droite','#3a6fd8'],ed:['Extrême droite','#5a45c8'],x:['Hors clivage','#6b6f8f']};
+const THEMES = {retraites:'Retraites',eco:'Économie et pouvoir d\'achat',etat:'État et fonctionnaires',immig:'Immigration',secu:'Sécurité et justice',ecolo:'Écologie et énergie',educ:'Éducation et jeunesse',inst:'Institutions',monde:'Europe et monde'};
+const S = {
+ euronews:['Euronews, 17 nov.','https://fr.euronews.com/2026/11/17/dose-de-capitalisation-depart-de-60-a-62-ans-marine-le-pen-devoile-sa-reforme-des-retraite'],
+ lp140:['La Gazette, 140 Md€','https://www.lagazettefrance.fr/article/140-milliards-d-economies-ce-qu-il-faut-retenir-de-l-intervention-de-marine-le-pen'],
+ votonsLP:['Votons, programme RN','https://votons-2027.fr/candidats/le-pen/programme'],
+ rnzem:['Beur FM','https://www.beurfm.net/jordan-bardella-le-pen-et-zemmour-devoilent-leurs-mesures-choc-pour-2027'],
+ debatIA:['LCP, débat IA','https://lcp.fr/actualites/intelligence-artificielle-fonction-publique-modele-social-europe-ce-qu-il-faut-retenir'],
+ appel:['Toute l\'Europe, appel','https://www.touteleurope.eu/vie-politique-des-etats-membres/proces-des-assistants-du-rn-marine-le-pen-condamnee-en-appel-mais-eligible-a-l-election-presidentielle-2027/'],
+ lfi:['LCP, programme LFI','https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841'],
+ lfi2:['L\'Essentiel de l\'éco','https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/'],
+ lfi3:['L\'Essentiel de l\'éco, retraites','https://lessentieldeleco.fr/9727-programme-de-melenchon-ce-qui-changerait-pour-votre-salaire-vos-impots-et-votre-retraite/'],
+ lis1:['L\'Essentiel de l\'éco, Lisnard','https://lessentieldeleco.fr/9412-david-lisnard-un-programme-de-rupture-pour-la-droite/'],
+ lis2:['Cryptoast, Lisnard','https://cryptoast.fr/david-lisnard-programme-200-milliards-economies-salaires-nets/'],
+ lis3:['Économie Matin, retraites','https://www.economiematin.fr/?p=243853'],
+ lis4:['Acteurs publics','https://acteurspublics.fr/articles/reforme-de-letat-david-lisnard-defend-un-etat-moins-bureaucratique-et-plus-decentralise/'],
+ lisLCP:['LCP, dynamique Lisnard','https://lcp.fr/actualites/presidentielle-2027-david-lisnard-candidat-de-l-automne-ou-ascension-durable-445996'],
+ glu1:['Public Sénat, 200 Md€','https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique'],
+ glu2:['RFI via Dakaractu','https://www.dakaractu.com/Presidentielle-en-France-Raphael-Glucksmann-presente-son-projet-de-revolution-ecologique_a278006.amp.html'],
+ glu3:['LCP, premières pistes','https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme'],
+ gluP:['RTS, primaire','https://www.rts.ch/info/monde/2026/article/presidentielle-2027-en-france-raphael-glucksmann-candidat-de-la-gauche-sociale-democrate-29382642.html'],
+ phi:['Public Sénat, projet Philippe','https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et'],
+ att1:['Sud Radio','https://www.sudradio.fr/societe/ecole-salaires-frontieres-et-ia-les-quatre-chantiers-capitaux-presidentiels-de-gabriel-attal'],
+ att2:['info.fr, plan Attal','https://info.fr/plan-attal-100000-postes-fonctionnaires-supprimes-zero-deficit/'],
+ att3:['Presse-citron','https://www.presse-citron.net/gabriel-attal-salaire-median/'],
+ att4:['Toute l\'Europe','https://www.touteleurope.eu/?p=326328'],
+ ret:['Public Sénat, plan Retailleau','https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu'],
+ zem:['Zinfos974 / TF1','https://www.zinfos974.com/presidentielle-2027-eric-zemmour-repart-en-campagne-pour-conserver-une-france-francaise/'],
+ zem2:['Europe 1','https://www.europe1.fr/politique/presidentielle-2027-comment-eric-zemmour-prepare-sa-candidature-1051160'],
+ lcpList:['LCP, liste des candidats','https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932'],
+ tondel:['MonVote2027','https://monvote2027.fr/candidat/tondelier'],
+ riner:['Public Sénat, Riner','https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-judoka-teddy-riner-se-lance-dans-la-course-a-lelysee-au-milieu-dune-multitude-de-candidats'],
+ riner2:['LCP, départs','https://lcp.fr/actualites/presidentielle-departs-en-serie-dans-l-equipe-de-campagne-de-teddy-riner-446152'],
+ te:['Toute l\'Europe, candidats','https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/'],
+ mv:['MonVote2027, candidats','https://monvote2027.fr/candidats'],
+ ipsos:['Ipsos / CEVIPOF','https://www.ipsos.com/fr-fr/presidentielle-2027-intentions-de-vote-enquete-electorale-decembre-2026'],
+ harris:['Toute l\'Europe, Harris','https://touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-david-lisnard-au-coude-a-coude-avec-jean-luc-melenchon-au-premier-tour-et-avec-marine-le-pen-au-second-selon-un-nouveau-sondage'],
+ wpoll:['Wikipédia, sondages','https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027'],
+};
+/* x = position indicative sur l'axe gauche-droite (0-100), null = hors axe ; poll = [bas, haut] en % */
+const C = [
+ {id:'lepen',n:'Marine Le Pen',sn:'Le Pen',p:'Rassemblement national',b:'ed',x:88,age:58,role:'Députée du Pas-de-Calais',st:'Candidate déclarée le 7 juillet 2026',poll:[29.5,34],prev:'2022 : 23,15 % au 1er tour, 41,45 % au second',
+  bio:'Condamnée en appel le 7 juillet 2026 dans l\'affaire des assistants parlementaires du FN, mais sa peine d\'inéligibilité ferme (15 mois) est déjà purgée : elle est éligible. Son pourvoi en cassation doit être jugé avant le 1er tour. Jordan Bardella, président du RN, la soutient.',
+  t:{retraites:'Abroger la réforme de 2023 au 1er janvier 2028 ; départ entre 60 et 62 ans selon l\'âge du premier emploi stable ; pilier de capitalisation obligatoire pour les moins de 52 ans ; référendum évoqué.',eco:'140 Md€ d\'économies d\'ici 2032 ; réindexer les retraites sur l\'inflation ; minimum vieillesse porté à 1 000 € par mois.',etat:'S\'appuyer sur l\'IA pour moderniser la fonction publique (débat du 4 décembre).',immig:'Restreindre l\'immigration ; « priorité nationale », notamment dans les HLM, assumée par Jordan Bardella.',inst:'Possible référendum pour adopter la réforme des retraites.'},
+  s:['euronews','lp140','votonsLP','rnzem','debatIA','appel']},
+ {id:'melenchon',n:'Jean-Luc Mélenchon',p:'La France insoumise',b:'gr',x:14,age:75,role:'Fondateur de LFI',st:'Candidat déclaré en mai 2026',poll:[17.5,17.5],prev:'2022 : 21,95 % au 1er tour',
+  bio:'Quatrième candidature. Programme « L\'Avenir en commun » (1 069 mesures) présenté au Bourget le 7 novembre. Les Écologistes ont annoncé le 30 novembre un accord : Marine Tondelier se retirerait en sa faveur si les adhérents l\'approuvent (vote du 10 au 13 décembre).',
+  t:{retraites:'Abroger la réforme de 2023 (retour à 62 ans), puis rétablir la retraite à 60 ans à taux plein avec 40 annuités, sans date fixée.',eco:'Smic à 1 700 € net ; blocage des prix des produits de première nécessité ; rétablissement de l\'ISF. Chiffrage promis début 2027.',ecolo:'L\'écologie passe en tête du programme ; service écologique obligatoire.',inst:'VIe République, désormais en dernière partie du programme.',monde:'Sortie de l\'OTAN.'},
+  s:['lfi','lfi2','lfi3']},
+ {id:'lisnard',n:'David Lisnard',p:'Nouvelle Énergie',b:'d',x:72,age:57,role:'Maire de Cannes, président de l\'Association des maires de France',st:'Candidat déclaré',poll:[13.5,17],prev:'Première candidature',
+  bio:'A quitté LR le 25 mars 2026 en contestant le mode de désignation du candidat. Passé d\'environ 3 % à 12-17 % cet automne, il est désormais 3e des sondages. Participe au projet de primaire de la droite et du centre.',
+  t:{retraites:'Relever l\'âge de départ, puis ajouter un étage de capitalisation obligatoire (3 points de cotisation) ; désindexer les pensions au-dessus de 2 000 € par mois.',eco:'Environ 200 Md€ d\'économies : 120 Md€ pour hausser le salaire net via la baisse des cotisations, 40 Md€ de baisse des impôts de production (suppression C3S et CVAE), 40 Md€ pour les comptes publics.',etat:'Ne plus remplacer les agents qui quittent la fonction publique, en commençant par les fonctions administratives ; diviser par deux le stock de normes.',inst:'Référendum constitutionnel, notamment pour passer outre certaines censures du Conseil constitutionnel.'},
+  s:['lis1','lis2','lis3','lis4','lisLCP']},
+ {id:'glucksmann',n:'Raphaël Glucksmann',p:'Place publique, soutenu par le PS',b:'g',x:36,age:47,role:'Député européen, coprésident de Place publique',st:'Désigné par la primaire sociale-démocrate le 11 octobre 2026 (66,17 %)',poll:[11,14],prev:'Première candidature',
+  bio:'Exclut toute alliance avec LFI. Soutenu notamment par Olivier Faure, Jérôme Guedj et, depuis le 3 décembre, Karim Bouamrane, qui s\'est retiré en sa faveur.',
+  t:{eco:'Plan de 200 Md€ pour une « République écologique ».',ecolo:'« 100 jours de révolution écologique » pour sortir des énergies fossiles ; pérenniser le nucléaire en complément des renouvelables ; leasing social élargi.',educ:'Service civique obligatoire (premières pistes) ; « plan Marshall » de la formation face à l\'IA.',secu:'Veut faire de la sécurité un axe majeur pour la gauche.',inst:'Convention citoyenne (premières pistes).'},
+  s:['glu1','glu2','glu3','gluP','debatIA']},
+ {id:'philippe',n:'Édouard Philippe',p:'Horizons',b:'c',x:62,age:56,role:'Président d\'Horizons, ancien Premier ministre (2017-2020)',st:'Candidat déclaré ; projet présenté le 18 novembre 2026',poll:[7.5,12],prev:'Première candidature',
+  bio:'Refuse de participer à la primaire de la droite et du centre. En net recul dans les sondages cet automne.',
+  t:{retraites:'Départ à 65 ans et 45 ans de cotisation, avec une dose de capitalisation ; pilotage confié aux partenaires sociaux.',eco:'Baisse de 50 Md€ des impôts de production financée par 50 Md€ d\'aides aux entreprises en moins ; déficit visé à 2-2,5 % et « règle d\'or » ; « revenir sur les 35 heures » ; chômage indemnisé 12 mois maximum (sauf seniors).',etat:'250 000 postes de fonctionnaires en moins sur le quinquennat grâce à l\'IA (un départ sur trois remplacé dans les fonctions de bureau).',immig:'Diviser par deux les titres de séjour, quotas, moratoire sur le regroupement familial.',secu:'Peines plancher, 30 000 places de prison, reconnaissance faciale ciblée.',ecolo:'Relance du nucléaire (8 réacteurs de plus que les 6 annoncés) ; suppression du « zéro artificialisation nette ».',educ:'Autonomie des établissements, +20 % de salaire pour les profs, moins d\'élèves par classe ; frais de notaire supprimés pour le premier achat des moins de 35 ans ; 350 € d\'allocations dès le 1er enfant.'},
+  s:['phi']},
+ {id:'attal',n:'Gabriel Attal',p:'Renaissance',b:'c',x:56,age:37,role:'Secrétaire général de Renaissance, ancien Premier ministre',st:'Candidat déclaré le 22 mai 2026',poll:[3,7.5],prev:'Première candidature',
+  bio:'Ses quatre « chantiers capitaux » : école, salaires, frontières et IA. Partie prenante du projet de primaire de la droite et du centre.',
+  t:{eco:'Zéro déficit en 2037 ; TVA sociale ; objectif d\'un salaire médian au niveau des États-Unis.',etat:'Supprimer 100 000 postes de fonctionnaires.',immig:'Les « frontières » sont l\'un de ses quatre chantiers prioritaires.',educ:'L\'école est l\'un de ses quatre chantiers prioritaires.',inst:'Référendum sur une « règle d\'or » budgétaire, espéré au 1er semestre 2027.',monde:'Souveraineté économique européenne face aux surcapacités industrielles chinoises.'},
+  s:['att1','att2','att3','att4']},
+ {id:'retailleau',n:'Bruno Retailleau',p:'Les Républicains',b:'d',x:76,age:66,role:'Président de LR, sénateur de Vendée',st:'Désigné par les adhérents LR le 19 avril 2026',poll:[3,9],prev:'Première candidature',
+  bio:'Ancien ministre de l\'Intérieur (2024-2025). Favorable à une primaire de la droite et du centre en janvier.',
+  t:{retraites:'Décote pour les départs entre 63 et 65 ans ; part de capitalisation.',eco:'Environ 197 Md€ d\'économies sur 5 ans et 56 Md€ de baisses d\'impôts ; suppression des impôts de production ; heures supplémentaires sans cotisations.',etat:'Ne pas remplacer 400 000 fonctionnaires partant à la retraite.',immig:'Moins de regroupement familial et d\'étudiants étrangers ; par référendum : 5 ans de résidence et de travail avant les aides non contributives, asile traité hors des frontières.',ecolo:'Fin du soutien public aux nouvelles installations solaires et éoliennes.',inst:'« Règle d\'or » d\'équilibre des comptes inscrite dans la Constitution par référendum.'},
+  s:['ret','lis1']},
+ {id:'zemmour',n:'Éric Zemmour',p:'Reconquête',b:'ed',x:96,age:68,role:'Président de Reconquête',st:'Candidat déclaré le 10 novembre 2026',poll:[5,5],prev:'2022 : 7,07 % au 1er tour',
+  bio:'Deuxième candidature, pour « conserver une France française » selon ses mots. Fait campagne en binôme avec Sarah Knafo, chargée de l\'économie.',
+  t:{immig:'Renvoyer les étrangers condamnés, les sans-papiers, et les étrangers en situation régulière restés trop longtemps sans emploi.'},
+  s:['zem','zem2','rnzem']},
+ {id:'villepin',n:'Dominique de Villepin',sn:'Villepin',p:'La France humaniste',b:'c',x:50,age:73,role:'Ancien Premier ministre (2005-2007)',st:'Candidat déclaré le 20 novembre 2026',poll:[2.5,4],bio:'Fondateur de La France humaniste. Critique vivement le programme libéral de David Lisnard.',t:{},s:['lcpList','ipsos']},
+ {id:'riner',n:'Teddy Riner',p:'Sans parti',b:'x',x:null,age:37,role:'Quintuple champion olympique de judo',st:'Candidat déclaré le 9 novembre 2026',poll:[1.5,3],bio:'Se dit « ni de droite, ni de gauche », slogan « La France qu\'on veut ». Campagne fragilisée : départs dans son équipe, environ 100 parrainages revendiqués sur les 500 requis. Il dément tout retrait.',t:{retraites:'Favorable à une réforme « car le système actuel ne tient pas ».',eco:'Augmenter le salaire net en allégeant les charges.'},s:['riner','riner2']},
+ {id:'tondelier',n:'Marine Tondelier',p:'Les Écologistes',b:'g',x:30,age:40,role:'Secrétaire nationale des Écologistes',st:'Retrait annoncé au profit de Mélenchon, soumis au vote des adhérents (10-13 déc.)',poll:null,bio:'Désignée candidate par son parti le 21 septembre 2026. Programme « Pour une prospérité écologique » présenté en juillet 2026.',t:{},s:['tondel']},
+ {id:'polony',n:'Natacha Polony',p:'Nous sommes la France',b:'x',x:null,age:null,role:'Journaliste et essayiste',st:'Candidate',poll:[1,1],bio:'Fondatrice du mouvement Nous sommes la France.',t:{},s:['mv','ipsos']},
+ {id:'roussel',n:'Fabien Roussel',p:'Parti communiste français',b:'gr',x:20,age:57,role:'Secrétaire national du PCF',st:'Candidat',poll:null,prev:'2022 : 2,28 %',bio:'Maire de Saint-Amand-les-Eaux. Candidat du PCF pour la deuxième fois.',t:{},s:['mv','lcpList']},
+ {id:'arthaud',n:'Nathalie Arthaud',p:'Lutte ouvrière',b:'eg',x:3,age:56,role:'Porte-parole de LO',st:'Candidate pour la 4e fois',poll:null,bio:'Candidate de Lutte ouvrière à chaque présidentielle depuis 2012.',t:{},s:['te']},
+ {id:'kazib',n:'Anasse Kazib',p:'Révolution permanente',b:'eg',x:5,age:null,role:'Cheminot, syndicaliste SUD-Rail',st:'Candidat',poll:null,bio:'Candidat de Révolution permanente.',t:{},s:['mv']},
+ {id:'labib',n:'Selma Labib',p:'NPA-Révolutionnaires',b:'eg',x:6,age:null,role:'Porte-parole du NPA-R',st:'Candidate désignée',poll:null,bio:'Désignée par le NPA-Révolutionnaires, issu d\'une scission du NPA.',t:{},s:['te']},
+ {id:'batho',n:'Delphine Batho',p:'Génération écologie',b:'g',x:31,age:54,role:'Députée des Deux-Sèvres',st:'Candidate déclarée depuis le 25 novembre 2025',poll:null,bio:'Ancienne ministre de l\'Écologie. Veut « reconstruire une écologie capable de gouverner ».',t:{},s:['te']},
+ {id:'cazeneuve',n:'Bernard Cazeneuve',p:'La Convention',b:'g',x:40,age:63,role:'Ancien Premier ministre (2016-2017)',st:'Candidat déclaré',poll:null,bio:'Fondateur de La Convention, à la gauche sociale-démocrate.',t:{},s:['mv']},
+ {id:'bertrand',n:'Xavier Bertrand',p:'Nous France',b:'d',x:66,age:61,role:'Président de la région Hauts-de-France',st:'Candidature annoncée',poll:null,bio:'Candidat en dehors de LR, avec son mouvement Nous France.',t:{},s:['mv']},
+ {id:'nda',n:'Nicolas Dupont-Aignan',p:'Debout la France',b:'d',x:82,age:65,role:'Maire de Yerres',st:'Candidat pour la 4e fois',poll:null,prev:'2022 : 2,06 %',bio:'Président de Debout la France, souverainiste.',t:{},s:['te']},
+ {id:'philippot',n:'Florian Philippot',p:'Les Patriotes',b:'x',x:null,age:45,role:'Président des Patriotes',st:'Candidat déclaré',poll:null,bio:'Souverainiste, favorable à la sortie de l\'Union européenne.',t:{},s:['te']},
+ {id:'asselineau',n:'François Asselineau',p:'UPR',b:'x',x:null,age:69,role:'Président de l\'UPR',st:'Candidat déclaré',poll:null,bio:'Partisan d\'une sortie de l\'UE, de l\'euro et de l\'OTAN.',t:{},s:['te']},
+ {id:'branco',n:'Juan Branco',p:'Les Ruches',b:'x',x:null,age:37,role:'Avocat et essayiste',st:'Candidat déclaré',poll:null,bio:'Soutenu par le mouvement des Ruches.',t:{},s:['mv']},
+];
+const MAIN = ['lepen','melenchon','lisnard','glucksmann','philippe','attal','retailleau','zemmour'];
+/* Match : positions 1 = d'accord, -1 = contre, absent = pas de position publique trouvée */
+const Q = [
+ {s:'On doit pouvoir partir à la retraite avant 62 ans, en revenant sur la réforme de 2023.',c:'La réforme de 2023 porte l\'âge légal progressivement à 64 ans.',p:{lepen:1,melenchon:1,lisnard:-1,philippe:-1,retailleau:-1}},
+ {s:'Une part de capitalisation doit compléter nos retraites.',c:'Capitalisation : chacun épargne pour sa propre retraite, placée sur les marchés.',p:{lepen:1,melenchon:-1,lisnard:1,philippe:1,retailleau:1}},
+ {s:'Il faut réduire fortement le nombre de fonctionnaires.',c:'Les projets vont de -100 000 postes à des centaines de milliers de départs non remplacés.',p:{melenchon:-1,lisnard:1,philippe:1,attal:1,retailleau:1}},
+ {s:'Pour augmenter les salaires, mieux vaut baisser les cotisations qu\'augmenter le Smic par décision de l\'État.',c:'Le Smic est à 1 502 € net depuis le 1er décembre 2026.',p:{melenchon:-1,lisnard:1,attal:1}},
+ {s:'Il faut réduire nettement l\'immigration (titres de séjour, regroupement familial).',c:'Le regroupement familial permet à un étranger installé de faire venir sa famille.',p:{lepen:1,melenchon:-1,philippe:1,retailleau:1,zemmour:1}},
+ {s:'La France doit continuer à miser sur le nucléaire.',c:'Six nouveaux réacteurs EPR2 sont déjà annoncés.',p:{glucksmann:1,philippe:1}},
+ {s:'Les impôts de production des entreprises doivent baisser fortement, voire disparaître.',c:'Ce sont des taxes payées par les entreprises même sans bénéfice.',p:{lisnard:1,philippe:1,retailleau:1}},
+ {s:'Il faut rétablir l\'impôt sur la fortune (ISF).',c:'L\'ISF a été remplacé en 2018 par un impôt sur la seule fortune immobilière.',p:{melenchon:1}},
+ {s:'Il faut revenir sur les 35 heures.',c:'La durée légale du travail est de 35 heures par semaine depuis 2000.',p:{philippe:1}},
+ {s:'Les grandes réformes doivent passer par un référendum.',c:'Retraites, immigration, règle d\'or : plusieurs candidats promettent de consulter directement les Français.',p:{lepen:1,lisnard:1,attal:1,retailleau:1}},
+ {s:'La France devrait quitter l\'OTAN.',c:'L\'OTAN est l\'alliance militaire qui réunit notamment les États-Unis et la plupart des pays européens.',p:{melenchon:1}},
+ {s:'L\'État doit investir des centaines de milliards dans la transition écologique.',c:'L\'été 2026 a été marqué par des événements climatiques extrêmes.',p:{melenchon:1,glucksmann:1,retailleau:-1}},
+ {s:'Il faut revenir vite à l\'équilibre des comptes publics, quitte à couper fortement les dépenses.',c:'Le budget 2027 vise un déficit de 5 % du PIB, après 5,4 % en 2026.',p:{lepen:1,lisnard:1,philippe:1,attal:1,retailleau:1}},
+];
+const AGG = [
+ ['Sondax','7 déc.',31.1,17.4,13.7,'https://sondax.fr/'],
+ ['PrésiTracker','3 déc.',32.2,18.2,13.4,'https://presitracker.fr/'],
+ ['Votons','7 déc.',32.2,17.9,null,'https://votons-2027.fr/sondages'],
+];
+const DUELS = [['lepen',69,'melenchon',31],['lepen',50,'lisnard',50]];
+const MOOD = [['76 %','jugent la santé déterminante pour leur vote'],['71 %','citent le pouvoir d\'achat comme enjeu déterminant'],['82 %','trouvent la situation de la dette et du déficit mauvaise'],['65 %','des 18-24 ans sont certains d\'aller voter, +22 points par rapport à fin 2021'],['77 %','des Français s\'intéressent à la présidentielle'],['63 %','préfèrent un dirigeant prêt au compromis'],['70 %','trouvent qu\'il y a trop d\'idées et de comportements radicaux'],['76 %','s\'attendent à une dégradation du pays dans les mois à venir']];
+const AGENDA = [
+ ['2026-12-07','7 déc.','Annonces de Sébastien Lecornu pour les lycéens et étudiants (15 h 30)','Jeunesse'],
+ ['2026-12-10','10-13 déc.','Vote des adhérents écologistes : maintenir Tondelier ou se rallier à Mélenchon','Campagne'],
+ ['2026-12-16','16 déc.','Cour de cassation : audience sur les QPC de Marine Le Pen','Justice'],
+ ['2026-12-17','17 déc.','Budget 2027 : fin du délai de 70 jours, ordonnances possibles','Parlement'],
+ ['2026-12-19','19 déc.','Nouvelle journée de mobilisation lycéenne et sociale','Jeunesse'],
+ ['2027-01-17','Janvier','Primaire de la droite et du centre envisagée (dates à confirmer)','Campagne'],
+ ['2027-03-12','12 mars','Dernier jour pour les 500 parrainages (18 h) et pour s\'inscrire en mairie','Élection'],
+ ['2027-04-01','Début avril','Au plus tard : décision de la Cour de cassation sur le pourvoi de Marine Le Pen ; liste officielle des candidats','Élection'],
+ ['2027-04-05','5 avril','Début de la campagne officielle','Élection'],
+ ['2027-04-18','18 avril','1er tour (le 17 dans certains territoires d\'outre-mer)','Élection'],
+ ['2027-05-02','2 mai','Second tour (le 1er mai dans certains territoires)','Élection'],
+ ['2027-05-13','13 mai','Fin du mandat d\'Emmanuel Macron','Élection'],
+];
+const GLOSS = [
+ ['Parrainage','Signature d\'un élu (maire, parlementaire…) qui permet à un candidat de se présenter. Il en faut 500.'],
+ ['Primaire','Vote organisé par un camp pour désigner un candidat unique et éviter de se diviser au 1er tour.'],
+ ['49.3','Article de la Constitution qui permet au gouvernement de faire adopter un texte sans vote, au risque d\'une motion de censure.'],
+ ['Motion de censure','Vote des députés qui, s\'il obtient la majorité, fait tomber le gouvernement.'],
+ ['QPC','Question prioritaire de constitutionnalité : on demande au Conseil constitutionnel si une loi appliquée dans un procès respecte la Constitution.'],
+ ['Marge d\'erreur','Un sondage à ±2 points veut dire qu\'un candidat à 17 % peut en réalité être entre 15 et 19 %.'],
+ ['Report de voix','La façon dont les électeurs d\'un candidat éliminé votent au second tour.'],
+ ['Impôts de production','Taxes payées par les entreprises sur leur activité, qu\'elles fassent des bénéfices ou non (CVAE, C3S…).'],
+ ['Capitalisation','Système où chacun épargne pour sa propre retraite, contre la répartition où les actifs paient pour les retraités.'],
+];
+const NEWS = [
+ {d:'2026-12-07',g:'Jeunesse',h:'Lecornu dévoile ses mesures pour les lycéens et étudiants',t:'Conférence de presse à 15 h 30 à Matignon, après deux mois et demi de blocages. Sont évoquées des places en plus dans le supérieur et des bourses pour les étudiants des classes moyennes, intégrées au budget 2027.',w:'Parti le 17 septembre d\'un lycée de Créteil, le mouvement réclame un plan de 10 Md€ pour l\'école, la fin de Parcoursup et des profs remplacés. Une nouvelle mobilisation est appelée le 19 décembre.',s:[['franceinfo','https://www.franceinfo.fr/societe/education/blocage-des-lycees/direct-mobilisation-de-la-jeunesse-sebastien-lecornu-presente-de-nouvelles-mesures-pour-les-lyceens-et-les-etudiants_8318181.html'],['France 24','https://www.france24.com/fr/info-en-continu/20261204-mouvement-de-la-jeunesse-des-annonces-attendues-lundi-la-situation-tr%C3%A8s-tendue-dans-certains-lyc%C3%A9es'],['Ouest-France','https://www.ouest-france.fr/societe/manifestation/mobilisation-lyceenne-et-sociale-les-appels-a-manifester-se-multiplient-pour-le-samedi-19-decembre-338380a6-efcb-11f1-92a4-d1a3d49e8576']]},
+ {d:'2026-12-06',g:'Sondages',h:'Lisnard à 16 %, à un point de Mélenchon',t:'Le baromètre Toluna Harris Interactive le crédite de 16 à 18 % au 1er tour, en hausse de 5 points en deux semaines. Au second tour, il ferait jeu égal avec Marine Le Pen (50-50).',w:'C\'est la première fois qu\'un candidat de droite ou du centre est testé à égalité face à Le Pen. Ses rivaux, de Mélenchon à Villepin, ciblent désormais son programme libéral.',s:[['Toute l\'Europe','https://touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-david-lisnard-au-coude-a-coude-avec-jean-luc-melenchon-au-premier-tour-et-avec-marine-le-pen-au-second-selon-un-nouveau-sondage'],['Ouest-France','https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-les-candidats-de-tout-bord-tirent-a-boulets-rouges-sur-david-lisnard-et-cela-le-fait-doucement-rire-e92c1804-f210-11f1-bc2f-c3f38f7e51a5']]},
+ {d:'2026-12-04',g:'Campagne',h:'Premier grand débat à cinq, consacré à l\'IA',t:'Attal, Glucksmann, Le Pen, Philippe et Retailleau ont débattu près de deux heures sur BFMTV, en marge du sommet Adopt AI au Grand Palais.',w:'Les clivages sont apparus sur l\'emploi public : la droite et le centre veulent réduire les effectifs grâce à l\'IA, Glucksmann plaide pour un « plan Marshall » de la formation.',s:[['LCP','https://lcp.fr/actualites/intelligence-artificielle-fonction-publique-modele-social-europe-ce-qu-il-faut-retenir'],['Quartz','https://fr.qz.com/cinq-candidats-presidentielle-debattu-ia-grand-palais-120426']]},
+ {d:'2026-12-03',g:'Sondages',h:'Enquête géante Ipsos/CEVIPOF : Le Pen en tête mais en léger recul',t:'Sur 12 490 inscrits, Marine Le Pen recueille 29,5 à 34 %, Mélenchon 17,5 % (+2), Lisnard 13,5 à 17 %. Philippe recule nettement.',w:'Les jeunes se mobilisent : 65 % des 18-24 ans se disent certains d\'aller voter, 22 points de plus qu\'en décembre 2021.',s:[['Ipsos','https://www.ipsos.com/fr-fr/presidentielle-2027-intentions-de-vote-enquete-electorale-decembre-2026']]},
+ {d:'2026-12-03',g:'Campagne',h:'Karim Bouamrane se retire et soutient Glucksmann',t:'Le socialiste, candidat sans passer par la primaire, jette l\'éponge.',w:'La gauche sociale-démocrate se resserre autour d\'un seul candidat.',s:[['Wikipedia (EN)','https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election']]},
+ {d:'2026-12-02',g:'Parlement',h:'Budget 2027 : le gouvernement se prépare au 49.3',t:'Le Conseil des ministres a autorisé le recours au 49.3 pour les deux budgets, que l\'Assemblée a rejetés (458 voix contre la partie recettes le 4 novembre). Le budget vise un déficit de 5 % du PIB.',w:'Un 49.3 expose le gouvernement Lecornu à une motion de censure. Faute d\'accord, des ordonnances deviennent possibles après le 17 décembre.',s:[['Public Sénat','https://www.publicsenat.fr/actualites/politique/budget-2027-calendrier-49-3-ordonnancesquelles-sont-les-echeances-a-venir-et-les-scenarios-possibles'],['LCP','https://lcp.fr/dossiers/budget-2027-440523'],['CNews','https://www.cnews.fr/france/2026-11-20/budget-2027-le-senat-examine-le-projet-de-loi-de-finances-ce-vendredi-alors-que']]},
+ {d:'2026-12-01',g:'Campagne',h:'Teddy Riner : départs en série dans son équipe',t:'Le responsable de ses parrainages et sa directrice de la communication sont partis ; le judoka revendique environ 100 promesses de parrainages sur 500. Il a démenti tout retrait le 2 décembre.',w:'Sans 500 parrainages d\'ici le 12 mars, pas de bulletin à son nom.',s:[['LCP','https://lcp.fr/actualites/presidentielle-departs-en-serie-dans-l-equipe-de-campagne-de-teddy-riner-446152'],['Le Tribunal du Net','https://www.letribunaldunet.fr/politique/teddy-riner-dement-abandon-candidature-presidentielle-2027.html']]},
+ {d:'2026-11-30',g:'Campagne',h:'Accord LFI-Écologistes : Tondelier prête à se retirer pour Mélenchon',t:'Les deux partis ont annoncé un projet d\'accord. Les adhérents écologistes votent du 10 au 13 décembre.',w:'Si l\'accord passe, la gauche se réorganise en deux pôles : Mélenchon d\'un côté, Glucksmann de l\'autre.',s:[['France 24','https://www.france24.com/fr/france/20261204-presidentielle-2027-%C3%A9cologistes-lfi-presque-allies-droite-dans-impasse-recap-hebdo'],['MonVote2027','https://monvote2027.fr/candidat/tondelier']]},
+ {d:'2026-11-21',g:'Campagne',h:'François Ruffin renonce',t:'Le député de la Somme retire sa candidature sans soutenir personne.',w:'Il réclamait une primaire de toute la gauche, qui n\'a jamais eu lieu.',s:[['Touch Actu','https://touch-actu.fr/actualites/portraits-politiques-775657-presidentielle-2027-melenchon-au-havre-glucksmann-et-roussel-dimanche-ou-en-est-la-gauche']]},
+ {d:'2026-11-20',g:'Campagne',h:'Dominique de Villepin se lance',t:'L\'ancien Premier ministre officialise sa candidature avec La France humaniste.',w:'Il est crédité de 2,5 à 4 % dans l\'enquête Ipsos de décembre.',s:[['LCP','https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932']]},
+ {d:'2026-11-18',g:'Programmes',h:'Édouard Philippe présente un projet « massif et sérieux »',t:'Retraite à 65 ans avec capitalisation, 250 000 postes de fonctionnaires en moins, retour sur les 35 heures, +20 % pour les profs.',w:'C\'est l\'un des programmes les plus détaillés à ce stade de la campagne.',s:[['Public Sénat','https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et']]},
+ {d:'2026-11-17',g:'Campagne',h:'Droite et centre : accord de principe sur une primaire en janvier',t:'Les équipes d\'Attal, Retailleau et Lisnard s\'entendent sur une primaire à deux tours. Dates envisagées : 17 et 24 ou 24 et 31 janvier.',w:'Édouard Philippe refuse d\'y participer : sans lui, le camp resterait divisé au 1er tour.',s:[['France 24','https://www.france24.com/fr/france/20261117-equipes-attal-retailleau-lisnard-avancent-sur-une-primaire-droite-centre-sans-edouard-philippe-presidentielle-2027-election-candidats-lr-nouvelle-energie-renaissance'],['i24NEWS','https://www.i24news.tv/fr/actu/france/artc-presidentielle-2027-attal-retailleau-et-lisnard-s-accordent-sur-une-primaire-de-la-droite-et-du-centre']]},
+ {d:'2026-11-17',g:'Programmes',h:'Le Pen dévoile sa réforme des retraites',t:'Départ entre 60 et 62 ans selon l\'âge du premier emploi stable, capitalisation obligatoire pour les moins de 52 ans, coût net estimé à 10,1 Md€.',w:'Elle évoque un référendum pour la faire adopter.',s:[['Euronews','https://fr.euronews.com/2026/11/17/dose-de-capitalisation-depart-de-60-a-62-ans-marine-le-pen-devoile-sa-reforme-des-retraite']]},
+ {d:'2026-11-10',g:'Campagne',h:'Éric Zemmour candidat pour la deuxième fois',t:'Annonce au 20 heures de TF1.',w:'Il avait obtenu 7,07 % en 2022 ; il est autour de 5 % dans les sondages actuels.',s:[['Zinfos974','https://www.zinfos974.com/presidentielle-2027-eric-zemmour-repart-en-campagne-pour-conserver-une-france-francaise/']]},
+ {d:'2026-11-09',g:'Pouvoir d\'achat',h:'Smic à 1 502 € net depuis le 1er décembre',t:'Hausse anticipée de 1,6 % annoncée après une conférence sociale. Sur l\'année, le Smic a progressé de 5,3 %.',w:'Les syndicats jugent la hausse insuffisante ; la CGT réclamait 150 €. Le pouvoir d\'achat reste un enjeu clé du vote.',s:[['Public Sénat','https://www.publicsenat.fr/actualites/politique/pouvoir-dachat-sebastien-lecornu-annonce-une-hausse-anticipee-du-smic-a-1-502-euros-des-le-1er-decembre'],['info.gouv.fr','https://www.info.gouv.fr/actualite/conference-sociale-hausse-du-smic-de-1-6']]},
+ {d:'2026-11-09',g:'Campagne',h:'Teddy Riner annonce sa candidature',t:'Le judoka se lance en vidéo sur les réseaux, « ni de droite, ni de gauche ».',w:'Une candidature de célébrité inédite à ce niveau, qui doit encore trouver ses 500 parrainages.',s:[['Public Sénat','https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-judoka-teddy-riner-se-lance-dans-la-course-a-lelysee-au-milieu-dune-multitude-de-candidats']]},
+ {d:'2026-11-07',g:'Programmes',h:'Mélenchon présente « L\'Avenir en commun » au Bourget',t:'Smic à 1 700 € net, retour à 62 puis 60 ans, blocage des prix, sortie de l\'OTAN. L\'écologie passe en tête du programme.',w:'Le chiffrage, très attendu, est promis pour début 2027.',s:[['LCP','https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841']]},
+ {d:'2026-10-12',g:'Programmes',h:'Retailleau promet près de 200 Md€ d\'économies',t:'Dont 400 000 fonctionnaires non remplacés et un référendum sur l\'immigration et la règle d\'or.',w:'Le plan d\'économies le plus ambitieux présenté à ce moment-là.',s:[['Public Sénat','https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu']]},
+ {d:'2026-10-11',g:'Campagne',h:'Glucksmann gagne la primaire sociale-démocrate',t:'66,17 % dès le 1er tour, loin devant Olivier Faure (14,46 %).',w:'Il devient le candidat du PS, de Place publique et de leurs alliés.',s:[['RTS','https://www.rts.ch/info/monde/2026/article/presidentielle-2027-en-france-raphael-glucksmann-candidat-de-la-gauche-sociale-democrate-29382642.html']]},
+ {d:'2026-07-07',g:'Justice',h:'Marine Le Pen condamnée en appel, mais éligible',t:'Trois ans de prison dont un ferme sous bracelet, peine d\'inéligibilité ramenée à 15 mois fermes, déjà purgés. Elle s\'est pourvue en cassation.',w:'La Cour de cassation doit trancher avant le 1er tour ; une audience sur ses QPC est fixée au 16 décembre.',s:[['Toute l\'Europe','https://www.touteleurope.eu/vie-politique-des-etats-membres/proces-des-assistants-du-rn-marine-le-pen-condamnee-en-appel-mais-eligible-a-l-election-presidentielle-2027/'],['Le Club des juristes','https://www.leclubdesjuristes.com/droit/affaire-des-assistants-parlementaires-du-fn-la-defense-de-marine-le-pen-devoile-ses-arguments-a-la-cour-de-cassation-18085/']]},
+];
+const TLDR = [['J-…','Le 1er tour est le 18 avril 2027. Emmanuel Macron ne peut pas se représenter.','days'],['31 %','Marine Le Pen en tête de la moyenne des sondages, devant Mélenchon (17 %) et Lisnard (14 %).'],['≈40','personnes ont annoncé leur candidature. Il faudra 500 parrainages pour être sur le bulletin.'],['65 %','des 18-24 ans se disent certains d\'aller voter : 22 points de plus qu\'il y a cinq ans.']];
+
+/* ======================= UTILITAIRES ======================= */
+const $ = s=>document.querySelector(s);
+const by = id=>C.find(c=>c.id===id);
+const col = c=>BLOCS[c.b][1];
+const sn = c=>c.sn||c.n.split(' ').pop();
+const ini = n=>n.split(/[\s-]+/).filter(w=>/^[A-ZÉÈ]/.test(w)).map(w=>w[0]).slice(0,2).join('');
+const pct = v=>String(v).replace('.',',');
+const pollTxt = c=>!c.poll?'Non testé':(c.poll[0]===c.poll[1]?pct(c.poll[0])+' %':pct(c.poll[0])+'–'+pct(c.poll[1])+' %');
+const mid = c=>c.poll?(c.poll[0]+c.poll[1])/2:0;
+const ld = s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today = (()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
+const days = Math.max(0,Math.round((ELECTION-today)/864e5));
+const fmt = d=>ld(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const toast = m=>{const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,1800)};
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const av = (c,size)=>`<span class="av" style="background:${col(c)}${size?`;width:${size}px;height:${size}px`:''}">${ini(c.n)}</span>`;
+
+/* ======================= BRIEF ======================= */
+$('#jtop').textContent='J-'+days; $('#jbig').textContent='J-'+days;
+$('#tldr').innerHTML=TLDR.map(([b,t,k])=>`<div class="card"><b>${k==='days'?'J-'+days:b}</b>${t}</div>`).join('');
+const nextI = AGENDA.findIndex(a=>ld(a[0])>=today);
+$('#agenda').innerHTML=AGENDA.map((a,i)=>`<li class="${ld(a[0])<today?'past':''}${i===nextI?' next':''}"><time>${a[1]}</time><div>${a[2]}<div class="k">${a[3]}${i===nextI?' · prochaine étape':''}</div></div></li>`).join('');
+$('#gloss').innerHTML=GLOSS.map(([t,d])=>`<div class="card"><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+
+const hemiEl=$('#hemi');
+const drawHemi=()=>{
+  const W=hemiEl.clientWidth,H=hemiEl.clientHeight; if(!W)return;
+  const list=C.filter(c=>c.poll&&c.x!==null).sort((a,b)=>a.x-b.x);
+  const cx=W/2,cy=H-34,R=Math.min(W*.4,H-96);
+  let g=`<path d="M${cx-R-30},${cy} A${R+30},${R+30} 0 0 1 ${cx+R+30},${cy}" fill="none" stroke="var(--line)" stroke-width="1.5"/><path d="M${cx-R*.55},${cy} A${R*.55},${R*.55} 0 0 1 ${cx+R*.55},${cy}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 5"/>`;
+  g+=`<text x="${cx-R-30}" y="${cy+22}" font-size="12" fill="var(--mute)">Gauche</text><text x="${cx+R+30}" y="${cy+22}" font-size="12" fill="var(--mute)" text-anchor="end">Droite</text>`;
+  const n=list.length, fs=W<520?10.5:12.5;
+  list.forEach((c,i)=>{
+    const a=Math.PI*(1-(i+0.5)/n); const outer=i%2===0; const rr=R*(outer?1:0.58);
+    const x=cx+Math.cos(a)*rr,y=cy-Math.sin(a)*rr; const r=Math.max(6,Math.sqrt(mid(c))*(W<520?3.2:4.4));
+    const name=sn(c), pt=pollTxt(c), tw=Math.max(name.length,pt.length)*fs*0.6;
+    const lx=Math.min(W-tw/2-4,Math.max(tw/2+4,x)), ly=outer?y-r-8-fs:y+r+fs+3;
+    const t=`text-anchor="middle" font-size="${fs}" paint-order="stroke" stroke="var(--card)" stroke-width="4" fill="var(--ink)"`;
+    g+=`<a href="#candidat-${c.id}"><circle cx="${x}" cy="${y}" r="${r}" fill="${col(c)}" stroke="var(--card)" stroke-width="3"><title>${c.n} · ${pt}</title></circle><text x="${lx}" y="${ly}" ${t} font-weight="800">${name}</text><text x="${lx}" y="${ly+fs+1}" ${t} font-weight="500">${pt}</text></a>`;
+  });
+  hemiEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hémicycle des candidats selon les sondages">${g}</svg>`;
+};
+const roHemi=new ResizeObserver(drawHemi); roHemi.observe(hemiEl);
+
+/* ======================= CANDIDATS ======================= */
+let blocF=store.get('p27bloc','all');
+const sorted=[...C].sort((a,b)=>mid(b)-mid(a)||sn(a).localeCompare(sn(b),'fr'));
+const renderBlocs=()=>{$('#blocs').innerHTML=[['all','Tous','var(--ink)'],...Object.entries(BLOCS).map(([k,v])=>[k,v[0],v[1]])].map(([k,l,c])=>`<button class="chip" data-b="${k}" aria-pressed="${blocF===k}">${k!=='all'?`<span class="dot" style="background:${c}"></span>`:''}${l}</button>`).join('')};
+const renderCards=()=>{
+  const q=$('#q').value.trim().toLowerCase();
+  const list=sorted.filter(c=>(blocF==='all'||c.b===blocF)&&(!q||(c.n+' '+c.p).toLowerCase().includes(q)));
+  $('#cards').innerHTML=list.length?list.map(c=>`<button class="card cand" data-id="${c.id}"><div class="who">${av(c)}<div><b>${c.n}</b><span>${c.p}</span></div></div><div class="st">${c.st}</div><div class="pl"><i>${c.poll?`<em style="width:${Math.min(100,c.poll[1]/40*100)}%;background:${col(c)}"></em>`:''}</i>${pollTxt(c)}</div></button>`).join(''):'<p class="lede">Aucun candidat ne correspond. Essaie un autre nom.</p>';
+};
+renderBlocs();renderCards();
+$('#blocs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;blocF=b.dataset.b;store.set('p27bloc',blocF);renderBlocs();renderCards()});
+$('#q').addEventListener('input',renderCards);
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)location.hash='candidat-'+b.dataset.id});
+
+const openC=id=>{
+  const c=by(id); if(!c)return;
+  const th=Object.entries(THEMES).filter(([k])=>c.t[k]).map(([k,l])=>`<li><b>${l}</b>${c.t[k]}</li>`).join('');
+  $('#sheet').innerHTML=`<button class="x" id="mx" aria-label="Fermer">×</button>${av(c,64)}<h2 id="mtitle">${c.n}</h2><div class="src"><span class="dot" style="background:${col(c)}"></span> ${c.p} · ${BLOCS[c.b][0]}</div>
+  <div class="kv"><div>Sondages<b>${pollTxt(c)}</b></div><div>Statut<b style="font-size:14px">${c.st}</b></div><div>${c.age?'Âge':'Fonction'}<b style="font-size:${c.age?17:14}px">${c.age?c.age+' ans':c.role}</b></div></div>
+  <p>${c.age?`<b>${c.role}.</b> `:''}${c.bio}${c.prev?` <span class="src">(${c.prev})</span>`:''}</p>
+  ${th?`<h3 style="margin-top:18px">Ses propositions</h3><ul class="th">${th}</ul>`:'<p class="src">Pas encore de propositions détaillées dans les sources consultées.</p>'}
+  <p class="src" style="margin-top:14px">Sources : ${c.s.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a>`).join(' · ')}</p>
+  <div class="acts"><button class="btn" id="mcopy">Copier le lien</button>${MAIN.includes(c.id)?`<a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#positions">Comparer</a>`:''}</div>`;
+  $('#modal').classList.add('on'); $('#mx').focus();
+  $('#mx').onclick=closeM;
+  $('#mcopy').onclick=()=>{navigator.clipboard.writeText(location.href).then(()=>toast('Lien copié'),()=>toast('Copie impossible ici'))};
+};
+const closeM=()=>{if(!$('#modal').classList.contains('on'))return;$('#modal').classList.remove('on');if(location.hash.startsWith('#candidat-'))history.replaceState(null,'','#candidats')};
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+/* ======================= POSITIONS ======================= */
+const order=['eg','gr','g','c','d','ed'];
+$('#spec').innerHTML=`<div class="grad" aria-hidden="true"></div><div class="cols">${order.map(b=>`<div><b>${BLOCS[b][0]}</b>${C.filter(c=>c.b===b&&c.x!==null).sort((a,z)=>a.x-z.x).map(c=>`<span>${c.n}</span>`).join('')}</div>`).join('')}</div><div class="hors"><b>Hors clivage ou souverainistes :</b> ${C.filter(c=>c.x===null).map(c=>c.n).join(', ')}.</div>`;
+let theme=store.get('p27theme','retraites');
+const renderThemes=()=>{
+  $('#themes').innerHTML=Object.entries(THEMES).map(([k,l])=>`<button class="chip" data-t="${k}" aria-pressed="${theme===k}">${l}</button>`).join('');
+  $('#pgrid').innerHTML=MAIN.map(by).map(c=>`<div class="card"><div class="who">${av(c,40)}<div><b>${c.n}</b><span>${c.p}</span></div></div>${c.t[theme]?`<p>${c.t[theme]}</p>`:'<p class="none">Pas de proposition précise publiée sur ce thème dans nos sources.</p>'}</div>`).join('');
+};
+renderThemes();
+$('#themes').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;theme=b.dataset.t;store.set('p27theme',theme);renderThemes()});
+const opts=MAIN.map(id=>`<option value="${id}">${by(id).n}</option>`).join('');
+$('#d1').innerHTML=opts;$('#d2').innerHTML=opts;
+const dd=store.get('p27duel',['lepen','lisnard']);$('#d1').value=dd[0];$('#d2').value=dd[1];
+const renderDuel=()=>{const a=by($('#d1').value),b=by($('#d2').value);store.set('p27duel',[a.id,b.id]);
+  $('#dtab').innerHTML=`<thead><tr><th>Thème</th><th>${a.n}</th><th>${b.n}</th></tr></thead><tbody>${Object.entries(THEMES).map(([k,l])=>`<tr><td>${l}</td><td data-l="${sn(a)}">${a.t[k]||'<span class="src">Non détaillé</span>'}</td><td data-l="${sn(b)}">${b.t[k]||'<span class="src">Non détaillé</span>'}</td></tr>`).join('')}</tbody>`};
+renderDuel();$('#d1').onchange=renderDuel;$('#d2').onchange=renderDuel;
+
+/* ======================= MATCH ======================= */
+let ans=store.get('p27ans',[]); if(!Array.isArray(ans)||ans.length>Q.length)ans=[];
+const deck=$('#deck');
+const renderDeck=()=>{
+  const i=ans.length;
+  $('#prog').style.width=(i/Q.length*100)+'%';
+  if(i>=Q.length){deck.innerHTML=`<div class="qc" style="cursor:default"><div class="n">Terminé</div><div class="s">Voilà ton classement.</div><div class="ctx">Regarde le détail par candidat dans la rubrique Positions pour aller plus loin.</div></div>`;}
+  else deck.innerHTML=(Q[i+1]?`<div class="qc back"><div class="n">${i+2} / ${Q.length}</div><div class="s">${Q[i+1].s}</div><div class="ctx"></div></div>`:'')+`<div class="qc" id="qc" tabindex="0"><span class="stamp" id="stamp"></span><div class="n">${i+1} / ${Q.length}</div><div class="s">${Q[i].s}</div><div class="ctx">${Q[i].c}</div></div>`;
+  ['bno','bskip','byes'].forEach(id=>$('#'+id).disabled=i>=Q.length);
+  renderRes(); bindDrag();
+};
+const renderRes=()=>{
+  const sc=MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).sort((a,b)=>(b.n>=2)-(a.n>=2)||b.v-a.v||b.n-a.n);
+  $('#rows').innerHTML=ans.filter(Boolean).length?sc.map(r=>{const c=by(r.id);return `<div class="row"><span style="font-weight:700;font-size:14px">${c.n}</span><i><em style="width:${r.n?r.v*100:0}%;background:${col(c)}"></em></i><b>${r.n?Math.round(r.v*100)+' %':'–'}</b></div><div class="src" style="margin:-6px 0 4px">${r.n?`${r.m} accord${r.m>1?'s':''} sur ${r.n} sujet${r.n>1?'s':''} comparable${r.n>1?'s':''}`:'Aucun sujet comparable pour l\'instant'}</div>`}).join(''):'<p class="src">Réponds à au moins une affirmation.</p>';
+};
+const answer=v=>{if(ans.length>=Q.length)return;const qc=$('#qc');ans.push(v);store.set('p27ans',ans);
+  if(qc){qc.style.transform=`translateX(${v===1?140:v===-1?-140:0}%) rotate(${v*14}deg)`;qc.style.opacity=0;setTimeout(renderDeck,220)}else renderDeck()};
+$('#byes').onclick=()=>answer(1);$('#bno').onclick=()=>answer(-1);$('#bskip').onclick=()=>answer(0);
+$('#reset').onclick=()=>{ans=[];store.set('p27ans',ans);renderDeck()};
+document.addEventListener('keydown',e=>{if(!$('#v-match').classList.contains('on')||e.target.matches('input,select'))return;if(e.key==='ArrowRight')answer(1);if(e.key==='ArrowLeft')answer(-1);if(e.key==='ArrowDown'){e.preventDefault();answer(0)}});
+function bindDrag(){const qc=$('#qc');if(!qc)return;let x0=null,dx=0;
+  qc.onpointerdown=e=>{x0=e.clientX;dx=0;qc.setPointerCapture(e.pointerId);qc.style.transition='none'};
+  qc.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;qc.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;const st=$('#stamp');st.style.opacity=Math.min(1,Math.abs(dx)/90);st.textContent=dx>0?'D\'ACCORD':'PAS D\'ACCORD'};
+  qc.onpointerup=()=>{qc.style.transition='';if(Math.abs(dx)>90)answer(dx>0?1:-1);else{qc.style.transform='';$('#stamp').style.opacity=0}x0=null};
+  qc.onpointercancel=qc.onpointerup;}
+renderDeck();
+
+/* ======================= SONDAGES ======================= */
+const pl=C.filter(c=>c.poll).sort((a,b)=>mid(b)-mid(a));
+$('#polls').innerHTML=pl.map(c=>`<div class="r"><span><span class="dot" style="background:${col(c)}"></span>${sn(c)}</span><div class="track"><em style="left:${c.poll[0]/40*100}%;width:${(c.poll[1]-c.poll[0])/40*100}%;background:${col(c)}"></em></div><b>${pollTxt(c)}</b></div>`).join('');
+$('#agg').innerHTML=`<thead><tr><th>Agrégateur</th><th>Le Pen</th><th>Mélenchon</th><th>Lisnard</th></tr></thead><tbody>${AGG.map(a=>`<tr><td><a href="${a[5]}" target="_blank" rel="noopener">${a[0]}</a> <span class="src">${a[1]}</span></td><td data-l="Le Pen">${pct(a[2])} %</td><td data-l="Mélenchon">${pct(a[3])} %</td><td data-l="Lisnard">${a[4]?pct(a[4])+' %':'–'}</td></tr>`).join('')}</tbody>`;
+$('#duels').innerHTML=DUELS.map(([a,va,b,vb])=>{const A=by(a),B=by(b);return `<div class="split"><div style="width:${va}%;background:${col(A)}">${sn(A)} ${va} %</div><div style="width:${vb}%;background:${col(B)};justify-content:flex-end">${vb} % ${sn(B)}</div></div>`}).join('')+`<p class="src">Le duel Le Pen-Mélenchon est le plus testé (29 sondages selon Sondax). Sources : <a href="https://sondax.fr/">Sondax</a>, <a href="${S.harris[1]}">Toute l'Europe</a>.</p>`;
+$('#mood').innerHTML=MOOD.map(([b,t])=>`<div class="card"><b>${b}</b><p>${t}</p></div>`).join('');
+
+/* ======================= ACTUS ======================= */
+let tagF='Tout';
+const tags=['Tout',...new Set(NEWS.map(n=>n.g))];
+const renderNews=()=>{
+  $('#ntags').innerHTML=tags.map(t=>`<button class="chip" data-g="${t}" aria-pressed="${tagF===t}">${t}</button>`).join('');
+  $('#feed').innerHTML=NEWS.filter(n=>tagF==='Tout'||n.g===tagF).map(n=>{const age=(today-ld(n.d))/864e5;return `<article class="card news"><time datetime="${n.d}">${fmt(n.d)}<small>${ld(n.d).getFullYear()}</small></time><div><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><h3>${n.h}</h3><p>${n.t}</p><p class="why"><b>Pourquoi c'est important.</b> ${n.w}</p><p class="src">${n.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div></article>`}).join('');
+};
+renderNews();
+$('#ntags').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;tagF=b.dataset.g;renderNews()});
+
+/* ======================= ROUTAGE ======================= */
+const VIEWS=['brief','candidats','positions','match','sondages','actus'];
+const route=()=>{
+  let h=location.hash.slice(1)||'brief';let cid=null;
+  if(h.startsWith('candidat-')){cid=h.slice(9);h='candidats'}
+  if(!VIEWS.includes(h))h='brief';
+  VIEWS.forEach(v=>$('#v-'+v).classList.toggle('on',v===h));
+  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(cid)openC(cid);else $('#modal').classList.remove('on');
+  if(h==='brief')drawHemi();
+  if(!cid)window.scrollTo({top:0});
+};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

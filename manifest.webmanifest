@@ -1,0 +1,11 @@
+{
+  "name": "Présid'27 · Présidentielle 2027",
+  "short_name": "Présid'27",
+  "description": "Candidats, positions, sondages, actus et quiz Match pour suivre la présidentielle française 2027.",
+  "start_url": "./#brief",
+  "display": "standalone",
+  "background_color": "#090b26",
+  "theme_color": "#2b35ff",
+  "lang": "fr",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}
