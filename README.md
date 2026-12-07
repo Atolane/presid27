@@ -24,6 +24,16 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18
 - **Vie privée** : aucun cookie, aucun traceur, aucune statistique ; les réponses au quiz restent dans le navigateur (localStorage) et s'effacent depuis « Confidentialité et mentions ». Les polices (Inter, Archivo Black, licence OFL) sont hébergées dans `fonts/` : aucune connexion à Google.
 - **Partage** : `og.png` sert d'aperçu quand on envoie le lien (WhatsApp, Insta, Discord…).
 
+## Changer de police (à lire avant, pour rester conforme RGPD)
+
+Ne jamais charger une police depuis Google Fonts ou un autre site : ça envoie l'adresse IP des visiteurs à un tiers. À la place :
+
+1. Prendre une police sous licence libre (OFL), en version `.woff2` ou `.woff`.
+2. La réduire aux caractères latins (par exemple avec `pyftsubset` de fontTools) et la placer dans `fonts/`, avec son fichier de licence.
+3. Mettre à jour les règles `@font-face` et les `<link rel="preload">` en haut de `index.html`.
+4. Ajouter les nouveaux fichiers à la liste `CORE` de `sw.js` et changer le nom du `CACHE` (par exemple `presid27-v3`) pour que l'appli installée se mette à jour.
+5. Tester via un serveur local (`python3 -m http.server`), pas en `file://` : vérifier que les polices s'affichent et qu'aucune requête ne part vers un autre site.
+
 ## Mettre en ligne (GitHub Pages)
 
 1. *Settings* → *Pages* → *Source* : `Deploy from a branch`
