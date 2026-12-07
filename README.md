@@ -1,5 +1,7 @@
 # Présid'27 🗳️
 
+👉 **[presid27.fr](https://presid27.fr)**
+
 Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18 avril, second tour le 2 mai 2027), pensée pour les 16-30 ans : rapide, mobile d'abord, une rubrique par page avec une barre d'onglets en bas, mode sombre automatique, zéro pub, zéro tracking.
 
 ## Les rubriques
@@ -25,7 +27,7 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18
 
 1. *Settings* → *Pages* → *Source* : `Deploy from a branch`
 2. Branche `main`, dossier `/ (root)` → *Save*
-3. L'appli est en ligne à `https://<ton-pseudo>.github.io/<nom-du-repo>/` en une minute environ.
+3. L'appli est en ligne en une minute environ. Ici, elle est servie sur le domaine **presid27.fr** (fichier `CNAME`, DNS chez IONOS : 4 enregistrements A et AAAA vers GitHub Pages, CNAME `www` vers `atolane.github.io`).
 
 ## Installer l'appli sur son téléphone
 

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Présid'27 · Présidentielle 2027</title>
+<link rel="canonical" href="https://presid27.fr/">
 <meta name="description" content="Suivre la présidentielle française 2027 : candidats, positions, sondages, actus, quiz Match et agenda.">
 <meta name="theme-color" content="#2b35ff">
 <link rel="manifest" href="manifest.webmanifest">
@@ -806,7 +807,7 @@ $('#share').onclick=async()=>{
     x.fillStyle='#fff';x.beginPath();x.roundRect(110,y+92,Math.max(26,(W-480)*r.v),26,13);x.fill();
     x.font='900 64px Archivo, Inter, sans-serif';x.textAlign='right';x.fillText(Math.round(r.v*100)+' %',W-110,y+122);x.textAlign='left';});
   x.fillStyle='#fff';x.font='600 40px Inter, sans-serif';x.fillText('Fais le tien sur Présid\'27',80,1620);
-  x.font='500 34px Inter, sans-serif';x.globalAlpha=.8;x.fillText('Quiz ludique et non partisan, d\'après les programmes.',80,1680);x.fillText(location.protocol.startsWith('http')&&!/claude/.test(location.host)?location.host+location.pathname:'atolane.github.io/presid27',80,1736);x.globalAlpha=1;
+  x.font='500 34px Inter, sans-serif';x.globalAlpha=.8;x.fillText('Quiz ludique et non partisan, d\'après les programmes.',80,1680);x.fillText('presid27.fr',80,1736);x.globalAlpha=1;
   const url=cv.toDataURL('image/png');
   const txt="Mon Match Présid'27 : "+top.map((r,i)=>(i+1)+'. '+by(r.id).n+' ('+Math.round(r.v*100)+' %)').join(', ')+'. Et toi ?';
   $('#sheet').innerHTML=`<button class="x" id="mx" aria-label="Fermer">×</button><h2 id="mtitle">Ton résultat à partager</h2><p class="src">Sur téléphone : appui long sur l'image pour l'enregistrer, puis poste-la en story.</p><img src="${url}" alt="Mon Match : ${top.map(r=>by(r.id).n).join(', ')}" style="width:100%;max-width:340px;display:block;margin:14px auto;border-radius:18px"><div class="acts"><button class="btn" id="sh1">Partager</button>${window.self===window.top?`<a class="btn ghost" id="sh2" href="${url}" download="mon-match-presid27.png" style="text-decoration:none;display:inline-flex;align-items:center">Télécharger</a>`:''}<button class="btn ghost" id="sh3">Copier le texte</button></div>`;
