@@ -76,8 +76,8 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .count small{font-weight:700;opacity:.85;position:relative;z-index:1}
 .big{font:900 clamp(92px,15vw,168px)/.85 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;position:relative;z-index:1}
 .count p{margin:0;position:relative;z-index:1;font-weight:600;max-width:24ch}
-.hemi{padding:14px 14px 8px}.hemi .fig{position:relative;width:100%;height:clamp(250px,34vw,380px)}.hemi svg{position:absolute;inset:0;width:100%;height:100%}
-.hemi h3{font-size:17px}
+.hemi{padding:14px 14px 8px}.hemi .fig{position:relative;width:100%;height:clamp(250px,34vw,380px)}.hemi .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.hemi h3{font-size:20px}.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;font-weight:600}.leg span{display:inline-flex;align-items:center;gap:6px}.leg svg{width:34px;height:18px;flex:none}.hemiout{margin:4px 0 6px;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--soft)}
 .tldr{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .tldr .card b{display:block;font:900 28px/1 Archivo,sans-serif;font-stretch:115%;margin-bottom:6px;color:var(--blue2)}
 .tldr .card{font-size:15px}
@@ -123,9 +123,15 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
       <p>1er tour le <b>dimanche 18 avril 2027</b>, second tour le <b>dimanche 2 mai</b>.</p>
     </div>
     <div class="card hemi">
-      <h3>L'hémicycle des intentions de vote</h3>
-      <div class="src">Candidats placés de gauche à droite selon le classement usuel des médias ; taille = milieu de la fourchette Ipsos/CEVIPOF de décembre.</div>
+      <h3>Qui mène dans les sondages ?</h3>
+      <div class="src">Chaque bulle est un candidat, rangé de la gauche (à gauche) à la droite (à droite). Touche une bulle pour ouvrir sa fiche.</div>
+      <div class="leg">
+        <span><svg viewBox="0 0 34 18" aria-hidden="true"><circle cx="5" cy="9" r="4" fill="var(--mute)"/><circle cx="23" cy="9" r="8" fill="var(--mute)"/></svg>Plus c'est gros, plus il a de % d'intentions de vote</span>
+        <span><svg viewBox="0 0 34 18" aria-hidden="true"><circle cx="5" cy="9" r="5" fill="#d6304f"/><circle cx="17" cy="9" r="5" fill="#e3a21a"/><circle cx="29" cy="9" r="5" fill="#3a6fd8"/></svg>Couleur = famille politique</span>
+        <span><svg viewBox="0 0 34 18" aria-hidden="true"><circle cx="17" cy="9" r="7" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 2.5"/></svg>Pointillés = les 2 premiers</span>
+      </div>
       <div class="fig" id="hemi"></div>
+      <p class="hemiout" id="hemiout"></p>
       <a href="#echiquier" style="display:inline-block;font-weight:700;font-size:14px;margin:2px 0 6px">Comprendre l'échiquier gauche-droite →</a>
     </div>
   </div>
@@ -629,19 +635,25 @@ const hemiEl=$('#hemi');
 const drawHemi=()=>{
   const W=hemiEl.clientWidth,H=hemiEl.clientHeight; if(!W)return;
   const list=C.filter(c=>c.poll&&c.x!==null).sort((a,b)=>a.x-b.x);
-  const cx=W/2,cy=H-34,R=Math.min(W*.4,H-96);
-  let g=`<path d="M${cx-R-30},${cy} A${R+30},${R+30} 0 0 1 ${cx+R+30},${cy}" fill="none" stroke="var(--line)" stroke-width="1.5"/><path d="M${cx-R*.55},${cy} A${R*.55},${R*.55} 0 0 1 ${cx+R*.55},${cy}" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 5"/>`;
-  g+=`<text x="${cx-R-30}" y="${cy+22}" font-size="12" fill="var(--mute)">Gauche</text><text x="${cx+R+30}" y="${cy+22}" font-size="12" fill="var(--mute)" text-anchor="end">Droite</text>`;
-  const n=list.length, fs=W<520?10.5:12.5;
+  const rank=[...list].sort((a,b)=>mid(b)-mid(a)).map(c=>c.id);
+  const sm=W<520,cx=W/2,cy=H-30,R=sm?Math.min(W*.42,H-80):Math.min(W*.37,H-86);
+  let g=`<path d="M${cx-R},${cy} A${R},${R} 0 0 1 ${cx+R},${cy}" fill="none" stroke="var(--line)" stroke-width="2"/>`+(sm?`<path d="M${cx-R*.6},${cy} A${R*.6},${R*.6} 0 0 1 ${cx+R*.6},${cy}" fill="none" stroke="var(--line)" stroke-width="2"/>`:'');
+  g+=`<text x="${Math.max(4,cx-R-30)}" y="${cy+24}" font-size="13" font-weight="800" fill="var(--mute)">← Gauche</text><text x="${Math.min(W-4,cx+R+30)}" y="${cy+24}" font-size="13" font-weight="800" fill="var(--mute)" text-anchor="end">Droite →</text>`;
+  const n=list.length, fs=sm?10.5:12.5;
   list.forEach((c,i)=>{
-    const a=Math.PI*(1-(i+0.5)/n); const outer=i%2===0; const rr=R*(outer?1:0.58);
-    const x=cx+Math.cos(a)*rr,y=cy-Math.sin(a)*rr; const r=Math.max(6,Math.sqrt(mid(c))*(W<520?3.2:4.4));
+    const a=Math.PI*(1-(i+0.5)/n), outer=sm?i%2===0:(i%2===1||(n%2===0&&i===n-2));
+    const RR=sm?R*(outer?1:0.6):R, x=cx+Math.cos(a)*RR,y=cy-Math.sin(a)*RR; const r=Math.max(6,Math.sqrt(mid(c))*(sm?3.4:4.6));
+    const rk=rank.indexOf(c.id)+1;
     const name=sn(c), pt=pollTxt(c), tw=Math.max(name.length,pt.length)*fs*0.6;
-    const lx=Math.min(W-tw/2-4,Math.max(tw/2+4,x)), ly=outer?y-r-8-fs:y+r+fs+3;
-    const t=`text-anchor="middle" font-size="${fs}" paint-order="stroke" stroke="var(--card)" stroke-width="4" fill="var(--ink)"`;
-    g+=`<a href="#candidat-${c.id}"><circle cx="${x}" cy="${y}" r="${r}" fill="${col(c)}" stroke="var(--card)" stroke-width="3"><title>${c.n} · ${pt}</title></circle><text x="${lx}" y="${ly}" ${t} font-weight="800">${name}</text><text x="${lx}" y="${ly+fs+1}" ${t} font-weight="500">${pt}</text></a>`;
+    const off=r+(rk<=2?12:8), rr=outer?R+off:R-off, px=cx+Math.cos(a)*rr, py=cy-Math.sin(a)*rr, dx=(outer?1:-1)*Math.cos(a);
+    let anc=sm?'middle':dx>0.35?'start':dx<-0.35?'end':'middle', lx=sm?x:px, ly=sm?(outer?y-off-fs-2:y+off+fs):anc==='middle'?(outer?py-fs-2:py+fs):py-fs*0.35;
+    const x0=anc==='start'?lx:anc==='end'?lx-tw:lx-tw/2;
+    if(x0<2||x0+tw>W-2){anc='middle';lx=Math.min(W-tw/2-3,Math.max(tw/2+3,x));ly=outer?y-off-fs-2:y+off+fs}    const t=`text-anchor="${anc}" font-size="${fs}" paint-order="stroke" stroke="var(--card)" stroke-width="4" fill="var(--ink)"`;
+    g+=`<a href="#candidat-${c.id}">${rk<=2?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="${col(c)}" stroke="var(--card)" stroke-width="2"><title>${c.n} · ${pt}</title></circle>${rk<=3&&r>=13?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="${sm?13:15}" font-weight="900" fill="#fff">${rk}</text>`:''}<text x="${lx}" y="${ly}" ${t} font-weight="800">${name}</text><text x="${lx}" y="${ly+fs+1}" ${t} font-weight="500">${pt}</text></a>`;
   });
-  hemiEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hémicycle des candidats selon les sondages">${g}</svg>`;
+  hemiEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Candidats rangés de gauche à droite, taille selon les sondages">${g}</svg>`;
+  const [a1,a2,a3]=rank.map(by);
+  $('#hemiout').innerHTML=`<b>Si on votait aujourd'hui</b>, ${a1.n} (${pollTxt(a1)}) et ${a2.n} (${pollTxt(a2)}) iraient au second tour d'après ces sondages. ${a3.n} (${pollTxt(a3)}) est 3e. Les chiffres viennent de la grande enquête Ipsos/CEVIPOF de décembre, en fourchette selon les scénarios testés.`;
 };
 const roHemi=new ResizeObserver(drawHemi); roHemi.observe(hemiEl);
 
