@@ -24,6 +24,12 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18
 - **Vie privée** : aucun cookie, aucun traceur, aucune statistique ; les réponses au quiz restent dans le navigateur (localStorage) et s'effacent depuis « Confidentialité et mentions ». Les polices (Inter, Archivo Black, licence OFL) sont hébergées dans `fonts/` : aucune connexion à Google.
 - **Partage** : `og.png` sert d'aperçu quand on envoie le lien (WhatsApp, Insta, Discord…).
 
+## Sources autorisées
+
+- **Oui** : AFP (y compris reprise intégrale par un autre site, en le signalant), presse nationale et régionale (Le Monde, Le Figaro, Libération, Les Echos, Le Parisien, Ouest-France…), LCP, Public Sénat, franceinfo, France 24, RFI, Euronews, radios et télés nationales, Toute l'Europe, Acteurs publics, L'Express, instituts de sondage, Commission des sondages, sites officiels (gouvernement, service-public.fr, Conseil constitutionnel), sites de campagne officiels pour les programmes.
+- **Non** comme source : réseaux sociaux, blogs, Wikipédia, agrégateurs de contenus, sites anonymes ou peu connus (Cryptoast, Touch Actu, Le Tribunal du Net, Quartz FR…). Si une info ne vient que d'une source fragile, on ne la publie pas.
+- La page `#methode` (« Notre méthode ») explique ces règles au public : la garder à jour si elles changent.
+
 ## Règles légales sur les sondages (à respecter à chaque mise à jour)
 
 - **Fiche technique obligatoire** : tout sondage repris doit être accompagné de l'institut, du commanditaire, des dates, de l'échantillon et de la marge d'erreur (loi du 19 juillet 1977, modifiée en 2016 et 2021). Ces infos sont dans `POLLS` ; `POLL_DEF` indique l'enquête utilisée pour `C.poll`, et `pk` (sur un candidat, une actu de `NEWS`, un écran de `STORY` ou un titre de `TICKER` en 4e position) renvoie à la fiche à afficher. Quand on change de sondage de référence, on met à jour `POLLS` avec la notice publiée sur commission-des-sondages.fr.
