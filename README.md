@@ -24,6 +24,13 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18
 - **Vie privée** : aucun cookie, aucun traceur, aucune statistique ; les réponses au quiz restent dans le navigateur (localStorage) et s'effacent depuis « Confidentialité et mentions ». Les polices (Inter, Archivo Black, licence OFL) sont hébergées dans `fonts/` : aucune connexion à Google.
 - **Partage** : `og.png` sert d'aperçu quand on envoie le lien (WhatsApp, Insta, Discord…).
 
+## Le Match (`Q`)
+
+- 30 affirmations réparties en 10 thèmes. Chaque entrée : `th` (thème), `s` (affirmation courte et claire, sans double négation ni formule ambiguë), `c` (explication neutre affichée par le bouton « i » : définitions et faits, jamais d'argument pour ou contre), `p` (positions des candidats : 1 d'accord, -1 pas d'accord, absent si aucune prise de position publique et sourcée).
+- Équilibre obligatoire : répondre « d'accord » à tout ou « pas d'accord » à tout ne doit placer aucun candidat au-dessus d'environ 60 %. Si une modification déséquilibre, retourner une phrase (la reformuler dans l'autre sens et inverser les positions).
+- Chaque candidat principal doit avoir au moins 3 positions pour pouvoir être classé.
+- Si on change la liste ou l'ordre des affirmations, changer aussi `QV` : les réponses enregistrées des visiteurs sont alors remises à zéro (sinon elles seraient décalées).
+
 ## Couleurs et contraste
 
 Tous les textes respectent le contraste WCAG AA (4,5:1, ou 3:1 pour les gros titres), en mode clair comme en mode sombre. Couleurs de fond autorisées pour la story : `#2b35ff`, `#e0213f`, `#0e1033`, `#c2456e`, `#9c6a12` (texte blanc). Sur une couleur de famille politique, utiliser `onCol(couleur)` pour choisir automatiquement un texte blanc ou foncé. Toute nouvelle couleur doit être vérifiée avant d'être ajoutée.

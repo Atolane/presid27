@@ -351,12 +351,26 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 <!-- ===================== MATCH ===================== -->
 <style>
 .mwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
-.deck{position:relative;height:360px;touch-action:pan-y}
+.deck{position:relative;height:360px;touch-action:pan-y;transition:height .25s ease}
 .qc{position:absolute;inset:0;border-radius:28px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;background:var(--blue);color:#fff;box-shadow:0 18px 40px -18px rgba(20,25,120,.6);user-select:none;cursor:grab;transition:transform .25s,opacity .25s}
 .qc.back{transform:translateY(14px) scale(.95);opacity:.55;background:var(--soft);color:var(--ink);box-shadow:none}
 .qc .n{font-weight:700;font-size:14px;opacity:.9}
 .qc .s{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,32px);line-height:1.12;font-stretch:112%}
-.qc .ctx{font-size:14px;opacity:.85}
+.qc .ctx{font-size:14px;opacity:.9}
+.qc .qtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.qc .qth{font:800 12px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:rgba(255,255,255,.16);padding:6px 10px;border-radius:999px}
+.qc.back .qth{background:var(--card)}
+.qc .qfoot{display:flex}
+.qc.open{justify-content:flex-start;gap:12px}.qc.open .s{font-size:20px;line-height:1.25}.qc.open .qfoot{display:none}
+.qc .qx{position:static!important;max-height:none!important;margin-top:auto;flex:none;overflow:visible}
+.qc .qi{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;padding:8px 14px 8px 8px;font:700 14px/1 Inter,sans-serif;cursor:pointer;min-height:40px}
+.qc .qi b{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font:900 15px/1 Georgia,serif;font-style:italic}
+.qc .qi[aria-expanded=true]{background:#fff;color:var(--blue)}
+.qc .qx{position:absolute;left:14px;right:14px;bottom:14px;max-height:calc(100% - 28px);overflow:auto;background:#fff;color:#0e1033;border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4);cursor:default;animation:rise .25s ease both}
+.qc .qx b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#3a3f6b;margin-bottom:4px}
+.qc .qx p{margin:0;font-size:15px;line-height:1.5}
+.qc .qxc{float:right;width:32px;height:32px;border-radius:50%;border:0;background:#eceeff;color:#0e1033;font-size:18px;cursor:pointer;margin:-4px -4px 0 6px}
+#seeres{width:100%;margin-top:12px;justify-content:center}
 .qc .stamp{position:absolute;top:22px;right:22px;font:900 18px/1 Archivo;padding:8px 12px;border:3px solid #fff;border-radius:10px;opacity:0;transform:rotate(8deg)}
 .mb{display:flex;gap:10px;margin-top:18px}.mb .btn{flex:1}
 .mb .no{background:var(--red)}.mb .skip{background:var(--soft);color:var(--ink)}
@@ -372,19 +386,20 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 </style>
 <section class="view" id="v-match" aria-label="Match">
   <h2>Match : de qui es-tu le plus proche ?</h2>
-  <p class="lede">15 affirmations tirées des programmes. Glisse à droite si t'es d'accord, à gauche sinon (ou utilise les boutons, ou les flèches du clavier). Le score ne compte que les sujets sur lesquels chaque candidat a pris position publiquement ; il faut au moins 3 sujets comparables pour être classé. <a href="#methode">Comment c'est calculé</a></p>
+  <p class="lede">30 affirmations, 10 thèmes, 3 minutes. Glisse à droite si t'es d'accord, à gauche sinon. Pas clair ? Touche <b>i</b>. Tu peux t'arrêter quand tu veux, ton classement se met à jour à chaque réponse. <a href="#methode">Comment c'est calculé</a></p>
   <div class="mwrap">
     <div>
       <div class="deck" id="deck"></div>
       <div class="mb"><button class="btn no" id="bno">Pas d'accord</button><button class="btn skip" id="bskip">Je passe</button><button class="btn" id="byes">D'accord</button></div>
       <div class="prog"><i id="prog" style="width:0"></i></div>
+      <button class="btn ghost" id="seeres" hidden>Voir mon classement maintenant</button>
     </div>
     <div class="card res" id="res">
       <h3>Ton classement</h3>
       <p class="src">Il se remplit au fil de tes réponses.</p>
       <div id="rows"></div>
       <div class="acts"><button class="btn" id="share" disabled>Partager mon résultat</button><button class="btn ghost" id="reset">Recommencer</button></div>
-      <p class="warn">Outil ludique et indicatif : il couvre 8 candidats et quelques sujets seulement. Rien ne remplace la lecture des programmes. Aucune réponse ne quitte ton appareil.</p>
+      <p class="warn">Outil ludique et indicatif : il couvre 8 candidats et 30 sujets. Un candidat n'est comparé que sur les sujets où il a pris position publiquement, et il faut au moins 3 sujets en commun pour être classé. Rien ne remplace la lecture des programmes. Aucune réponse ne quitte ton appareil.</p>
     </div>
   </div>
 </section>
@@ -514,9 +529,9 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
   <li>Les candidats sans étiquette claire sont placés à part.</li></ul></div>
 
   <div class="mcard"><h2>Le Match</h2>
-  <ul><li>15 affirmations sur les grands sujets de la campagne.</li>
+  <ul><li>30 affirmations sur 10 grands thèmes de la campagne, chacune avec une explication neutre (bouton « i ») pour comprendre le sujet sans être orienté.</li>
   <li>La position d'un candidat n'est comptée que s'il s'est exprimé publiquement sur le sujet, d'après une source vérifiable. Sinon, le sujet ne compte pas pour lui.</li>
-  <li>Les phrases sont tournées tantôt dans un sens, tantôt dans l'autre, pour que répondre « d'accord » à tout ne favorise aucun camp.</li>
+  <li>Les phrases sont tournées tantôt dans un sens, tantôt dans l'autre : répondre « d'accord » à tout, ou « pas d'accord » à tout, ne place aucun candidat au-dessus de 57 %.</li>
   <li>Il faut au moins 3 sujets en commun pour apparaître dans le classement ; les égalités sont affichées.</li>
   <li>Tes réponses restent sur ton téléphone, personne ne les voit.</li></ul></div>
 
@@ -618,6 +633,7 @@ const S = {
  ret:['Public Sénat, plan Retailleau','https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu'],
  zemAFP:['Sud Radio (AFP), candidature','https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise'],
  zemLCP:['LCP, annonce de septembre','https://lcp.fr/actualites/presidentielle-2027-eric-zemmour-officialise-sa-candidature-441871'],
+ zemNuc:['AFP, programme 2027','https://www.techniques-ingenieur.fr/actualite/breves-afp/eric-zemmour-prepare-sa-candidature-et-appelle-a-un-vote-du-sursaut-163638/'],
  zemKn:['Public Sénat, Sarah Knafo','https://www.publicsenat.fr/actualites/politique/presidentielle-sarah-knafo-une-campagne-peut-en-cacher-une-autre'],
  zem2:['Europe 1','https://www.europe1.fr/politique/presidentielle-2027-comment-eric-zemmour-prepare-sa-candidature-1051160'],
  lcpList:['LCP, liste des candidats','https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932'],
@@ -652,7 +668,7 @@ const C = [
   s:['glu1','gluLCP','gluAFP','glu3','gluP','debatIA']},
  {id:'philippe',n:'Édouard Philippe',p:'Horizons',b:'c',x:62,age:56,role:'Président d\'Horizons, ancien Premier ministre (2017-2020)',st:'Candidat déclaré ; projet présenté le 18 novembre 2026',poll:[7.5,12],prev:'Première candidature',
   bio:'Refuse de participer à la primaire de la droite et du centre. En net recul dans les sondages cet automne.',
-  t:{retraites:'Départ à 65 ans et 45 ans de cotisation, avec une dose de capitalisation ; pilotage confié aux partenaires sociaux.',eco:'Baisse de 50 Md€ des impôts de production financée par 50 Md€ d\'aides aux entreprises en moins ; déficit visé à 2-2,5 % et « règle d\'or » ; « revenir sur les 35 heures » ; chômage indemnisé 12 mois maximum (sauf seniors).',etat:'250 000 postes de fonctionnaires en moins sur le quinquennat grâce à l\'IA (un départ sur trois remplacé dans les fonctions de bureau).',immig:'Diviser par deux les titres de séjour, quotas, moratoire sur le regroupement familial.',secu:'Peines plancher, 30 000 places de prison, reconnaissance faciale ciblée.',ecolo:'Relance du nucléaire (8 réacteurs de plus que les 6 annoncés) ; suppression du « zéro artificialisation nette ».',educ:'Autonomie des établissements, +20 % de salaire pour les profs, moins d\'élèves par classe ; frais de notaire supprimés pour le premier achat des moins de 35 ans ; 350 € d\'allocations dès le 1er enfant.'},
+  t:{retraites:'Départ à 65 ans et 45 ans de cotisation, avec une dose de capitalisation ; pilotage confié aux partenaires sociaux.',eco:'Baisse de 50 Md€ des impôts de production financée par 50 Md€ d\'aides aux entreprises en moins ; déficit visé à 2-2,5 % et « règle d\'or » ; fin des 35 heures comme durée légale du travail ; chômage indemnisé 12 mois maximum (sauf seniors).',etat:'250 000 postes de fonctionnaires en moins sur le quinquennat grâce à l\'IA (un départ sur trois remplacé dans les fonctions de bureau).',immig:'Diviser par deux les titres de séjour, quotas, moratoire sur le regroupement familial.',secu:'Peines plancher, 30 000 places de prison, reconnaissance faciale ciblée.',ecolo:'Relance du nucléaire (8 réacteurs de plus que les 6 annoncés) ; suppression du « zéro artificialisation nette ».',educ:'Autonomie des établissements, +20 % de salaire pour les profs, moins d\'élèves par classe ; frais de notaire supprimés pour le premier achat des moins de 35 ans ; 350 € d\'allocations dès le 1er enfant.'},
   s:['phi']},
  {id:'attal',n:'Gabriel Attal',p:'Renaissance',b:'c',x:56,age:37,role:'Secrétaire général de Renaissance, ancien Premier ministre',st:'Candidat déclaré le 22 mai 2026',poll:[3,7.5],prev:'Première candidature',
   bio:'Ses quatre « chantiers capitaux » : école, salaires, frontières et IA. Partie prenante du projet de primaire de la droite et du centre.',
@@ -664,8 +680,8 @@ const C = [
   s:['ret','retLCP']},
  {id:'zemmour',n:'Éric Zemmour',p:'Reconquête',b:'ed',x:96,age:68,role:'Président de Reconquête',st:'Candidat, officialisé au 20 h de TF1 le 10 novembre 2026',poll:[5,5],pk:'harris',prev:'2022 : 7,07 % au 1er tour',
   bio:'Deuxième candidature, pour « conserver une France française » selon ses mots. Il avait annoncé dès septembre qu\'il serait candidat. Sarah Knafo, vice-présidente de Reconquête, joue un rôle central dans sa campagne.',
-  t:{immig:'Renvoyer les étrangers condamnés, les sans-papiers, et les étrangers en situation régulière restés trop longtemps sans emploi.'},
-  s:['zemAFP','zemLCP','zemPS','zemKn','zem2']},
+  t:{immig:'Renvoyer les étrangers condamnés, les sans-papiers, et les étrangers en situation régulière restés trop longtemps sans emploi ; référendum sur la politique migratoire.',ecolo:'Relancer le nucléaire : six EPR d\'ici 2035 et quatorze d\'ici 2045.'},
+  s:['zemAFP','zemLCP','zemPS','zemNuc','zemKn','zem2']},
  {id:'villepin',n:'Dominique de Villepin',sn:'Villepin',p:'La France humaniste',b:'c',x:50,age:73,role:'Ancien Premier ministre (2005-2007)',st:'Candidat déclaré le 20 novembre 2026',poll:[2.5,4],bio:'Fondateur de La France humaniste. Critique vivement le programme libéral de David Lisnard.',t:{},s:['lcpList','ipsos']},
  {id:'riner',n:'Teddy Riner',p:'Sans parti',b:'x',x:null,age:37,role:'Quintuple champion olympique de judo',st:'Candidat déclaré le 9 novembre 2026',poll:[1.5,3],bio:'Se dit « ni de droite, ni de gauche », slogan « La France qu\'on veut ». Campagne fragilisée : départs dans son équipe, environ 100 parrainages revendiqués sur les 500 requis.',t:{retraites:'Favorable à une réforme « car le système actuel ne tient pas ».',eco:'Augmenter le salaire net en allégeant les charges.'},s:['riner','riner2']},
  {id:'tondelier',n:'Marine Tondelier',p:'Les Écologistes',b:'g',x:30,age:40,role:'Secrétaire nationale des Écologistes',st:'Retrait annoncé au profit de Mélenchon, soumis au vote des adhérents (10-13 déc.)',poll:null,bio:'Désignée candidate par son parti le 21 septembre 2026. Programme « Pour une prospérité écologique » présenté en juillet 2026.',t:{},s:['tonPS','tonRep']},
@@ -683,23 +699,41 @@ const C = [
  {id:'branco',n:'Juan Branco',p:'Les Ruches',b:'x',x:null,age:37,role:'Avocat et essayiste',st:'Candidat déclaré',poll:null,bio:'Soutenu par le mouvement des Ruches.',t:{},s:['lcpList']},
 ];
 const MAIN = ['lepen','melenchon','lisnard','glucksmann','philippe','attal','retailleau','zemmour'];
-/* Match : positions 1 = d'accord, -1 = contre, absent = pas de position publique trouvée */
+/* Quiz Match : 30 affirmations, 8 thèmes. th = thème, s = affirmation, c = explication neutre (bouton i),
+   p = positions sourcées des candidats (1 d'accord, -1 pas d'accord ; absent = pas de position publique trouvée).
+   Les phrases sont tournées tantôt dans un sens, tantôt dans l'autre, pour que répondre « d'accord » partout ne favorise aucun camp. */
+const QV = 'q2-2026-12';
 const Q = [
- {s:'L\'âge légal de départ à la retraite doit rester à 64 ans, voire augmenter.',c:'La réforme de 2023 porte l\'âge légal progressivement à 64 ans.',p:{lepen:-1,melenchon:-1,lisnard:1,philippe:1,retailleau:1}},
- {s:'Une part de capitalisation doit compléter nos retraites.',c:'Capitalisation : chacun épargne pour sa propre retraite, placée sur les marchés.',p:{lepen:1,melenchon:-1,lisnard:1,philippe:1,retailleau:1}},
- {s:'Il faut garder au moins autant de fonctionnaires qu\'aujourd\'hui.',c:'Plusieurs candidats veulent en supprimer, de 100 000 postes à des centaines de milliers de départs non remplacés.',p:{melenchon:1,lisnard:-1,philippe:-1,attal:-1,retailleau:-1}},
- {s:'Pour augmenter les salaires, mieux vaut baisser les cotisations qu\'augmenter le Smic par décision de l\'État.',c:'Le Smic est à 1 502 € net depuis le 1er décembre 2026.',p:{melenchon:-1,lisnard:1,attal:1}},
- {s:'Il faut réduire nettement l\'immigration (titres de séjour, regroupement familial).',c:'Le regroupement familial permet à un étranger installé de faire venir sa famille.',p:{lepen:1,melenchon:-1,philippe:1,retailleau:1,zemmour:1}},
- {s:'La France doit continuer à miser sur le nucléaire.',c:'Six nouveaux réacteurs EPR2 sont déjà annoncés.',p:{glucksmann:1,philippe:1}},
- {s:'Les impôts de production des entreprises doivent baisser fortement, voire disparaître.',c:'Ce sont des taxes payées par les entreprises même sans bénéfice.',p:{lisnard:1,philippe:1,retailleau:1}},
- {s:'Il faut rétablir l\'impôt sur la fortune (ISF).',c:'L\'ISF a été remplacé en 2018 par un impôt sur la seule fortune immobilière.',p:{melenchon:1}},
- {s:'Parcoursup doit être gardé, quitte à l\'améliorer.',c:'Parcoursup sert à entrer dans le supérieur depuis 2018. Le gouvernement prévoit de le remplacer pour la session 2028.',p:{lepen:-1,melenchon:-1,lisnard:-1,glucksmann:-1,philippe:1,attal:1,retailleau:-1}},
- {s:'Le service civique ou national doit rester volontaire pour les jeunes.',c:'Aujourd\'hui, le service national universel (SNU) n\'est pas obligatoire. Plusieurs candidats veulent le rendre obligatoire.',p:{melenchon:-1,glucksmann:-1,philippe:-1,attal:-1}},
- {s:'Il faut revenir sur les 35 heures.',c:'La durée légale du travail est de 35 heures par semaine depuis 2000.',p:{philippe:1}},
- {s:'Les grandes réformes doivent passer par un référendum.',c:'Retraites, immigration, règle d\'or : plusieurs candidats promettent de consulter directement les Français.',p:{lepen:1,lisnard:1,attal:1,retailleau:1}},
- {s:'La France devrait quitter l\'OTAN, ou au moins son commandement militaire intégré.',c:'L\'OTAN est l\'alliance militaire qui réunit notamment les États-Unis et la plupart des pays européens. La France a rejoint son commandement intégré en 2009.',p:{melenchon:1}},
- {s:'L\'État doit investir des centaines de milliards dans la transition écologique.',c:'L\'été 2026 a été marqué par des événements climatiques extrêmes.',p:{melenchon:1,glucksmann:1,retailleau:-1}},
- {s:'Il faut revenir vite à l\'équilibre des comptes publics, quitte à couper fortement les dépenses.',c:'Le budget 2027 vise un déficit de 5 % du PIB, après 5,4 % en 2026.',p:{lepen:1,lisnard:1,philippe:1,attal:1,retailleau:1}},
+ {th:'Retraites',s:'L\'âge légal de départ à la retraite doit rester à 64 ans, voire augmenter.',c:'L\'âge légal est l\'âge minimum pour partir à la retraite. La réforme de 2023 le fait passer progressivement de 62 à 64 ans.',p:{lepen:-1,melenchon:-1,lisnard:1,philippe:1}},
+ {th:'Retraites',s:'On devrait pouvoir partir à 60 ans avec une retraite complète après 40 ans de travail.',c:'Une retraite « à taux plein » est versée sans réduction. Aujourd\'hui, il faut en général un âge minimum et un nombre de trimestres cotisés (environ 43 ans).',p:{melenchon:1,philippe:-1,retailleau:-1}},
+ {th:'Retraites',s:'Une part de capitalisation doit compléter les retraites.',c:'Aujourd\'hui, ce sont surtout les actifs qui paient les pensions des retraités (répartition). Avec la capitalisation, une partie des cotisations est épargnée et placée pour ta propre retraite.',p:{lepen:1,melenchon:-1,lisnard:1,philippe:1,retailleau:1}},
+ {th:'Travail et salaires',s:'Le Smic doit seulement suivre l\'inflation, sans coup de pouce de l\'État.',c:'Le Smic est le salaire minimum : 1 502 € net par mois pour un temps plein depuis le 1er décembre 2026. Il est revalorisé chaque année selon l\'inflation ; l\'État peut décider d\'aller plus loin, c\'est un « coup de pouce ».',p:{melenchon:-1,lepen:1}},
+ {th:'Travail et salaires',s:'Pour augmenter les salaires, mieux vaut baisser les cotisations sociales qu\'augmenter le Smic.',c:'Les cotisations sont prélevées sur le salaire brut pour financer la sécurité sociale, les retraites et le chômage. Les baisser augmente le salaire net, mais réduit ces recettes.',p:{melenchon:-1,lisnard:1,attal:1}},
+ {th:'Travail et salaires',s:'La durée légale du travail doit rester à 35 heures par semaine.',c:'Depuis 2000, au-delà de 35 heures par semaine, les heures travaillées sont des heures supplémentaires, mieux payées. Certains veulent supprimer ou assouplir cette règle.',p:{philippe:-1}},
+ {th:'Travail et salaires',s:'L\'État doit bloquer les prix des produits de première nécessité (alimentation, énergie).',c:'Bloquer un prix, c\'est interdire de le faire monter au-delà d\'un niveau fixé par l\'État, pendant une période donnée.',p:{melenchon:1}},
+ {th:'Impôts et dette',s:'Il faut rétablir l\'impôt sur la fortune (ISF).',c:'L\'ISF taxait chaque année les patrimoines de plus de 1,3 million d\'euros. Depuis 2018, il est remplacé par un impôt qui ne porte que sur l\'immobilier (IFI).',p:{melenchon:1}},
+ {th:'Impôts et dette',s:'Les impôts de production des entreprises doivent baisser fortement, voire disparaître.',c:'Ce sont des taxes payées par les entreprises sur leur activité, même quand elles ne font pas de bénéfices. La France en prélève plus que la plupart de ses voisins.',p:{philippe:1,retailleau:1}},
+ {th:'Impôts et dette',s:'Réduire vite le déficit n\'est pas la priorité : mieux vaut investir, quitte à emprunter.',c:'Le déficit, c\'est quand l\'État dépense plus qu\'il ne gagne ; il emprunte la différence. Le budget 2027 vise un déficit de 5 % du PIB, et la dette publique avoisine 120 % du PIB.',p:{lepen:-1,lisnard:-1,philippe:-1,attal:-1,retailleau:-1}},
+ {th:'Impôts et dette',s:'Les moins de 30 ans ne devraient pas payer d\'impôt sur le revenu.',c:'Aujourd\'hui, l\'impôt sur le revenu dépend des revenus et de la situation familiale, pas de l\'âge. Moins d\'un foyer sur deux le paie.',p:{lepen:1}},
+ {th:'État et services publics',s:'Il faut garder au moins autant de fonctionnaires qu\'aujourd\'hui.',c:'La France compte environ 5,7 millions d\'agents publics (État, hôpitaux, collectivités). Plusieurs candidats veulent en réduire le nombre, d\'autres en recruter.',p:{melenchon:1,lisnard:-1,philippe:-1,attal:-1,retailleau:-1}},
+ {th:'Immigration',s:'Il faut réduire nettement l\'immigration (titres de séjour, regroupement familial).',c:'Un titre de séjour autorise un étranger à vivre en France. Le regroupement familial permet à un étranger installé légalement de faire venir sa famille proche.',p:{lepen:1,melenchon:-1,philippe:1,retailleau:1,zemmour:1}},
+ {th:'Immigration',s:'Les Français doivent être prioritaires pour obtenir un logement social (HLM).',c:'Aujourd\'hui, les HLM sont attribués selon les revenus et la situation du foyer, sans critère de nationalité pour les étrangers en situation régulière.',p:{lepen:1}},
+ {th:'Immigration',s:'Les étrangers en situation régulière doivent avoir les mêmes aides sociales que les Français.',c:'Certaines aides (RSA, APL, allocations familiales) sont ouvertes aux étrangers en séjour régulier, parfois après plusieurs années de présence. Certains candidats veulent les réserver ou les conditionner davantage.',p:{lepen:-1,retailleau:-1}},
+ {th:'Immigration',s:'Perdre son emploi ne doit pas suffire à expulser un étranger en situation régulière.',c:'Aujourd\'hui, l\'expulsion d\'un étranger en séjour régulier est réservée surtout aux menaces graves pour l\'ordre public. Certains candidats veulent pouvoir expulser aussi ceux qui restent longtemps sans emploi.',p:{zemmour:-1}},
+ {th:'Sécurité et justice',s:'Le juge doit rester libre de fixer la peine, sans peine minimale automatique.',c:'Une peine plancher oblige le juge à prononcer au moins une certaine peine pour certains délits, sauf décision motivée. Elles ont existé en France de 2007 à 2014.',p:{philippe:-1}},
+ {th:'Écologie et énergie',s:'La France doit construire de nouveaux réacteurs nucléaires.',c:'Le nucléaire produit environ deux tiers de l\'électricité en France. Six nouveaux réacteurs EPR2 sont déjà prévus ; certains candidats veulent en ajouter, d\'autres arrêter ce programme.',p:{melenchon:-1,glucksmann:1,philippe:1,zemmour:1}},
+ {th:'Écologie et énergie',s:'L\'État doit arrêter de subventionner les nouveaux parcs solaires et éoliens.',c:'L\'État garantit aujourd\'hui un prix de vente à de nombreux parcs solaires et éoliens pour encourager leur construction. Ce soutien coûte de l\'argent public, mais accélère le développement de ces énergies.',p:{melenchon:-1,glucksmann:-1,retailleau:1}},
+ {th:'Écologie et énergie',s:'L\'État doit investir des centaines de milliards dans la transition écologique.',c:'La transition écologique désigne les changements pour réduire les émissions de gaz à effet de serre : rénovation des logements, transports, énergie, industrie.',p:{melenchon:1,glucksmann:1}},
+ {th:'Jeunesse et éducation',s:'Parcoursup doit être gardé, quitte à l\'améliorer.',c:'Parcoursup est la plateforme nationale pour entrer dans le supérieur depuis 2018. Le gouvernement prévoit de la remplacer pour la session 2028.',p:{lepen:-1,melenchon:-1,lisnard:-1,glucksmann:-1,philippe:1,attal:1,retailleau:-1}},
+ {th:'Jeunesse et éducation',s:'Le service civique ou national doit rester volontaire pour les jeunes.',c:'Aujourd\'hui, le service civique et le service national universel (SNU) ne sont pas obligatoires. Plusieurs candidats veulent rendre obligatoire une forme de service.',p:{melenchon:-1,glucksmann:-1,philippe:-1,attal:-1}},
+ {th:'Jeunesse et éducation',s:'Les réseaux sociaux doivent être interdits aux moins de 15 ans.',c:'Une loi votée en 2026 pour les interdire aux moins de 15 ans a été en partie censurée par le Conseil constitutionnel. Le débat continue, aussi au niveau européen.',p:{attal:1}},
+ {th:'Jeunesse et éducation',s:'Les études supérieures doivent être gratuites, avec une allocation pour que les étudiants puissent vivre sans job.',c:'Aujourd\'hui, la fac publique coûte moins de 200 € par an en licence, et les bourses dépendent des revenus des parents.',p:{melenchon:1}},
+ {th:'Jeunesse et éducation',s:'Il faut réduire le nombre d\'étudiants étrangers ou leur faire payer des frais d\'inscription plus élevés.',c:'La France accueille environ 430 000 étudiants étrangers. Ceux venant de pays hors Union européenne paient déjà, en principe, des frais plus élevés, mais beaucoup en sont exonérés.',p:{philippe:1,retailleau:1}},
+ {th:'Institutions',s:'Les grandes réformes doivent être votées par le Parlement plutôt que par référendum.',c:'Les lois sont normalement votées par les députés et les sénateurs. Un référendum permet aux électeurs d\'adopter directement un texte par oui ou par non ; le dernier en France date de 2005.',p:{lepen:-1,lisnard:-1,retailleau:-1,zemmour:-1}},
+ {th:'Institutions',s:'Il faut changer de Constitution et passer à une VIe République.',c:'La Constitution actuelle, celle de la Ve République, date de 1958. Elle donne beaucoup de pouvoir au président.',p:{melenchon:1}},
+ {th:'Europe et monde',s:'La France doit continuer à aider financièrement l\'Ukraine.',c:'Depuis l\'invasion russe de 2022, la France aide l\'Ukraine avec ses partenaires européens : argent, armes, formation de soldats. Certains candidats veulent arrêter l\'aide financière tout en gardant une aide matérielle.',p:{lepen:-1,glucksmann:1,philippe:1,retailleau:1}},
+ {th:'Europe et monde',s:'La France devrait quitter l\'OTAN, ou au moins son commandement militaire intégré.',c:'L\'OTAN est l\'alliance militaire qui réunit notamment les États-Unis et la plupart des pays européens. La France a rejoint son commandement intégré en 2009.',p:{melenchon:1}},
+ {th:'Europe et monde',s:'L\'Europe doit s\'unir davantage, jusqu\'à former des « États-Unis d\'Europe ».',c:'L\'Union européenne compte 27 pays qui partagent certaines règles et, pour la plupart, une monnaie commune. L\'idée d\'États-Unis d\'Europe est celle d\'une fédération avec un vrai gouvernement commun.',p:{attal:1}},
 ];
 const AGG = [
  ['Sondax','7 déc.',31.1,17.4,13.7,'https://sondax.fr/'],
@@ -757,7 +791,7 @@ const NEWS = [
  {id:'accord-lfi-ecologistes-tondelier',d:'2026-11-30',g:'Campagne',h:'Accord LFI-Écologistes : Tondelier prête à se retirer pour Mélenchon',t:'Les deux partis ont annoncé un projet d\'accord. Les adhérents écologistes votent du 10 au 13 décembre.',w:'Si l\'accord passe, la gauche se réorganise en deux pôles : Mélenchon d\'un côté, Glucksmann de l\'autre.',s:[['France 24','https://www.france24.com/fr/france/20261204-presidentielle-2027-%C3%A9cologistes-lfi-presque-allies-droite-dans-impasse-recap-hebdo'],['LCP','https://lcp.fr/actualites/presidentielle-2027-marine-tondelier-annonce-un-accord-avec-lfi-pour-faire-gagner-jean']]},
  {id:'francois-ruffin-renonce',d:'2026-11-21',g:'Campagne',h:'François Ruffin renonce',t:'Le député de la Somme retire sa candidature sans soutenir personne.',w:'Il réclamait une primaire de toute la gauche, qui n\'a jamais eu lieu.',s:[['LCP','https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de']]},
  {id:'dominique-villepin-lance',d:'2026-11-20',g:'Campagne',h:'Dominique de Villepin se lance',t:'L\'ancien Premier ministre officialise sa candidature avec La France humaniste.',w:'Il est crédité de 2,5 à 4 % dans l\'enquête Ipsos de décembre.',s:[['LCP','https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932']]},
- {id:'edouard-philippe-presente-projet',d:'2026-11-18',g:'Programmes',h:'Édouard Philippe présente un projet « massif et sérieux »',t:'Retraite à 65 ans avec capitalisation, 250 000 postes de fonctionnaires en moins, retour sur les 35 heures, +20 % pour les profs.',w:'C\'est l\'un des programmes les plus détaillés à ce stade de la campagne.',s:[['Public Sénat','https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et']]},
+ {id:'edouard-philippe-presente-projet',d:'2026-11-18',g:'Programmes',h:'Édouard Philippe présente un projet « massif et sérieux »',t:'Retraite à 65 ans avec capitalisation, 250 000 postes de fonctionnaires en moins, fin des 35 heures comme durée légale, +20 % pour les profs.',w:'C\'est l\'un des programmes les plus détaillés à ce stade de la campagne.',s:[['Public Sénat','https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et']]},
  {id:'droite-centre-accord-principe',d:'2026-11-17',g:'Campagne',h:'Droite et centre : accord de principe sur une primaire en janvier',t:'Les équipes d\'Attal, Retailleau et Lisnard s\'entendent sur une primaire à deux tours. Dates envisagées : 17 et 24 ou 24 et 31 janvier.',w:'Édouard Philippe refuse d\'y participer : sans lui, le camp resterait divisé au 1er tour.',s:[['France 24','https://www.france24.com/fr/france/20261117-equipes-attal-retailleau-lisnard-avancent-sur-une-primaire-droite-centre-sans-edouard-philippe-presidentielle-2027-election-candidats-lr-nouvelle-energie-renaissance']]},
  {id:'pen-devoile-reforme-retraites',d:'2026-11-17',g:'Programmes',h:'Le Pen dévoile sa réforme des retraites',t:'Départ entre 60 et 62 ans selon l\'âge du premier emploi stable, capitalisation obligatoire pour les moins de 52 ans, coût net estimé à 10,1 Md€.',w:'Elle évoque un référendum pour la faire adopter.',s:[['Euronews','https://fr.euronews.com/2026/11/17/dose-de-capitalisation-depart-de-60-a-62-ans-marine-le-pen-devoile-sa-reforme-des-retraite']]},
  {id:'eric-zemmour-candidat-deuxieme',d:'2026-11-10',g:'Campagne',h:'Éric Zemmour candidat pour la deuxième fois',t:'Annonce au 20 heures de TF1.',w:'Il avait obtenu 7,07 % en 2022 ; il est autour de 5 % dans les sondages actuels.',s:[['Sud Radio (AFP)','https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise']]},
@@ -783,7 +817,7 @@ const STORY = {d:'2026-12-07', slides:[
  {k:"Sondages",h:"Lisnard à un point de Mélenchon",t:"Le baromètre Harris le crédite de 16 %, juste derrière Mélenchon (17 %). Marine Le Pen reste nettement en tête. Au second tour testé, Le Pen et Lisnard seraient à 50-50.",bg:'#0e1033',n:'lisnard-16-point-melenchon',pk:'harris'},
  {k:"Gauche",h:"Les Écologistes votent cette semaine",t:"Du 10 au 13 décembre, les adhérents choisissent : garder Marine Tondelier candidate ou se rallier à Jean-Luc Mélenchon.",bg:'#c2456e',n:'accord-lfi-ecologistes-tondelier'},
  {k:"Budget",h:"Le 49.3 se rapproche",t:"L'Assemblée a rejeté le budget 2027. Le gouvernement s'autorise le 49.3, au risque d'une motion de censure. Date à retenir : le 17 décembre.",bg:'#9c6a12',n:'budget-2027-gouvernement-prepare'},
- {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"15 affirmations, deux minutes, et tu sais quels candidats pensent comme toi.",bg:'#2b35ff',go:'#match',cta:"Faire le Match"},
+ {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"30 affirmations, trois minutes, et tu sais quels candidats pensent comme toi.",bg:'#2b35ff',go:'#match',cta:"Faire le Match"},
 ]};
 /* Ce que ça change pour toi : mesures par profil et par candidat (absent = rien de précis trouvé) */
 const PROFILS = {
@@ -807,9 +841,9 @@ const PROFILS = {
  actif:{l:"Jeune actif·ve",s:[['L\'Express Éducation, Le Pen vs Glucksmann','https://lexpress-education.com/actualites/presidentielle-2027-le-pen-glucksmann-promesses-jeunes/'],['LCP, le RN et les jeunes','https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut'],['Public Sénat, projet Philippe','https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et'],['Public Sénat, salaire net','https://www.publicsenat.fr/actualites/emploi/presidentielle-le-regain-dinteret-pour-la-tva-sociale-idee-clivante-pour-augmenter-le-salaire-net']],m:{
   lepen:"Pas d'impôt sur le revenu avant 30 ans, jusqu'à 4 Smic. Priorité nationale pour les HLM. Pas de hausse du Smic proposée.",
   melenchon:"Smic à 1 700 € net. Blocage des prix des produits de première nécessité.",
-  lisnard:"Hausser le salaire net en baissant les cotisations (120 Md€ prévus pour ça).",
+  lisnard:"Hausser le salaire net en baissant les cotisations sociales.",
   glucksmann:"Smic à 1 700 € net. CSG progressive : environ +130 € par mois pour un célibataire au Smic.",
-  philippe:"Frais de notaire supprimés pour un premier achat avant 35 ans. 350 € d'allocations dès le 1er enfant. Retour sur les 35 heures, heures sup défiscalisées. Chômage indemnisé 12 mois maximum.",
+  philippe:"Frais de notaire supprimés pour un premier achat avant 35 ans. 350 € d'allocations dès le 1er enfant. Fin des 35 heures comme durée légale du travail, heures sup défiscalisées. Chômage indemnisé 12 mois maximum.",
   attal:"Garantie universelle des loyers. Plus de salaire net grâce à la baisse des cotisations salariales, financée par des économies sur la protection sociale.",
   retailleau:"Heures supplémentaires sans cotisations. Aides non contributives plafonnées à 70 % du Smic."}},
  retraite:{l:"Ta future retraite",s:[['Euronews, réforme RN','https://fr.euronews.com/2026/11/17/dose-de-capitalisation-depart-de-60-a-62-ans-marine-le-pen-devoile-sa-reforme-des-retraite'],['LCP, programme LFI','https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841'],['Public Sénat, plan Retailleau','https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu']],m:{}}
@@ -960,15 +994,17 @@ const renderDuel=()=>{const a=by($('#d1').value),b=by($('#d2').value);store.set(
 renderDuel();$('#d1').onchange=renderDuel;$('#d2').onchange=renderDuel;
 
 /* ======================= MATCH ======================= */
-let ans=store.get('p27ans',[]); if(!Array.isArray(ans)||ans.length>Q.length)ans=[];
+let ans=store.get('p27ans',[]); if(!Array.isArray(ans)||ans.length>Q.length||store.get('p27qv','')!==QV){ans=[];store.set('p27ans',ans);store.set('p27qv',QV)}
 const deck=$('#deck');
 const renderDeck=()=>{
-  const i=ans.length;
+  const i=ans.length;deck.style.height='';
   $('#prog').style.width=(i/Q.length*100)+'%';
-  if(i>=Q.length){deck.innerHTML=`<div class="qc" style="cursor:default"><div class="n">Terminé</div><div class="s">Voilà ton classement.</div><div class="ctx">Regarde le détail par candidat dans la rubrique Positions pour aller plus loin.</div></div>`;}
-  else deck.innerHTML=(Q[i+1]?`<div class="qc back" aria-hidden="true"><div class="n">${i+2} / ${Q.length}</div><div class="s">${Q[i+1].s}</div><div class="ctx"></div></div>`:'')+`<div class="qc" id="qc" tabindex="0"><span class="stamp" id="stamp"></span><div class="n">${i+1} / ${Q.length}</div><div class="s">${Q[i].s}</div><div class="ctx">${Q[i].c}</div></div>`;
+  if(i>=Q.length){deck.innerHTML=`<div class="qc" style="cursor:default"><div class="qtop"><span class="qth">Terminé</span></div><div class="s">Voilà ton classement.</div><div class="ctx">Pour aller plus loin, compare les propositions dans la rubrique Positions.</div></div>`;}
+  else deck.innerHTML=(Q[i+1]?`<div class="qc back" aria-hidden="true"><div class="qtop"><span class="qth">${Q[i+1].th}</span><span class="n">${i+2} / ${Q.length}</span></div><div class="s">${Q[i+1].s}</div><div></div></div>`:'')+`<div class="qc" id="qc" tabindex="0" aria-label="Affirmation ${i+1} sur ${Q.length}"><span class="stamp" id="stamp"></span><div class="qtop"><span class="qth">${Q[i].th}</span><span class="n">${i+1} / ${Q.length}</span></div><div class="s">${Q[i].s}</div><div class="qfoot"><button class="qi" id="qi" aria-expanded="false" aria-controls="qx"><b aria-hidden="true">i</b>Comprendre la question</button></div><div class="qx" id="qx" hidden><button class="qxc" id="qxc" aria-label="Fermer l'explication">×</button><b>En bref</b><p>${Q[i].c}</p></div></div>`;
   ['bno','bskip','byes'].forEach(id=>$('#'+id).disabled=i>=Q.length);
   renderRes(); bindDrag(); $('#share').disabled=scores().length<1;
+  $('#seeres').hidden=!(ans.filter(Boolean).length>=10&&i<Q.length);
+  const qi=$('#qi');if(qi){const tg=()=>{const x=$('#qx'),o=x.hidden;x.hidden=!o;qi.setAttribute('aria-expanded',o);const q=$('#qc');q.classList.toggle('open',o);deck.style.height='';if(o){deck.style.height=Math.max(360,q.scrollHeight+4)+'px'}};qi.onclick=tg;$('#qxc').onclick=tg}
 };
 const renderRes=()=>{
   const sc=MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).sort((a,b)=>(b.n>=3)-(a.n>=3)||b.v-a.v||b.n-a.n);
@@ -984,6 +1020,7 @@ const answer=v=>{if(ans.length>=Q.length)return;const qc=$('#qc');ans.push(v);st
   if(qc){qc.style.transform=`translateX(${v===1?140:v===-1?-140:0}%) rotate(${v*14}deg)`;qc.style.opacity=0;setTimeout(renderDeck,220)}else renderDeck()};
 $('#byes').onclick=()=>answer(1);$('#bno').onclick=()=>answer(-1);$('#bskip').onclick=()=>answer(0);
 $('#reset').onclick=()=>{ans=[];store.set('p27ans',ans);renderDeck()};
+$('#seeres').onclick=()=>$('#res').scrollIntoView({behavior:'smooth',block:'start'});
 const scores=()=>MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).filter(r=>r.n>=3).sort((a,b)=>b.v-a.v||b.n-a.n);
 $('#share').onclick=async()=>{
   const top=scores().slice(0,3); if(!top.length)return;
@@ -1010,9 +1047,9 @@ $('#share').onclick=async()=>{
   $('#sh3').onclick=()=>navigator.clipboard.writeText(txt).then(()=>toast('Texte copié'),()=>toast('Copie impossible ici'));
   $('#sh1').onclick=async()=>{try{const blob=await (await fetch(url)).blob();const f=new File([blob],'mon-match-presid27.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:txt});else if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);toast('Texte copié : colle-le où tu veux')}}catch(e){toast('Partage impossible ici : appui long sur l\'image')}};
 };
-document.addEventListener('keydown',e=>{if(!$('#v-match').classList.contains('on')||e.target.matches('input,select'))return;if(e.key==='ArrowRight')answer(1);if(e.key==='ArrowLeft')answer(-1);if(e.key==='ArrowDown'){e.preventDefault();answer(0)}});
+document.addEventListener('keydown',e=>{if(!$('#v-match').classList.contains('on')||e.target.matches('input,select'))return;if(e.key==='ArrowRight')answer(1);if(e.key==='ArrowLeft')answer(-1);if(e.key==='ArrowDown'){e.preventDefault();answer(0)}if(e.key==='i'&&$('#qi'))$('#qi').click()});
 function bindDrag(){const qc=$('#qc');if(!qc)return;let x0=null,dx=0;
-  qc.onpointerdown=e=>{x0=e.clientX;dx=0;qc.setPointerCapture(e.pointerId);qc.style.transition='none'};
+  qc.onpointerdown=e=>{if(e.target.closest('.qi,.qx'))return;x0=e.clientX;dx=0;qc.setPointerCapture(e.pointerId);qc.style.transition='none'};
   qc.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;qc.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;const st=$('#stamp');st.style.opacity=Math.min(1,Math.abs(dx)/90);st.textContent=dx>0?'D\'ACCORD':'PAS D\'ACCORD'};
   qc.onpointerup=()=>{qc.style.transition='';if(Math.abs(dx)>90)answer(dx>0?1:-1);else{qc.style.transform='';$('#stamp').style.opacity=0}x0=null};
   qc.onpointercancel=qc.onpointerup;}
