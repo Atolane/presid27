@@ -26,9 +26,10 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18
 
 ## Le Match (`Q`)
 
-- 30 affirmations réparties en 10 thèmes. Chaque entrée : `th` (thème), `s` (affirmation courte et claire, sans double négation ni formule ambiguë), `c` (explication neutre affichée par le bouton « i » : définitions et faits, jamais d'argument pour ou contre), `p` (positions des candidats : 1 d'accord, -1 pas d'accord, absent si aucune prise de position publique et sourcée).
+- 50 affirmations réparties en 14 thèmes (dans l'ordre des thèmes). Chaque entrée : `th` (thème), `s` (affirmation courte et claire, sans double négation ni formule ambiguë), `c` (explication neutre affichée par le bouton « i » : définitions et faits, jamais d'argument pour ou contre), `p` (positions des candidats : 1 d'accord, -1 pas d'accord, absent si aucune prise de position publique et sourcée).
 - Équilibre obligatoire : répondre « d'accord » à tout ou « pas d'accord » à tout ne doit placer aucun candidat au-dessus d'environ 60 %. Si une modification déséquilibre, retourner une phrase (la reformuler dans l'autre sens et inverser les positions).
 - Chaque candidat principal doit avoir au moins 3 positions pour pouvoir être classé.
+- Classement par score lissé (accords + 1) / (sujets + 2) ; le pourcentage affiché reste accords / sujets. Ne pas revenir à un tri par pourcentage brut : il favorise les candidats qui ont peu de positions.
 - Si on change la liste ou l'ordre des affirmations, changer aussi `QV` : les réponses enregistrées des visiteurs sont alors remises à zéro (sinon elles seraient décalées).
 
 ## Couleurs et contraste

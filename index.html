@@ -386,7 +386,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 </style>
 <section class="view" id="v-match" aria-label="Match">
   <h2>Match : de qui es-tu le plus proche ?</h2>
-  <p class="lede">30 affirmations, 10 thèmes, 3 minutes. Glisse à droite si t'es d'accord, à gauche sinon. Pas clair ? Touche <b>i</b>. Tu peux t'arrêter quand tu veux, ton classement se met à jour à chaque réponse. <a href="#methode">Comment c'est calculé</a></p>
+  <p class="lede">50 affirmations, 14 thèmes, 5 minutes environ. Glisse à droite si t'es d'accord, à gauche sinon. Pas clair ? Touche <b>i</b>. Tu peux t'arrêter quand tu veux, ton classement se met à jour à chaque réponse. <a href="#methode">Comment c'est calculé</a></p>
   <div class="mwrap">
     <div>
       <div class="deck" id="deck"></div>
@@ -399,7 +399,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
       <p class="src">Il se remplit au fil de tes réponses.</p>
       <div id="rows"></div>
       <div class="acts"><button class="btn" id="share" disabled>Partager mon résultat</button><button class="btn ghost" id="reset">Recommencer</button></div>
-      <p class="warn">Outil ludique et indicatif : il couvre 8 candidats et 30 sujets. Un candidat n'est comparé que sur les sujets où il a pris position publiquement, et il faut au moins 3 sujets en commun pour être classé. Rien ne remplace la lecture des programmes. Aucune réponse ne quitte ton appareil.</p>
+      <p class="warn">Outil ludique et indicatif : il couvre 8 candidats et 50 sujets. Un candidat n'est comparé que sur les sujets où il a pris position publiquement, et il faut au moins 3 sujets en commun pour être classé. Rien ne remplace la lecture des programmes. Aucune réponse ne quitte ton appareil.</p>
     </div>
   </div>
 </section>
@@ -529,9 +529,10 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
   <li>Les candidats sans étiquette claire sont placés à part.</li></ul></div>
 
   <div class="mcard"><h2>Le Match</h2>
-  <ul><li>30 affirmations sur 10 grands thèmes de la campagne, chacune avec une explication neutre (bouton « i ») pour comprendre le sujet sans être orienté.</li>
+  <ul><li>50 affirmations sur 14 grands thèmes de la campagne, chacune avec une explication neutre (bouton « i ») pour comprendre le sujet sans être orienté.</li>
   <li>La position d'un candidat n'est comptée que s'il s'est exprimé publiquement sur le sujet, d'après une source vérifiable. Sinon, le sujet ne compte pas pour lui.</li>
-  <li>Les phrases sont tournées tantôt dans un sens, tantôt dans l'autre : répondre « d'accord » à tout, ou « pas d'accord » à tout, ne place aucun candidat au-dessus de 57 %.</li>
+  <li>Les phrases sont tournées tantôt dans un sens, tantôt dans l'autre : répondre « d'accord » à tout, ou « pas d'accord » à tout, ne place aucun candidat au-dessus de 60 %.</li>
+  <li>Le classement tient compte du nombre de sujets comparés : un accord sur 4 sujets sur 4 compte un peu moins qu'un accord sur 20 sujets sur 20, parce qu'il repose sur moins d'informations. Le pourcentage affiché reste ton vrai taux d'accord.</li>
   <li>Il faut au moins 3 sujets en commun pour apparaître dans le classement ; les égalités sont affichées.</li>
   <li>Tes réponses restent sur ton téléphone, personne ne les voit.</li></ul></div>
 
@@ -702,33 +703,53 @@ const MAIN = ['lepen','melenchon','lisnard','glucksmann','philippe','attal','ret
 /* Quiz Match : 30 affirmations, 8 thèmes. th = thème, s = affirmation, c = explication neutre (bouton i),
    p = positions sourcées des candidats (1 d'accord, -1 pas d'accord ; absent = pas de position publique trouvée).
    Les phrases sont tournées tantôt dans un sens, tantôt dans l'autre, pour que répondre « d'accord » partout ne favorise aucun camp. */
-const QV = 'q2-2026-12';
+const QV = 'q3-2026-12';
 const Q = [
  {th:'Retraites',s:'L\'âge légal de départ à la retraite doit rester à 64 ans, voire augmenter.',c:'L\'âge légal est l\'âge minimum pour partir à la retraite. La réforme de 2023 le fait passer progressivement de 62 à 64 ans.',p:{lepen:-1,melenchon:-1,lisnard:1,philippe:1}},
  {th:'Retraites',s:'On devrait pouvoir partir à 60 ans avec une retraite complète après 40 ans de travail.',c:'Une retraite « à taux plein » est versée sans réduction. Aujourd\'hui, il faut en général un âge minimum et un nombre de trimestres cotisés (environ 43 ans).',p:{melenchon:1,philippe:-1,retailleau:-1}},
  {th:'Retraites',s:'Une part de capitalisation doit compléter les retraites.',c:'Aujourd\'hui, ce sont surtout les actifs qui paient les pensions des retraités (répartition). Avec la capitalisation, une partie des cotisations est épargnée et placée pour ta propre retraite.',p:{lepen:1,melenchon:-1,lisnard:1,philippe:1,retailleau:1}},
  {th:'Travail et salaires',s:'Le Smic doit seulement suivre l\'inflation, sans coup de pouce de l\'État.',c:'Le Smic est le salaire minimum : 1 502 € net par mois pour un temps plein depuis le 1er décembre 2026. Il est revalorisé chaque année selon l\'inflation ; l\'État peut décider d\'aller plus loin, c\'est un « coup de pouce ».',p:{melenchon:-1,lepen:1}},
- {th:'Travail et salaires',s:'Pour augmenter les salaires, mieux vaut baisser les cotisations sociales qu\'augmenter le Smic.',c:'Les cotisations sont prélevées sur le salaire brut pour financer la sécurité sociale, les retraites et le chômage. Les baisser augmente le salaire net, mais réduit ces recettes.',p:{melenchon:-1,lisnard:1,attal:1}},
+ {th:'Travail et salaires',s:'Pour augmenter les salaires, mieux vaut baisser les cotisations sociales qu\'augmenter le Smic.',c:'Les cotisations sont prélevées sur le salaire brut pour financer la sécurité sociale, les retraites et le chômage. Les baisser augmente le salaire net, mais réduit ces recettes.',p:{melenchon:-1,lisnard:1,attal:1,lepen:1}},
  {th:'Travail et salaires',s:'La durée légale du travail doit rester à 35 heures par semaine.',c:'Depuis 2000, au-delà de 35 heures par semaine, les heures travaillées sont des heures supplémentaires, mieux payées. Certains veulent supprimer ou assouplir cette règle.',p:{philippe:-1}},
  {th:'Travail et salaires',s:'L\'État doit bloquer les prix des produits de première nécessité (alimentation, énergie).',c:'Bloquer un prix, c\'est interdire de le faire monter au-delà d\'un niveau fixé par l\'État, pendant une période donnée.',p:{melenchon:1}},
+ {th:'Travail et salaires',s:'Les chômeurs doivent continuer à être indemnisés aussi longtemps qu\'aujourd\'hui.',c:'Aujourd\'hui, un demandeur d\'emploi peut être indemnisé jusqu\'à 18 mois pour la plupart des moins de 55 ans, plus longtemps pour les plus âgés, selon sa durée de travail passée.',p:{philippe:-1}},
+ {th:'Travail et salaires',s:'Les heures supplémentaires doivent être exonérées de cotisations ou d\'impôts.',c:'Depuis 2019, les heures supplémentaires sont déjà en partie exonérées d\'impôt sur le revenu (jusqu\'à 7 500 € par an) et de cotisations salariales. Certains candidats veulent aller plus loin.',p:{philippe:1,retailleau:1}},
  {th:'Impôts et dette',s:'Il faut rétablir l\'impôt sur la fortune (ISF).',c:'L\'ISF taxait chaque année les patrimoines de plus de 1,3 million d\'euros. Depuis 2018, il est remplacé par un impôt qui ne porte que sur l\'immobilier (IFI).',p:{melenchon:1}},
  {th:'Impôts et dette',s:'Les impôts de production des entreprises doivent baisser fortement, voire disparaître.',c:'Ce sont des taxes payées par les entreprises sur leur activité, même quand elles ne font pas de bénéfices. La France en prélève plus que la plupart de ses voisins.',p:{philippe:1,retailleau:1}},
  {th:'Impôts et dette',s:'Réduire vite le déficit n\'est pas la priorité : mieux vaut investir, quitte à emprunter.',c:'Le déficit, c\'est quand l\'État dépense plus qu\'il ne gagne ; il emprunte la différence. Le budget 2027 vise un déficit de 5 % du PIB, et la dette publique avoisine 120 % du PIB.',p:{lepen:-1,lisnard:-1,philippe:-1,attal:-1,retailleau:-1}},
  {th:'Impôts et dette',s:'Les moins de 30 ans ne devraient pas payer d\'impôt sur le revenu.',c:'Aujourd\'hui, l\'impôt sur le revenu dépend des revenus et de la situation familiale, pas de l\'âge. Moins d\'un foyer sur deux le paie.',p:{lepen:1}},
+ {th:'Impôts et dette',s:'Il ne faut pas inscrire dans la Constitution une règle interdisant les déficits.',c:'Une « règle d\'or » oblige l\'État à voter des budgets à l\'équilibre. L\'inscrire dans la Constitution la rendrait obligatoire et limiterait les possibilités d\'emprunter.',p:{lepen:-1,philippe:-1,attal:-1,retailleau:-1}},
+ {th:'Impôts et dette',s:'Il faut taxer beaucoup plus les très gros héritages.',c:'Entre parents et enfants, chaque enfant peut recevoir 100 000 € sans payer d\'impôt. Au-delà, le taux augmente par tranches, jusqu\'à 45 % pour la part qui dépasse environ 1,8 million d\'euros.',p:{melenchon:1,glucksmann:1}},
  {th:'État et services publics',s:'Il faut garder au moins autant de fonctionnaires qu\'aujourd\'hui.',c:'La France compte environ 5,7 millions d\'agents publics (État, hôpitaux, collectivités). Plusieurs candidats veulent en réduire le nombre, d\'autres en recruter.',p:{melenchon:1,lisnard:-1,philippe:-1,attal:-1,retailleau:-1}},
+ {th:'Logement et famille',s:'Il faut supprimer les frais de notaire pour l\'achat d\'un premier logement.',c:'Les « frais de notaire » sont surtout des taxes versées à l\'État et aux collectivités lors de l\'achat d\'un logement : environ 7 à 8 % du prix dans l\'ancien.',p:{philippe:1}},
+ {th:'Logement et famille',s:'Les allocations familiales doivent être versées dès le premier enfant.',c:'Aujourd\'hui, les allocations familiales ne sont versées qu\'à partir du deuxième enfant, et leur montant dépend des revenus du foyer.',p:{philippe:1}},
  {th:'Immigration',s:'Il faut réduire nettement l\'immigration (titres de séjour, regroupement familial).',c:'Un titre de séjour autorise un étranger à vivre en France. Le regroupement familial permet à un étranger installé légalement de faire venir sa famille proche.',p:{lepen:1,melenchon:-1,philippe:1,retailleau:1,zemmour:1}},
  {th:'Immigration',s:'Les Français doivent être prioritaires pour obtenir un logement social (HLM).',c:'Aujourd\'hui, les HLM sont attribués selon les revenus et la situation du foyer, sans critère de nationalité pour les étrangers en situation régulière.',p:{lepen:1}},
  {th:'Immigration',s:'Les étrangers en situation régulière doivent avoir les mêmes aides sociales que les Français.',c:'Certaines aides (RSA, APL, allocations familiales) sont ouvertes aux étrangers en séjour régulier, parfois après plusieurs années de présence. Certains candidats veulent les réserver ou les conditionner davantage.',p:{lepen:-1,retailleau:-1}},
  {th:'Immigration',s:'Perdre son emploi ne doit pas suffire à expulser un étranger en situation régulière.',c:'Aujourd\'hui, l\'expulsion d\'un étranger en séjour régulier est réservée surtout aux menaces graves pour l\'ordre public. Certains candidats veulent pouvoir expulser aussi ceux qui restent longtemps sans emploi.',p:{zemmour:-1}},
  {th:'Sécurité et justice',s:'Le juge doit rester libre de fixer la peine, sans peine minimale automatique.',c:'Une peine plancher oblige le juge à prononcer au moins une certaine peine pour certains délits, sauf décision motivée. Elles ont existé en France de 2007 à 2014.',p:{philippe:-1}},
+ {th:'Sécurité et justice',s:'Il faut construire beaucoup plus de places de prison.',c:'Les prisons françaises comptent plus de 80 000 détenus pour environ 62 000 places : elles sont fortement surpeuplées.',p:{philippe:1}},
+ {th:'Sécurité et justice',s:'La reconnaissance faciale par caméra doit rester interdite dans l\'espace public.',c:'La reconnaissance faciale identifie automatiquement une personne à partir d\'images. En France, elle n\'est pas autorisée dans l\'espace public ; seule une vidéosurveillance « algorithmique » plus limitée l\'est.',p:{philippe:-1}},
+ {th:'Société',s:'Le port du voile islamique doit être interdit dans l\'espace public.',c:'Le voile intégral, qui cache le visage, est interdit dans l\'espace public depuis 2010, et les signes religieux visibles sont interdits à l\'école publique. Le voile qui laisse le visage découvert est autorisé dans la rue.',p:{lepen:1,philippe:-1}},
  {th:'Écologie et énergie',s:'La France doit construire de nouveaux réacteurs nucléaires.',c:'Le nucléaire produit environ deux tiers de l\'électricité en France. Six nouveaux réacteurs EPR2 sont déjà prévus ; certains candidats veulent en ajouter, d\'autres arrêter ce programme.',p:{melenchon:-1,glucksmann:1,philippe:1,zemmour:1}},
  {th:'Écologie et énergie',s:'L\'État doit arrêter de subventionner les nouveaux parcs solaires et éoliens.',c:'L\'État garantit aujourd\'hui un prix de vente à de nombreux parcs solaires et éoliens pour encourager leur construction. Ce soutien coûte de l\'argent public, mais accélère le développement de ces énergies.',p:{melenchon:-1,glucksmann:-1,retailleau:1}},
  {th:'Écologie et énergie',s:'L\'État doit investir des centaines de milliards dans la transition écologique.',c:'La transition écologique désigne les changements pour réduire les émissions de gaz à effet de serre : rénovation des logements, transports, énergie, industrie.',p:{melenchon:1,glucksmann:1}},
+ {th:'Écologie et énergie',s:'Il faut garder la règle qui limite la construction sur les terres naturelles et agricoles.',c:'Le « zéro artificialisation nette » (ZAN) vise à stopper d\'ici 2050 la disparition des terres naturelles et agricoles sous les constructions, les routes et les parkings.',p:{philippe:-1}},
+ {th:'Santé',s:'Il faut ouvrir beaucoup plus de places dans les études de médecine.',c:'Le nombre d\'étudiants admis en médecine était limité par un « numerus clausus », remplacé en 2021 par des objectifs fixés selon les besoins. De nombreux territoires manquent de médecins.',p:{lisnard:1,zemmour:1}},
  {th:'Jeunesse et éducation',s:'Parcoursup doit être gardé, quitte à l\'améliorer.',c:'Parcoursup est la plateforme nationale pour entrer dans le supérieur depuis 2018. Le gouvernement prévoit de la remplacer pour la session 2028.',p:{lepen:-1,melenchon:-1,lisnard:-1,glucksmann:-1,philippe:1,attal:1,retailleau:-1}},
  {th:'Jeunesse et éducation',s:'Le service civique ou national doit rester volontaire pour les jeunes.',c:'Aujourd\'hui, le service civique et le service national universel (SNU) ne sont pas obligatoires. Plusieurs candidats veulent rendre obligatoire une forme de service.',p:{melenchon:-1,glucksmann:-1,philippe:-1,attal:-1}},
  {th:'Jeunesse et éducation',s:'Les réseaux sociaux doivent être interdits aux moins de 15 ans.',c:'Une loi votée en 2026 pour les interdire aux moins de 15 ans a été en partie censurée par le Conseil constitutionnel. Le débat continue, aussi au niveau européen.',p:{attal:1}},
  {th:'Jeunesse et éducation',s:'Les études supérieures doivent être gratuites, avec une allocation pour que les étudiants puissent vivre sans job.',c:'Aujourd\'hui, la fac publique coûte moins de 200 € par an en licence, et les bourses dépendent des revenus des parents.',p:{melenchon:1}},
- {th:'Jeunesse et éducation',s:'Il faut réduire le nombre d\'étudiants étrangers ou leur faire payer des frais d\'inscription plus élevés.',c:'La France accueille environ 430 000 étudiants étrangers. Ceux venant de pays hors Union européenne paient déjà, en principe, des frais plus élevés, mais beaucoup en sont exonérés.',p:{philippe:1,retailleau:1}},
+ {th:'Jeunesse et éducation',s:'Il faut réduire le nombre d\'étudiants étrangers ou leur faire payer des frais d\'inscription plus élevés.',c:'La France accueillait environ 443 500 étudiants étrangers en 2024-2025. Ceux venant de pays hors Union européenne paient déjà, en principe, des frais plus élevés, mais beaucoup en sont exonérés.',p:{melenchon:-1,philippe:1,retailleau:1}},
+ {th:'Jeunesse et éducation',s:'Augmenter fortement le salaire des enseignants n\'est pas une priorité.',c:'Un enseignant gagne en moyenne un peu plus de 3 000 € net par mois selon le ministère, moins en début de carrière. Une hausse générale coûterait plusieurs milliards d\'euros par an.',p:{glucksmann:-1,philippe:-1,attal:-1,retailleau:-1}},
+ {th:'Jeunesse et éducation',s:'Il faut un examen obligatoire à l\'entrée en 6e, comme l\'ancien certificat d\'études.',c:'Le certificat d\'études validait autrefois la fin de l\'école primaire ; il a disparu il y a plusieurs décennies. Aujourd\'hui, aucun examen n\'est obligatoire pour entrer au collège.',p:{attal:1}},
+ {th:'Jeunesse et éducation',s:'L\'État doit payer le permis de conduire des jeunes de 18 ans.',c:'Passer le permis B coûte souvent entre 1 500 et 2 000 €. Des aides existent déjà, par exemple 500 € pour les apprentis.',p:{lepen:1}},
+ {th:'Jeunesse et éducation',s:'Le repas au resto U (Crous) devrait coûter 1 € pour tous les étudiants.',c:'Aujourd\'hui, un repas au Crous coûte 3,30 € pour la plupart des étudiants, et 1 € pour les boursiers et les étudiants en difficulté.',p:{melenchon:1}},
+ {th:'Jeunesse et éducation',s:'Les stages de plus de deux mois doivent être payés au moins 1 000 € par mois.',c:'Un stage de plus de deux mois doit déjà être payé : le minimum légal est d\'environ 680 € par mois à temps plein.',p:{glucksmann:1}},
+ {th:'Jeunesse et éducation',s:'Les moins de 25 ans devraient avoir un pass transport à 1 € par jour.',c:'Les tarifs jeunes des transports du quotidien varient aujourd\'hui selon les régions et les villes. Un pass à 1 € par jour reviendrait à environ 30 € par mois.',p:{glucksmann:1}},
+ {th:'Jeunesse et éducation',s:'TikTok doit rester autorisé en France.',c:'TikTok est une application de vidéos courtes appartenant au groupe chinois ByteDance. Certains pays l\'ont restreinte, en invoquant la sécurité des données ou la protection des jeunes.',p:{glucksmann:-1}},
+ {th:'Numérique et IA',s:'Pour l\'intelligence artificielle, la France doit miser d\'abord sur une stratégie européenne commune.',c:'Les grands modèles d\'IA sont aujourd\'hui surtout américains et chinois. La question : la France doit-elle d\'abord bâtir ses propres outils, ou unir ses forces avec ses voisins européens ?',p:{lepen:-1,glucksmann:1,philippe:1,attal:1,retailleau:-1}},
+ {th:'Numérique et IA',s:'Il faut alléger les règles qui encadrent l\'intelligence artificielle pour innover plus vite.',c:'L\'Union européenne a adopté en 2024 un règlement, l\'« AI Act », qui encadre les usages de l\'IA selon leurs risques. Certains le jugent protecteur, d\'autres trop contraignant pour les entreprises.',p:{lepen:1,retailleau:1}},
  {th:'Institutions',s:'Les grandes réformes doivent être votées par le Parlement plutôt que par référendum.',c:'Les lois sont normalement votées par les députés et les sénateurs. Un référendum permet aux électeurs d\'adopter directement un texte par oui ou par non ; le dernier en France date de 2005.',p:{lepen:-1,lisnard:-1,retailleau:-1,zemmour:-1}},
  {th:'Institutions',s:'Il faut changer de Constitution et passer à une VIe République.',c:'La Constitution actuelle, celle de la Ve République, date de 1958. Elle donne beaucoup de pouvoir au président.',p:{melenchon:1}},
  {th:'Europe et monde',s:'La France doit continuer à aider financièrement l\'Ukraine.',c:'Depuis l\'invasion russe de 2022, la France aide l\'Ukraine avec ses partenaires européens : argent, armes, formation de soldats. Certains candidats veulent arrêter l\'aide financière tout en gardant une aide matérielle.',p:{lepen:-1,glucksmann:1,philippe:1,retailleau:1}},
@@ -817,7 +838,7 @@ const STORY = {d:'2026-12-07', slides:[
  {k:"Sondages",h:"Lisnard à un point de Mélenchon",t:"Le baromètre Harris le crédite de 16 %, juste derrière Mélenchon (17 %). Marine Le Pen reste nettement en tête. Au second tour testé, Le Pen et Lisnard seraient à 50-50.",bg:'#0e1033',n:'lisnard-16-point-melenchon',pk:'harris'},
  {k:"Gauche",h:"Les Écologistes votent cette semaine",t:"Du 10 au 13 décembre, les adhérents choisissent : garder Marine Tondelier candidate ou se rallier à Jean-Luc Mélenchon.",bg:'#c2456e',n:'accord-lfi-ecologistes-tondelier'},
  {k:"Budget",h:"Le 49.3 se rapproche",t:"L'Assemblée a rejeté le budget 2027. Le gouvernement s'autorise le 49.3, au risque d'une motion de censure. Date à retenir : le 17 décembre.",bg:'#9c6a12',n:'budget-2027-gouvernement-prepare'},
- {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"30 affirmations, trois minutes, et tu sais quels candidats pensent comme toi.",bg:'#2b35ff',go:'#match',cta:"Faire le Match"},
+ {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"50 affirmations, cinq minutes, et tu sais quels candidats pensent comme toi.",bg:'#2b35ff',go:'#match',cta:"Faire le Match"},
 ]};
 /* Ce que ça change pour toi : mesures par profil et par candidat (absent = rien de précis trouvé) */
 const PROFILS = {
@@ -1007,11 +1028,12 @@ const renderDeck=()=>{
   const qi=$('#qi');if(qi){const tg=()=>{const x=$('#qx'),o=x.hidden;x.hidden=!o;qi.setAttribute('aria-expanded',o);const q=$('#qc');q.classList.toggle('open',o);deck.style.height='';if(o){deck.style.height=Math.max(360,q.scrollHeight+4)+'px'}};qi.onclick=tg;$('#qxc').onclick=tg}
 };
 const renderRes=()=>{
-  const sc=MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).sort((a,b)=>(b.n>=3)-(a.n>=3)||b.v-a.v||b.n-a.n);
+  /* Classement : score lissé (accords + 1) / (sujets + 2), pour qu'un 4 sur 4 ne pèse pas autant qu'un 20 sur 20. Le pourcentage affiché reste le vrai taux d'accord. */
+  const sc=MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0,k:(m+1)/(n+2)}}).sort((a,b)=>(b.n>=3)-(a.n>=3)||b.k-a.k||b.n-a.n);
   let rank=0,prevKey=null;
-  $('#rows').innerHTML=ans.filter(Boolean).length?sc.map((r,i)=>{const c=by(r.id),pc=Math.round(r.v*100),key=r.n>=3?pc:null;
+  $('#rows').innerHTML=ans.filter(Boolean).length?sc.map((r,i)=>{const c=by(r.id),pc=Math.round(r.v*100),key=r.n>=3?r.m+'/'+r.n:null;
     const tie=key!==null&&key===prevKey; if(!tie)rank=i+1; prevKey=key;
-    const tieNext=key!==null&&sc[i+1]&&sc[i+1].n>=3&&Math.round(sc[i+1].v*100)===pc;
+    const tieNext=key!==null&&sc[i+1]&&sc[i+1].n>=3&&(sc[i+1].m+'/'+sc[i+1].n)===key;
     const note=r.n===0?"Aucun sujet comparable pour l'instant":`${r.m} accord${r.m>1?'s':''} sur ${r.n} sujet${r.n>1?'s':''} comparable${r.n>1?'s':''}${(tie||tieNext)?' · à égalité':''}${r.n>0&&r.n<3?' · peu de données, score peu fiable':''}`;
     return `<div class="row"><span style="font-weight:700;font-size:14px">${r.n>=3?rank+'. ':''}${c.n}</span><i><em style="width:${r.n?r.v*100:0}%;background:${col(c)}"></em></i><b>${r.n?pc+' %':'–'}</b></div><div class="src" style="margin:-6px 0 4px">${note}</div>`}).join(''):'<p class="src">Réponds à au moins une affirmation.</p>';
 };
@@ -1021,7 +1043,7 @@ const answer=v=>{if(ans.length>=Q.length)return;const qc=$('#qc');ans.push(v);st
 $('#byes').onclick=()=>answer(1);$('#bno').onclick=()=>answer(-1);$('#bskip').onclick=()=>answer(0);
 $('#reset').onclick=()=>{ans=[];store.set('p27ans',ans);renderDeck()};
 $('#seeres').onclick=()=>$('#res').scrollIntoView({behavior:'smooth',block:'start'});
-const scores=()=>MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).filter(r=>r.n>=3).sort((a,b)=>b.v-a.v||b.n-a.n);
+const scores=()=>MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0,k:(m+1)/(n+2)}}).filter(r=>r.n>=3).sort((a,b)=>b.k-a.k||b.n-a.n);
 $('#share').onclick=async()=>{
   const top=scores().slice(0,3); if(!top.length)return;
   try{await document.fonts.ready}catch(e){}
