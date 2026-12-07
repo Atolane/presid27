@@ -55,11 +55,11 @@ Tout est dans `index.html`, dans le bloc `DONNÉES (à mettre à jour)` en haut 
 
 - `C` : les candidats (parti, statut, fourchette de sondage `poll`, propositions par thème `t`, sources `s`)
 - `S` : la liste des sources citées
-- `NEWS` : le fil d'actus (date, rubrique, titre, résumé, pourquoi c'est important, sources)
+- `NEWS` : le fil d'actus (`id` unique et court en minuscules sans accents, par exemple `lecornu-annonce-2-milliards`, date, rubrique, titre, résumé, pourquoi c'est important, sources). Chaque actu a sa propre page à l'adresse `#actu-<id>` ; ne jamais changer l'`id` d'une actu existante, sinon les liens partagés cassent
 - `AGENDA`, `AGG` (agrégateurs), `DUELS` (seconds tours), `MOOD` (chiffres d'opinion)
 - `Q` : les affirmations du quiz Match et la position de chaque candidat (`1` d'accord, `-1` contre, absent = pas de position publique)
 - `TICKER` : le bandeau « Flash » qui défile en haut du Brief (4 à 6 titres courts : rubrique, titre, lien)
-- `STORY` : la story du jour (date `d` et 4 à 6 écrans `slides` : `k` sur-titre, `h` titre, `t` texte, `bg` couleur, `go` lien optionnel)
+- `STORY` : la story du jour (date `d` et 4 à 6 écrans `slides` : `k` sur-titre, `h` titre, `t` texte, `bg` couleur, `n` id de l'actu de `NEWS` dont parle l'écran : le bouton « Voir plus » ouvre sa page ; sinon `go` lien vers une rubrique)
 - `PROFILS` : « Ce que ça change pour toi », les mesures de chaque candidat par profil (lycéen, étudiant, jeune actif ; la retraite reprend le thème Retraites)
 
 Pas de build, pas de dépendance : on modifie, on commit, c'est en ligne.
