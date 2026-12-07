@@ -31,7 +31,28 @@ h2{font-size:clamp(28px,4.4vw,44px);font-weight:900}h3{font-size:19px;font-weigh
 a{color:var(--blue2)}button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-.view{display:none;padding:28px 0 40px}.view.on{display:block;animation:in .35s ease}
+.view{display:none;padding:24px 0 40px}.view.on{display:block;animation:in .38s cubic-bezier(.2,.8,.2,1)}
+:root[data-dir=r] .view.on{animation-name:fromR}:root[data-dir=l] .view.on{animation-name:fromL}
+@keyframes fromR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes fromL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.view.on .card,.sub.on .card,.view.on .storyrow,.view.on .count{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.grid>*:nth-child(2),.pgrid>*:nth-child(2),.fams>*:nth-child(2),.feed>*:nth-child(2),.tldr>*:nth-child(2),.stats>*:nth-child(2),.gloss>*:nth-child(2){animation-delay:50ms}
+.grid>*:nth-child(3),.pgrid>*:nth-child(3),.fams>*:nth-child(3),.feed>*:nth-child(3),.tldr>*:nth-child(3),.stats>*:nth-child(3),.gloss>*:nth-child(3){animation-delay:100ms}
+.grid>*:nth-child(4),.pgrid>*:nth-child(4),.fams>*:nth-child(4),.feed>*:nth-child(4),.tldr>*:nth-child(4),.stats>*:nth-child(4),.gloss>*:nth-child(4){animation-delay:150ms}
+.grid>*:nth-child(5),.pgrid>*:nth-child(5),.fams>*:nth-child(5),.feed>*:nth-child(5),.stats>*:nth-child(5),.gloss>*:nth-child(5){animation-delay:200ms}
+.grid>*:nth-child(6),.pgrid>*:nth-child(6),.fams>*:nth-child(6),.feed>*:nth-child(6),.stats>*:nth-child(6),.gloss>*:nth-child(6){animation-delay:250ms}
+.grid>*:nth-child(n+7),.pgrid>*:nth-child(n+7),.fams>*:nth-child(n+7),.feed>*:nth-child(n+7),.stats>*:nth-child(n+7),.gloss>*:nth-child(n+7){animation-delay:300ms}
+.view.on .hero .hemi{animation-delay:80ms}
+.btn,.chip,.cand,.storyrow,.seg button,.fam .who2 a{transition:transform .15s ease,background-color .2s,box-shadow .2s}
+.btn:active,.chip:active,.cand:active,.storyrow:active,.seg button:active,.fam .who2 a:active{transform:scale(.96)}
+@media(hover:hover){.btn:hover{filter:brightness(1.08)}.chip:hover{border-color:var(--blue2)}.fam .who2 a:hover{background:var(--line)}}
+@keyframes pop{from{transform:scale(0);opacity:0}70%{transform:scale(1.12)}to{transform:scale(1);opacity:1}}
+.view.on .bub{transform-box:fill-box;transform-origin:center;animation:pop .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.view.on .track em,.view.on .res .row em,.view.on .pl i em,.view.on .split div{transform-origin:left center;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+.view.on .split div:last-child{transform-origin:right center}
+.top{transition:box-shadow .25s}.top.sc{box-shadow:0 6px 20px -12px rgba(5,6,30,.5)}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .lede{color:var(--mute);max-width:62ch;margin:10px 0 22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
@@ -56,7 +77,10 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;height:calc(72px + env(safe-area-inset-bottom));padding:0 max(8px,calc((100% - 640px)/2)) env(safe-area-inset-bottom);background:#090b26;border-top:1px solid #262a5c}
 .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border-radius:18px;text-decoration:none;color:#9ca2d8;font:600 10.5px/1 Inter;transition:color .2s,transform .2s}
 .tabbar a svg{width:24px;height:24px}
-.tabbar a[aria-current=page]{color:#fff}.tabbar a[aria-current=page] svg{transform:scale(1.12)}
+.tabbar a{position:relative;z-index:1}.tabbar a svg{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.tabbar a:active svg{transform:scale(.82)}
+.tabbar a[aria-current=page]{color:#fff}.tabbar a[aria-current=page] svg{transform:scale(1.12) translateY(-1px)}
+.tabbar .pill{position:absolute;z-index:0;top:8px;height:56px;border-radius:16px;background:rgba(255,255,255,.08);transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s,opacity .2s;pointer-events:none}
+.tabbar{position:fixed}
 .tabbar a[aria-current=page]::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);margin-top:1px}
 .tabbar a:not([aria-current=page])::after{content:"";width:5px;height:5px;margin-top:1px}
 .tabbar .cta{padding:0}
@@ -75,15 +99,19 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 
 <!-- ===================== BRIEF ===================== -->
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:stretch}
-.count{background:var(--blue);color:#fff;border-radius:28px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.count::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:var(--red);opacity:.9}
-.count small{font-weight:700;opacity:.85;position:relative;z-index:1}
-.big{font:900 clamp(92px,15vw,168px)/.85 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;position:relative;z-index:1}
-.count p{margin:0;position:relative;z-index:1;font-weight:600;max-width:24ch}
+.hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.count{background:var(--blue);color:#fff;border-radius:24px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;position:relative;overflow:hidden}
+.count::after{content:"";position:absolute;right:-46px;top:-46px;width:120px;height:120px;border-radius:50%;background:var(--red);opacity:.9;animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translate(-10px,10px) scale(1.06)}}
+.count small{grid-column:1/-1;font-weight:700;opacity:.85;position:relative;z-index:1;font-size:13px}
+.big{font:900 clamp(48px,7vw,68px)/.9 Archivo,sans-serif;font-stretch:122%;letter-spacing:-.03em;position:relative;z-index:1}
+.count p{margin:0;position:relative;z-index:1;font-weight:600;font-size:14px;line-height:1.35}
+.tick{grid-column:1/-1;display:flex;gap:6px;margin-top:8px;position:relative;z-index:1}
+.tick span{flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:7px 4px;text-align:center;font-size:11px;font-weight:600;opacity:.95}
+.tick b{display:block;font:900 20px/1 Archivo,sans-serif;font-stretch:110%;font-variant-numeric:tabular-nums}
 .hemi{padding:14px 14px 8px}.hemi .fig{position:relative;width:100%;height:clamp(250px,34vw,380px)}.hemi .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .hemi h3{font-size:20px}.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;font-weight:600}.leg span{display:inline-flex;align-items:center;gap:6px}.leg svg{width:34px;height:18px;flex:none}.hemiout{margin:4px 0 6px;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--soft)}
-.tldr{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lcol{display:flex;flex-direction:column;gap:14px}.tk{margin-top:6px}
+.tldr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tldr .card b{display:block;font:900 28px/1 Archivo,sans-serif;font-stretch:115%;margin-bottom:6px;color:var(--blue2)}
 .tldr .card{font-size:15px}
 .sec{margin-top:36px}.sec>h2{margin-bottom:6px}
@@ -96,13 +124,13 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .gloss dt{font-weight:800}.gloss dd{margin:4px 0 0;color:var(--mute);font-size:15px}
 @media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.tldr{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.tldr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tldr .card{font-size:14px;padding:14px}.tldr .card b{font-size:24px}}
 </style>
 <style>
 .storyrow{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding:12px 14px;border-radius:22px;background:var(--card);border:1px solid var(--line);cursor:pointer;width:100%;text-align:left}
-.ring{width:66px;height:66px;border-radius:50%;padding:3px;background:conic-gradient(var(--red),#ff9f43,var(--blue),var(--red));flex:none}
-.ring.seen{background:var(--line)}
-.ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--blue);border:3px solid var(--card);color:#fff;font:900 15px/1 Archivo,sans-serif;font-stretch:112%}
+.ring{width:66px;height:66px;border-radius:50%;padding:3px;flex:none;position:relative}.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--red),#ff9f43,var(--blue),var(--red));animation:spin 3.5s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+.ring.seen::before{background:var(--line);animation:none}
+.ring span{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--blue);border:3px solid var(--card);color:#fff;font:900 15px/1 Archivo,sans-serif;font-stretch:112%}
 .storyrow b{display:block;font-size:17px}.storyrow small{color:var(--mute);font-size:14px}
 .sv{position:fixed;inset:0;z-index:70;background:#000;display:none;align-items:center;justify-content:center}
 .sv.on{display:flex}
@@ -133,10 +161,14 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
   <div class="inst" id="inst" role="region" aria-label="Installer l'appli"><img src="icon-192.png" alt=""><span style="flex:1"><b>Installe l'appli</b><small id="insttxt">Sur ton écran d'accueil, gratuit.</small></span><button class="btn" id="instbtn">Installer</button><button class="x2" id="instx" aria-label="Masquer">×</button></div>
   <button class="storyrow" id="storyopen" aria-label="Voir la story du jour"><span class="ring" id="ring"><span>Story</span></span><span><b>Story du jour</b><small id="storysub">Le point présidentielle en 30 secondes</small></span></button>
   <div class="hero">
+    <div class="lcol">
     <div class="count">
       <small>Avant le 1er tour de la présidentielle</small>
       <div class="big" id="jbig">J-…</div>
-      <p>1er tour le <b>dimanche 18 avril 2027</b>, second tour le <b>dimanche 2 mai</b>.</p>
+      <p>1er tour le <b>dim. 18 avril 2027</b><br>2nd tour le <b>dim. 2 mai</b></p>
+      <small class="tk">Ouverture des bureaux de vote dans</small><div class="tick" aria-label="Temps restant avant l'ouverture des bureaux de vote"><span><b id="td">–</b>jours</span><span><b id="th">–</b>heures</span><span><b id="tm">–</b>min</span><span><b id="ts">–</b>sec</span></div>
+    </div>
+    <div class="tldr" id="tldr"></div>
     </div>
     <div class="card hemi">
       <h3>Qui mène dans les sondages ?</h3>
@@ -151,8 +183,6 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
       <a href="#echiquier" style="display:inline-block;font-weight:700;font-size:14px;margin:2px 0 6px">Comprendre l'échiquier gauche-droite →</a>
     </div>
   </div>
-
-  <div class="tldr" id="tldr"></div>
 
   <div class="sec two">
     <div>
@@ -289,6 +319,8 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 .res .row i{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;display:block}.res .row i em{display:block;height:100%;border-radius:9px}
 .res .row b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .warn{font-size:14px;color:var(--mute);margin-top:14px}
+.burst{position:fixed;left:50%;top:45%;width:10px;height:14px;border-radius:3px;z-index:80;pointer-events:none;animation:burst 1.1s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes burst{from{transform:translate(-50%,-50%) rotate(0);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}
 @media(max-width:900px){.mwrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.res .row{grid-template-columns:110px minmax(0,1fr) 58px}}
 </style>
@@ -401,6 +433,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 </main>
 
 <nav class="tabbar" id="nav" aria-label="Rubriques">
+  <span class="pill" id="pill" aria-hidden="true"></span>
   <a href="#brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Brief</a>
   <a href="#candidats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6.2 4 1.8 4.5 4.5"/></svg>Candidats</a>
   <a href="#positions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M7 7l-4 5 4 5M17 7l4 5-4 5"/></svg>Positions</a>
@@ -642,12 +675,15 @@ document.querySelectorAll('.upd').forEach(e=>e.textContent=txt);document.querySe
 
 /* ======================= BRIEF ======================= */
 $('#jtop').textContent='J-'+days; $('#jbig').textContent='J-'+days;
-$('#tldr').innerHTML=TLDR.map(([b,t,k])=>`<div class="card"><b>${k==='days'?'J-'+days:b}</b>${t}</div>`).join('');
+{const T=new Date(2027,3,18,8,0,0),p2=n=>String(n).padStart(2,'0');const tick=()=>{let d=Math.max(0,T-new Date());const D=Math.floor(d/864e5);d-=D*864e5;const H=Math.floor(d/36e5);d-=H*36e5;const M=Math.floor(d/6e4);const S=Math.floor((d-M*6e4)/1e3);$('#td').textContent=D;$('#th').textContent=p2(H);$('#tm').textContent=p2(M);$('#ts').textContent=p2(S)};tick();setInterval(tick,1000);}
+const countUp=root=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;root.querySelectorAll('[data-cu]').forEach(el=>{const raw=el.dataset.cu,m=raw.match(/(\d+(?:,\d+)?)/);if(!m)return;const target=parseFloat(m[1].replace(',','.')),dec=m[1].includes(',')?1:0,t0=performance.now(),dur=900;const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=raw.replace(m[1],(target*e).toFixed(dec).replace('.',','));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})};
+$('#tldr').innerHTML=TLDR.map(([b,t,k])=>`<div class="card"><b data-cu="${k==='days'?'J-'+days:b}">${k==='days'?'J-'+days:b}</b>${t}</div>`).join('');
 const nextI = AGENDA.findIndex(a=>ld(a[0])>=today);
 $('#agenda').innerHTML=AGENDA.map((a,i)=>`<li class="${ld(a[0])<today?'past':''}${i===nextI?' next':''}"><time>${a[1]}</time><div>${a[2]}<div class="k">${a[3]}${i===nextI?' · prochaine étape':''}</div></div></li>`).join('');
 $('#gloss').innerHTML=GLOSS.map(([t,d])=>`<div class="card"><dt>${t}</dt><dd>${d}</dd></div>`).join('');
 
 const hemiEl=$('#hemi');
+let hemiAnim=true;
 const drawHemi=()=>{
   const W=hemiEl.clientWidth,H=hemiEl.clientHeight; if(!W)return;
   const list=C.filter(c=>c.poll&&c.x!==null).sort((a,b)=>a.x-b.x);
@@ -665,8 +701,9 @@ const drawHemi=()=>{
     let anc=sm?'middle':dx>0.35?'start':dx<-0.35?'end':'middle', lx=sm?x:px, ly=sm?(outer?y-off-fs-2:y+off+fs):anc==='middle'?(outer?py-fs-2:py+fs):py-fs*0.35;
     const x0=anc==='start'?lx:anc==='end'?lx-tw:lx-tw/2;
     if(x0<2||x0+tw>W-2){anc='middle';lx=Math.min(W-tw/2-3,Math.max(tw/2+3,x));ly=outer?y-off-fs-2:y+off+fs}    const t=`text-anchor="${anc}" font-size="${fs}" paint-order="stroke" stroke="var(--card)" stroke-width="4" fill="var(--ink)"`;
-    g+=`<a href="#candidat-${c.id}">${rk<=2?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="${col(c)}" stroke="var(--card)" stroke-width="2"><title>${c.n} · ${pt}</title></circle>${rk<=3&&r>=13?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="${sm?13:15}" font-weight="900" fill="#fff">${rk}</text>`:''}<text x="${lx}" y="${ly}" ${t} font-weight="800">${name}</text><text x="${lx}" y="${ly+fs+1}" ${t} font-weight="500">${pt}</text></a>`;
+    g+=`<a href="#candidat-${c.id}">${rk<=2?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`:''}<circle class="${hemiAnim?'bub':''}" style="animation-delay:${120+i*60}ms" cx="${x}" cy="${y}" r="${r}" fill="${col(c)}" stroke="var(--card)" stroke-width="2"><title>${c.n} · ${pt}</title></circle>${rk<=3&&r>=13?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="${sm?13:15}" font-weight="900" fill="#fff">${rk}</text>`:''}<text x="${lx}" y="${ly}" ${t} font-weight="800">${name}</text><text x="${lx}" y="${ly+fs+1}" ${t} font-weight="500">${pt}</text></a>`;
   });
+  setTimeout(()=>{hemiAnim=false},50);
   hemiEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Candidats rangés de gauche à droite, taille selon les sondages">${g}</svg>`;
   const [a1,a2,a3]=rank.map(by);
   $('#hemiout').innerHTML=`<b>Si on votait aujourd'hui</b>, ${a1.n} (${pollTxt(a1)}) et ${a2.n} (${pollTxt(a2)}) iraient au second tour d'après ces sondages. ${a3.n} (${pollTxt(a3)}) est 3e. Les chiffres viennent de la grande enquête Ipsos/CEVIPOF de décembre, en fourchette selon les scénarios testés.`;
@@ -746,7 +783,8 @@ const renderRes=()=>{
   const sc=MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0}}).sort((a,b)=>(b.n>=2)-(a.n>=2)||b.v-a.v||b.n-a.n);
   $('#rows').innerHTML=ans.filter(Boolean).length?sc.map(r=>{const c=by(r.id);return `<div class="row"><span style="font-weight:700;font-size:14px">${c.n}</span><i><em style="width:${r.n?r.v*100:0}%;background:${col(c)}"></em></i><b>${r.n?Math.round(r.v*100)+' %':'–'}</b></div><div class="src" style="margin:-6px 0 4px">${r.n?`${r.m} accord${r.m>1?'s':''} sur ${r.n} sujet${r.n>1?'s':''} comparable${r.n>1?'s':''}`:'Aucun sujet comparable pour l\'instant'}</div>`}).join(''):'<p class="src">Réponds à au moins une affirmation.</p>';
 };
-const answer=v=>{if(ans.length>=Q.length)return;const qc=$('#qc');ans.push(v);store.set('p27ans',ans);
+const burst=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#2b35ff','#ff3d55','#e3a21a','#3a6fd8','#e0628d','#22c55e'];for(let i=0;i<34;i++){const d=document.createElement('i');d.className='burst';const a=Math.random()*Math.PI*2,r=120+Math.random()*220;d.style.cssText=`background:${cs[i%cs.length]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-60}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*120}ms`;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}};
+const answer=v=>{if(ans.length>=Q.length)return;const qc=$('#qc');ans.push(v);store.set('p27ans',ans);if(ans.length===Q.length)setTimeout(burst,250);if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
   if(qc){qc.style.transform=`translateX(${v===1?140:v===-1?-140:0}%) rotate(${v*14}deg)`;qc.style.opacity=0;setTimeout(renderDeck,220)}else renderDeck()};
 $('#byes').onclick=()=>answer(1);$('#bno').onclick=()=>answer(-1);$('#bskip').onclick=()=>answer(0);
 $('#reset').onclick=()=>{ans=[];store.set('p27ans',ans);renderDeck()};
@@ -789,7 +827,7 @@ const pl=C.filter(c=>c.poll).sort((a,b)=>mid(b)-mid(a));
 $('#polls').innerHTML=pl.map(c=>`<div class="r"><span><span class="dot" style="background:${col(c)}"></span>${sn(c)}</span><div class="track"><em style="left:${c.poll[0]/40*100}%;width:${(c.poll[1]-c.poll[0])/40*100}%;background:${col(c)}"></em></div><b>${pollTxt(c)}</b></div>`).join('');
 $('#agg').innerHTML=`<thead><tr><th>Agrégateur</th><th>Le Pen</th><th>Mélenchon</th><th>Lisnard</th></tr></thead><tbody>${AGG.map(a=>`<tr><td><a href="${a[5]}" target="_blank" rel="noopener">${a[0]}</a> <span class="src">${a[1]}</span></td><td data-l="Le Pen">${pct(a[2])} %</td><td data-l="Mélenchon">${pct(a[3])} %</td><td data-l="Lisnard">${a[4]?pct(a[4])+' %':'–'}</td></tr>`).join('')}</tbody>`;
 $('#duels').innerHTML=DUELS.map(([a,va,b,vb])=>{const A=by(a),B=by(b);return `<div class="split"><div style="width:${va}%;background:${col(A)}">${sn(A)} ${va} %</div><div style="width:${vb}%;background:${col(B)};justify-content:flex-end">${vb} % ${sn(B)}</div></div>`}).join('')+`<p class="src">Le duel Le Pen-Mélenchon est le plus testé (29 sondages selon Sondax). Sources : <a href="https://sondax.fr/">Sondax</a>, <a href="${S.harris[1]}">Toute l'Europe</a>.</p>`;
-$('#mood').innerHTML=MOOD.map(([b,t])=>`<div class="card"><b>${b}</b><p>${t}</p></div>`).join('');
+$('#mood').innerHTML=MOOD.map(([b,t])=>`<div class="card"><b data-cu="${b}">${b}</b><p>${t}</p></div>`).join('');
 
 /* ======================= ACTUS ======================= */
 let tagF='Tout';
@@ -881,13 +919,20 @@ const route=()=>{
   if(h.startsWith('candidat-')){cid=h.slice(9);h='candidats'}
   if(SUBS.includes(h)){setSub(h);h='positions'}
   if(!VIEWS.includes(h))h='brief';
+  const prevI=VIEWS.findIndex(v=>$('#v-'+v).classList.contains('on')),newI=VIEWS.indexOf(h);
+  document.documentElement.dataset.dir=prevI<0||prevI===newI?'':(newI>prevI?'r':'l');
   VIEWS.forEach(v=>$('#v-'+v).classList.toggle('on',v===h));
   document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#ptitle').textContent=TITLES[h]; document.title=TITLES[h]+" · Présid'27";
+  movePill(); countUp($('#v-'+h));
   if(cid)openC(cid);else $('#modal').classList.remove('on');
-  if(h==='brief')drawHemi();
+  if(h==='brief'){hemiAnim=true;drawHemi()}
   if(!cid)window.scrollTo({top:0});
 };
+function movePill(){const a=document.querySelector('#nav a[aria-current=page]'),p=$('#pill');if(!a||a.classList.contains('cta')){p.style.opacity=0;return}const r=a.getBoundingClientRect(),n=$('#nav').getBoundingClientRect();p.style.opacity=1;p.style.left=(r.left-n.left+4)+'px';p.style.width=(r.width-8)+'px'}
+window.addEventListener('resize',movePill);
+$('#nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(navigator.vibrate)try{navigator.vibrate(6)}catch(x){}if(a.getAttribute('href')==='#'+(location.hash.slice(1)||'brief')){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}});
+{const top=$('.top');addEventListener('scroll',()=>top.classList.toggle('sc',scrollY>8),{passive:true})}
 window.addEventListener('hashchange',route);route();
 /* Swipe gauche/droite pour changer de rubrique, comme Snapchat */
 let sx=null,sy=0;
