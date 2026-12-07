@@ -186,12 +186,23 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 
 <!-- ===================== POSITIONS ===================== -->
 <style>
-.spec{margin:8px 0 30px}
-.spec .grad{height:12px;border-radius:9px;background:linear-gradient(90deg,#8e1b2e,#d6304f,#ef7aa0,#f2b632,#3a6fd8,#5a45c8)}
-.spec .cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
-.spec .cols div{font-size:14px}.spec .cols b{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
-.spec .cols span{display:block;font-weight:600;line-height:1.35}
-.spec .hors{margin-top:10px;font-size:14px;color:var(--mute)}
+.spec{margin:10px 0 34px}
+.axis2{position:relative;margin:18px 0 8px;padding:0 4px}
+.axis2 .bar2{height:14px;border-radius:9px;background:linear-gradient(90deg,#8e1b2e,#d6304f,#e0628d,#e3a21a,#3a6fd8,#5a45c8)}
+.axis2 .nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:-22px}
+.axis2 .nums span{justify-self:center;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid;font:900 14px/1 Archivo,sans-serif}
+.axis2 .ends{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-top:8px}
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:16px}
+.fam{border-left:6px solid;padding:16px 16px 14px}
+.fam .fh{display:flex;align-items:center;gap:10px}
+.fam .fh i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 13px/1 Archivo,sans-serif;font-style:normal;flex:none}
+.fam .fh b{font-size:18px}
+.fam p{margin:8px 0 10px;font-size:15px;color:var(--mute)}
+.fam .who2{display:flex;flex-wrap:wrap;gap:8px}
+.fam .who2 a{display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 6px;border-radius:999px;background:var(--soft);text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;min-height:40px}
+.fam .who2 a .av{width:28px;height:28px;border-radius:50%;font-size:11px}
+.fam .who2 a small{font-weight:600;color:var(--mute)}
+.why2{margin-top:14px;font-size:15px}.why2 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:14px}
 .pgrid .card p{margin:8px 0 0;font-size:15px}.pgrid .none{color:var(--mute);font-style:italic}
 .duel{margin-top:36px}
@@ -211,7 +222,8 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
     <div class="chips" id="profils" role="group" aria-label="Choisir ton profil"></div>
   </div>
   <div class="pgrid" id="pmgrid" style="margin-bottom:34px"></div>
-  <h3>L'échiquier politique</h3>
+  <h3 style="font-size:26px">L'échiquier politique, en clair</h3>
+  <p class="lede" style="margin-bottom:0">On range les candidats sur une ligne, de la gauche à la droite. En gros, plus on va à <b>gauche</b>, plus on veut que l'État intervienne pour réduire les inégalités (impôts sur les plus riches, services publics, salaires). Plus on va à <b>droite</b>, plus on veut alléger l'État et les impôts, et durcir la sécurité et l'immigration. Les « extrêmes » sont aux deux bouts.</p>
   <div class="spec" id="spec"></div>
   <h3>Propositions par thème</h3>
   <div class="chips" id="themes" role="group" aria-label="Choisir un thème" style="margin-top:10px"></div>
@@ -652,7 +664,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 
 /* ======================= POSITIONS ======================= */
 const order=['eg','gr','g','c','d','ed'];
-$('#spec').innerHTML=`<div class="grad" aria-hidden="true"></div><div class="cols">${order.map(b=>`<div><b>${BLOCS[b][0]}</b>${C.filter(c=>c.b===b&&c.x!==null).sort((a,z)=>a.x-z.x).map(c=>`<span>${c.n}</span>`).join('')}</div>`).join('')}</div><div class="hors"><b>Hors clivage ou souverainistes :</b> ${C.filter(c=>c.x===null).map(c=>c.n).join(', ')}.</div>`;
+const FAM={eg:"Veulent rompre avec le capitalisme : le pouvoir aux travailleurs, l'interdiction des licenciements, le partage des richesses.",
+ gr:"Forte hausse des salaires et des services publics, beaucoup plus d'impôts pour les plus riches, grand changement des institutions.",
+ g:"Transition écologique, services publics, plus de redistribution, attachement à l'Union européenne.",
+ c:"Soutien aux entreprises, réduction du déficit, réformes comme celle des retraites, Europe forte. Attal et Philippe ont été Premiers ministres de Macron.",
+ d:"Moins d'impôts et de dépenses publiques, moins de fonctionnaires, plus de fermeté sur la sécurité et l'immigration.",
+ ed:"Forte baisse de l'immigration, « priorité nationale » pour les Français, plus de souveraineté face à l'Union européenne.",
+ x:"Refusent le clivage gauche-droite ou le dépassent, souvent autour d'un autre combat (sortie de l'UE pour certains)."};
+const chip=c=>`<a href="#candidat-${c.id}">${av(c)}${sn(c)}${c.poll?` <small>${pollTxt(c)}</small>`:''}</a>`;
+$('#spec').innerHTML=`<div class="axis2" aria-hidden="true"><div class="bar2"></div><div class="nums">${order.map((b,i)=>`<span style="border-color:${BLOCS[b][1]};color:${BLOCS[b][1]}">${i+1}</span>`).join('')}</div><div class="ends"><span>← Gauche</span><span>Droite →</span></div></div>
+<div class="fams">${[...order,'x'].map((b,i)=>`<div class="card fam" style="border-left-color:${BLOCS[b][1]}"><div class="fh"><i style="background:${BLOCS[b][1]}">${b==='x'?'?':i+1}</i><b>${BLOCS[b][0]}</b></div><p>${FAM[b]}</p><div class="who2">${C.filter(c=>c.b===b).sort((a,z)=>mid(z)-mid(a)||(a.x??0)-(z.x??0)).map(chip).join('')}</div></div>`).join('')}</div>
+<details class="why2"><summary>Pourquoi on dit « gauche » et « droite » ?</summary><p>Ça date de la Révolution : en 1789, à l'Assemblée, les partisans d'un pouvoir fort du roi s'asseyaient à droite du président, ceux qui voulaient le limiter à gauche. L'expression est restée. Ce classement suit l'usage des grands médias ; il reste indicatif et certains candidats contestent l'étiquette qu'on leur donne. Touche un nom pour voir sa fiche.</p></details>`;
 let theme=store.get('p27theme','retraites');
 const renderThemes=()=>{
   $('#themes').innerHTML=Object.entries(THEMES).map(([k,l])=>`<button class="chip" data-t="${k}" aria-pressed="${theme===k}">${l}</button>`).join('');
