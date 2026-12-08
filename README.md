@@ -99,6 +99,8 @@ Tout est dans `index.html`, dans le bloc `DONNÉES (à mettre à jour)` en haut 
 
 - `C` : les candidats (parti, statut, fourchette de sondage `poll`, propositions par thème `t`, sources `s`)
 - `S` : la liste des sources citées
+- `GLOSS` : le lexique (rubrique Voter). Dans les actus, la 1re occurrence de chaque mot du lexique devient cliquable et ouvre sa définition : ajouter ici tout mot technique qui revient souvent (définition courte, neutre et exacte).
+- `MAIN` : les candidats comparés dans le Match (les principaux candidats ; le nombre affiché sur la page s'adapte tout seul).
 - `NEWS` : le fil d'actus (`id` unique et court en minuscules sans accents, par exemple `lecornu-annonce-2-milliards`, date, rubrique, titre, résumé, pourquoi c'est important, sources). Chaque actu a sa propre page à l'adresse `#actu-<id>` ; ne jamais changer l'`id` d'une actu existante, sinon les liens partagés cassent. **Ne jamais retirer une actu** : le fil affiche les 25 plus récentes, les plus anciennes restent accessibles par le bouton « Voir les actus plus anciennes » et par leur lien. Ajouter les nouvelles actus en tête de `NEWS`
 - `AGENDA`, `AGG` (agrégateurs), `DUELS` (seconds tours), `MOOD` (chiffres d'opinion)
 - `Q` : les affirmations du quiz Match et la position de chaque candidat (`1` d'accord, `-1` contre, absent = pas de position publique)

@@ -240,7 +240,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
       <div id="nextstep"></div>
     </div>
   </div>
-  <p class="src" style="margin-top:30px">Présid'27 · appli d'info indépendante et non partisane. <span class="updl">Données à jour …</span>, chaque info renvoie à sa source. Classement gauche-droite indicatif, selon l'usage des principaux médias. <a href="#methode">Notre méthode</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
+  <p class="src" style="margin-top:30px">Présid'27 · appli d'info indépendante et non partisane. <span class="updl">Données à jour …</span>, chaque info renvoie à sa source. Classement gauche-droite selon la grille officielle des nuances politiques du ministère de l'Intérieur. <a href="#methode">Notre méthode</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
 </section>
 
 <!-- ===================== CANDIDATS ===================== -->
@@ -251,6 +251,11 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .cand{display:flex;flex-direction:column;gap:10px;text-align:left;cursor:pointer;transition:transform .15s}
 .cand:hover{transform:translateY(-3px)}
+#cards2 .mh{font-size:18px;margin:28px 0 12px}#cards2 .mh small{display:block;font:500 14px/1.4 Inter,sans-serif;color:var(--mute);margin-top:4px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+@media(max-width:600px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.cmini{gap:9px;padding:10px}.cmini .av{width:32px!important;height:32px!important;font-size:12px}.cmini b{font-size:14px}.cmini b+span{font-size:12px;white-space:normal}}
+@media(max-width:359px){.mini{grid-template-columns:minmax(0,1fr)}}
+.cmini{display:flex;align-items:center;gap:12px;padding:10px 12px;text-align:left;cursor:pointer;border-radius:16px;min-width:0}.cmini .av{border-radius:12px;font-size:13px}.cmini>span{min-width:0}.cmini b{display:block;font-size:15px;line-height:1.25}.cmini b+span{display:block;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .who{display:flex;gap:12px;align-items:center}
 .av{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font:900 19px/1 Archivo,sans-serif;font-stretch:115%;flex:none}
 .who b{display:block;font-size:17px;line-height:1.2}.who span{font-size:14px;color:var(--mute)}.who .av{color:#fff;font-size:inherit}
@@ -282,6 +287,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
   <div class="bar"><input class="search" id="q" type="search" placeholder="Chercher un nom, un parti…" aria-label="Chercher un candidat"></div>
   <div class="chips" id="blocs" role="group" aria-label="Filtrer par famille politique"></div>
   <div class="grid" id="cards" style="margin-top:12px"></div>
+  <div id="cards2"></div>
   <p class="src" style="margin-top:18px">Une quarantaine de personnes ont annoncé leur candidature ; seules celles qui réuniront 500 parrainages figureront sur le bulletin. Liste complète : <a href="https://poligraph.fr/elections/presidentielle-2027/candidats">Poligraph</a>, <a href="https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932">LCP</a>.</p>
 </section>
 
@@ -384,14 +390,14 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 .warn{font-size:14px;color:var(--mute);margin-top:14px}
 .burst{position:fixed;left:50%;top:45%;width:10px;height:14px;border-radius:3px;z-index:80;pointer-events:none;animation:burst 1.1s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes burst{from{transform:translate(-50%,-50%) rotate(0);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}
-@media(max-width:900px){.mwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.mwrap{grid-template-columns:minmax(0,1fr)}.res.empty{display:none}}
 @media(max-width:420px){.res .row{grid-template-columns:110px minmax(0,1fr) 58px}}
 @media(max-width:600px){#v-match .lede{font-size:15px;margin-bottom:14px}.deck{height:clamp(270px,calc(100svh - 430px),360px)}.qc{padding:20px;border-radius:24px}.qc .s{font-size:clamp(21px,6.2vw,26px)}.mb{margin-top:12px;gap:8px}.mb .btn{flex:1 1 auto;white-space:nowrap;padding-inline:10px}}
 @media(max-width:380px){.mb .btn{font-size:14px;padding-inline:8px}}
 </style>
 <section class="view" id="v-match" aria-label="Match">
   <h2>Match : de qui es-tu le plus proche ?</h2>
-  <p class="lede">50 affirmations, 14 thèmes, environ 5 minutes. Glisse à droite si t'es d'accord, à gauche sinon, et touche <b>i</b> si c'est pas clair. Tu peux t'arrêter quand tu veux. <a href="#methode">Comment c'est calculé</a></p>
+  <p class="lede">50 affirmations, 14 thèmes, environ 5 minutes. Tes réponses sont comparées aux <b id="mainn">8</b> principaux candidats. Glisse à droite si t'es d'accord, à gauche sinon, et touche <b>i</b> si c'est pas clair. Tu peux t'arrêter quand tu veux. <a href="#methode">Comment c'est calculé</a></p>
   <div class="mwrap">
     <div>
       <div class="deck" id="deck"></div>
@@ -404,7 +410,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
       <p class="src">Il se remplit au fil de tes réponses.</p>
       <div id="rows"></div>
       <div class="acts"><button class="btn" id="share" disabled>Partager mon résultat</button><button class="btn ghost" id="reset">Recommencer</button></div>
-      <p class="warn">Outil ludique et indicatif : il couvre 8 candidats et 50 sujets. Un candidat n'est comparé que sur les sujets où il a pris position publiquement, et il faut au moins 3 sujets en commun pour être classé. Rien ne remplace la lecture des programmes. Aucune réponse ne quitte ton appareil.</p>
+      <p class="warn">Outil ludique et indicatif : il couvre les <span class="mainn">8</span> principaux candidats et 50 sujets. Un candidat n'est comparé que sur les sujets où il a pris position publiquement, et il faut au moins 3 sujets en commun pour être classé. Rien ne remplace la lecture des programmes. Aucune réponse ne quitte ton appareil.</p>
     </div>
   </div>
 </section>
@@ -454,6 +460,9 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 <!-- ===================== ACTUS ===================== -->
 <style>
 .feed{display:grid;gap:14px;margin-top:12px}
+.nmini{display:block;text-decoration:none;color:inherit;padding:16px 18px}.nmini .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin-bottom:8px}.nmini b{display:block;font:800 19px/1.25 Archivo,sans-serif;font-stretch:105%}.nmini .src{display:block;margin-top:8px}
+.glo{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline dotted var(--blue2) 2px;text-underline-offset:3px;cursor:help;min-height:auto}
+#glopop{position:fixed;left:12px;right:12px;bottom:90px;max-width:520px;margin:0 auto;z-index:70;background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 48px 16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:15px;line-height:1.45}#glopop b{display:block;font-size:16px;margin-bottom:4px}#glopop button{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:inherit;font-size:22px;cursor:pointer}
 .news{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px}
 .news time{font:900 22px/1 Archivo,sans-serif;font-stretch:115%}
 .news time small{display:block;font:600 12px Inter;color:var(--mute);margin-top:4px}
@@ -723,22 +732,22 @@ const C = [
   cl:['nuance « Les Républicains », rangée à droite (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Ancien ministre de l\'Intérieur (2024-2025). Favorable à une primaire de la droite et du centre en janvier ; accepte le débat du 12 janvier proposé par 187 parlementaires.',
   t:{monde:'Rester dans l\'UE mais écarter le droit européen quand il dépasse ses compétences ; maintenir l\'aide à l\'Ukraine en limitant ses importations agricoles.',educ:'Salaires des enseignants rapprochés de la moyenne européenne, 1 000 écoles publiques « libres », fin du passage automatique dans la classe supérieure, contrat d\'engagement des parents.',retraites:'Décote pour les départs entre 63 et 65 ans ; part de capitalisation.',eco:'Environ 197 Md€ d\'économies sur 5 ans et 56 Md€ de baisses d\'impôts ; suppression des impôts de production ; heures supplémentaires sans cotisations.',etat:'Ne pas remplacer 400 000 fonctionnaires partant à la retraite.',immig:'Moins de regroupement familial et d\'étudiants étrangers ; par référendum : 5 ans de résidence et de travail avant les aides non contributives, asile traité hors des frontières.',ecolo:'Fin du soutien public aux nouvelles installations solaires et éoliennes.',inst:'« Règle d\'or » d\'équilibre des comptes inscrite dans la Constitution par référendum.'},
   s:['ret','retLCP','psEcole','teRet']},
- {id:'zemmour',n:'Éric Zemmour',p:'Reconquête',b:'ed',age:68,role:'Président de Reconquête',st:'Candidat, officialisé au 20 h de TF1 le 10 novembre 2026',poll:[5,5],pk:'harris',prev:'2022 : 7,07 % au 1er tour',
+ {id:'zemmour',n:'Éric Zemmour',p:'Reconquête',b:'ed',age:68,role:'Président de Reconquête',st:'Candidat déclaré le 10 novembre 2026 (au 20 h de TF1)',poll:[5,5],pk:'harris',prev:'2022 : 7,07 % au 1er tour',
   cl:['nuance « Reconquête », rangée à l\'extrême droite (grille 2026 du ministère de l\'Intérieur).','grille'],bio:'Deuxième candidature, pour « conserver une France française » selon ses mots. Il avait annoncé dès septembre qu\'il serait candidat. Sarah Knafo, vice-présidente de Reconquête, joue un rôle central dans sa campagne.',
   t:{eco:'Baisse des dépenses publiques et des impôts chiffrée à 280 Md€ (pas encore de programme complet publié pour 2027).',immig:'Renvoyer les étrangers condamnés, les sans-papiers, et les étrangers en situation régulière restés trop longtemps sans emploi ; référendum sur la politique migratoire.',ecolo:'Relancer le nucléaire : six EPR d\'ici 2035 et quatorze d\'ici 2045.'},
   s:['zemAFP','zemLCP','zemPS','zemNuc','zemKn','zem2','zemI24']},
  {id:'villepin',n:'Dominique de Villepin',sn:'Villepin',p:'La France humaniste',b:'d',age:73,role:'Ancien Premier ministre (2005-2007)',st:'Candidat déclaré le 20 novembre 2026',poll:[2.5,4],cl:['La France humaniste n\'a pas de nuance officielle. Ancien Premier ministre de Jacques Chirac (UMP), classé à droite par Public Sénat. Lui refuse toute étiquette, et son équipe vise le centre et la gauche sociale-démocrate (AFP).','psCand','villAFP'],bio:'Fondateur de La France humaniste. Critique vivement le programme libéral de David Lisnard.',t:{inst:'Référendums réguliers, dont un référendum d\'initiative citoyenne ; droit de vote à 16 ans ; vote obligatoire sans sanction et vote blanc reconnu.',immig:'Un « livre blanc » préparé avec experts, partenaires sociaux et une convention citoyenne, puis une loi de programmation pluriannuelle.',etat:'Plus de pouvoirs et d\'autonomie fiscale pour les communes ; rétablir l\'ENA.',eco:'Loi organique fixant une trajectoire pour repasser sous 3 % de déficit en 2031 ; examen de toutes les niches fiscales.',retraites:'Pas de réforme par décret : conférence sociale et convention citoyenne, puis référendum en avril 2028.'},s:['lcpList','ipsos','villLCP','villAP']},
  {id:'riner',n:'Teddy Riner',p:'Sans parti',b:'c',age:37,role:'Quintuple champion olympique de judo',st:'Candidat déclaré le 9 novembre 2026',poll:[1.5,3],cl:['sans parti, il se dit « ni de droite, ni de gauche » et rejette les deux « extrêmes » (RN et LFI). Placé au centre par défaut, la presse le comparant à Emmanuel Macron en 2017 : c\'est un choix de Présid\'27, pas un classement officiel.','rinPS'],bio:'Se dit « ni de droite, ni de gauche », slogan « La France qu\'on veut ». Campagne fragilisée : départs dans son équipe, environ 100 parrainages revendiqués sur les 500 requis.',t:{educ:'Identifier et sanctionner les auteurs de violences à l\'école.',secu:'Restaurer l\'autorité de l\'État et « ne plus laisser la rue aux voyous ».',etat:'« Dépenser moins et réinjecter mieux » l\'argent public.',retraites:'Favorable à une réforme « car le système actuel ne tient pas ».',eco:'Augmenter le salaire net en allégeant les charges.'},s:['riner','riner2','rinLCP']},
  {id:'tondelier',n:'Marine Tondelier',p:'Les Écologistes',b:'g',age:40,role:'Secrétaire nationale des Écologistes',st:'Retrait annoncé au profit de Mélenchon, soumis au vote des adhérents (10-13 déc.)',poll:null,cl:['nuance « Les Écologistes », rangée à gauche (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Désignée candidate par son parti le 21 septembre 2026. Programme « Pour une prospérité écologique » présenté en juillet 2026.',t:{},s:['tonPS','tonRep']},
- {id:'polony',n:'Natacha Polony',p:'Nous sommes la France',b:'g',age:null,role:'Journaliste et essayiste',st:'Candidate',poll:[1,1],cl:['son mouvement n\'a pas de nuance officielle. Classée à gauche d\'après ce qu\'elle dit d\'elle-même : « franchement de gauche » en 2021, et aujourd\'hui héritière de « la gauche républicaine et du gaullisme social ». Classement fragile : elle veut rassembler au-delà de la gauche.','polSR'],bio:'Fondatrice du mouvement Nous sommes la France.',t:{},s:['lcpList','ipsos']},
- {id:'roussel',n:'Fabien Roussel',p:'Parti communiste français',b:'g',age:57,role:'Secrétaire national du PCF',st:'Candidat',poll:null,prev:'2022 : 2,28 %',cl:['nuance « Parti communiste français », rangée à gauche (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Maire de Saint-Amand-les-Eaux. Candidat du PCF pour la deuxième fois.',t:{},s:['lcpList']},
- {id:'arthaud',n:'Nathalie Arthaud',p:'Lutte ouvrière',b:'eg',age:56,role:'Porte-parole de LO',st:'Candidate pour la 4e fois',poll:null,cl:['Lutte ouvrière fait partie de la nuance « Extrême gauche » (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Candidate de Lutte ouvrière à chaque présidentielle depuis 2012.',t:{},s:['te']},
- {id:'kazib',n:'Anasse Kazib',p:'Révolution permanente',b:'eg',age:null,role:'Cheminot, syndicaliste SUD-Rail',st:'Candidat',poll:null,cl:['Révolution permanente, parti trotskiste issu du NPA, relève de la nuance « Extrême gauche » (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Candidat de Révolution permanente.',t:{},s:['lcpList']},
- {id:'labib',n:'Selma Labib',p:'NPA-Révolutionnaires',b:'eg',age:null,role:'Porte-parole du NPA-R',st:'Candidate désignée',poll:null,cl:['le NPA fait partie de la nuance « Extrême gauche » (grille 2026 du ministère de l\'Intérieur) ; le NPA-Révolutionnaires en est issu.','grilleSen'],bio:'Désignée par le NPA-Révolutionnaires, issu d\'une scission du NPA.',t:{},s:['te']},
- {id:'batho',n:'Delphine Batho',p:'Génération écologie',b:'g',age:54,role:'Députée des Deux-Sèvres',st:'Candidate déclarée depuis le 25 novembre 2025',poll:null,cl:['Génération écologie relève de la nuance « Écologiste », que la grille officielle range en « Divers ». Classée ici à gauche, comme le fait Public Sénat ; elle a été ministre socialiste.','psCand'],bio:'Ancienne ministre de l\'Écologie. Veut « reconstruire une écologie capable de gouverner ».',t:{},s:['te']},
- {id:'cazeneuve',n:'Bernard Cazeneuve',p:'La Convention',b:'g',age:63,role:'Ancien Premier ministre (2016-2017)',st:'A présenté sa candidature dans la presse, sans passer par la primaire socialiste',poll:null,cl:['La Convention n\'a pas de nuance propre ; ancien Premier ministre socialiste, il relève du « divers gauche », rangé à gauche (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Fondateur de La Convention, à la gauche sociale-démocrate. Ne figure pas parmi les candidats retenus dans la liste de LCP début décembre.',t:{},s:['caz','lcpList']},
- {id:'bertrand',n:'Xavier Bertrand',p:'Nous France',b:'d',age:61,role:'Président de la région Hauts-de-France',st:'A confirmé qu\'il sera candidat ; déclaration officielle attendue',poll:null,cl:['membre de LR, son mouvement Nous France est associé à LR : rangé à droite (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Membre de LR, fondateur du mouvement Nous France ; veut se présenter en candidat indépendant.',t:{},s:['xb','lcpList']},
- {id:'nda',n:'Nicolas Dupont-Aignan',p:'Debout la France',b:'d',age:65,role:'Maire de Yerres',st:'Candidat pour la 4e fois',poll:null,prev:'2022 : 2,06 %',cl:['Debout la France relève de la nuance « Droite souverainiste », rangée à droite (grille 2026 du ministère de l\'Intérieur). En 2020, le Conseil d\'État avait refusé qu\'elle soit classée à l\'extrême droite.','grilleSen'],bio:'Président de Debout la France, souverainiste.',t:{},s:['te']},
+ {id:'polony',n:'Natacha Polony',p:'Nous sommes la France',b:'g',age:null,role:'Journaliste et essayiste',st:'Candidate déclarée',poll:[1,1],cl:['son mouvement n\'a pas de nuance officielle. Classée à gauche d\'après ce qu\'elle dit d\'elle-même : « franchement de gauche » en 2021, et aujourd\'hui héritière de « la gauche républicaine et du gaullisme social ». Classement fragile : elle veut rassembler au-delà de la gauche.','polSR'],bio:'Fondatrice du mouvement Nous sommes la France.',t:{},s:['lcpList','ipsos']},
+ {id:'roussel',n:'Fabien Roussel',p:'Parti communiste français',b:'g',age:57,role:'Secrétaire national du PCF',st:'Candidat déclaré',poll:null,prev:'2022 : 2,28 %',cl:['nuance « Parti communiste français », rangée à gauche (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Maire de Saint-Amand-les-Eaux. Candidat du PCF pour la deuxième fois.',t:{},s:['lcpList']},
+ {id:'arthaud',n:'Nathalie Arthaud',p:'Lutte ouvrière',b:'eg',age:56,role:'Porte-parole de LO',st:'Candidate déclarée (4e candidature)',poll:null,cl:['Lutte ouvrière fait partie de la nuance « Extrême gauche » (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Candidate de Lutte ouvrière à chaque présidentielle depuis 2012.',t:{},s:['te']},
+ {id:'kazib',n:'Anasse Kazib',p:'Révolution permanente',b:'eg',age:null,role:'Cheminot, syndicaliste SUD-Rail',st:'Candidat déclaré',poll:null,cl:['Révolution permanente, parti trotskiste issu du NPA, relève de la nuance « Extrême gauche » (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Candidat de Révolution permanente.',t:{},s:['lcpList']},
+ {id:'labib',n:'Selma Labib',p:'NPA-Révolutionnaires',b:'eg',age:null,role:'Porte-parole du NPA-R',st:'Candidate désignée par son parti',poll:null,cl:['le NPA fait partie de la nuance « Extrême gauche » (grille 2026 du ministère de l\'Intérieur) ; le NPA-Révolutionnaires en est issu.','grilleSen'],bio:'Désignée par le NPA-Révolutionnaires, issu d\'une scission du NPA.',t:{},s:['te']},
+ {id:'batho',n:'Delphine Batho',p:'Génération écologie',b:'g',age:54,role:'Députée des Deux-Sèvres',st:'Candidate déclarée le 25 novembre 2025',poll:null,cl:['Génération écologie relève de la nuance « Écologiste », que la grille officielle range en « Divers ». Classée ici à gauche, comme le fait Public Sénat ; elle a été ministre socialiste.','psCand'],bio:'Ancienne ministre de l\'Écologie. Veut « reconstruire une écologie capable de gouverner ».',t:{},s:['te']},
+ {id:'cazeneuve',n:'Bernard Cazeneuve',p:'La Convention',b:'g',age:63,role:'Ancien Premier ministre (2016-2017)',st:'Candidat déclaré dans la presse, hors primaire socialiste',poll:null,cl:['La Convention n\'a pas de nuance propre ; ancien Premier ministre socialiste, il relève du « divers gauche », rangé à gauche (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Fondateur de La Convention, à la gauche sociale-démocrate. Ne figure pas parmi les candidats retenus dans la liste de LCP début décembre.',t:{},s:['caz','lcpList']},
+ {id:'bertrand',n:'Xavier Bertrand',p:'Nous France',b:'d',age:61,role:'Président de la région Hauts-de-France',st:'Candidat annoncé ; déclaration officielle attendue',poll:null,cl:['membre de LR, son mouvement Nous France est associé à LR : rangé à droite (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Membre de LR, fondateur du mouvement Nous France ; veut se présenter en candidat indépendant.',t:{},s:['xb','lcpList']},
+ {id:'nda',n:'Nicolas Dupont-Aignan',p:'Debout la France',b:'d',age:65,role:'Maire de Yerres',st:'Candidat déclaré (4e candidature)',poll:null,prev:'2022 : 2,06 %',cl:['Debout la France relève de la nuance « Droite souverainiste », rangée à droite (grille 2026 du ministère de l\'Intérieur). En 2020, le Conseil d\'État avait refusé qu\'elle soit classée à l\'extrême droite.','grilleSen'],bio:'Président de Debout la France, souverainiste.',t:{},s:['te']},
  {id:'philippot',n:'Florian Philippot',p:'Les Patriotes',b:'ed',age:45,role:'Président des Patriotes',st:'Candidat déclaré',poll:null,cl:['les candidats des Patriotes reçoivent la nuance « Extrême droite » (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Souverainiste, favorable à la sortie de l\'Union européenne.',t:{},s:['te']},
  {id:'asselineau',n:'François Asselineau',p:'UPR',b:'d',age:69,role:'Président de l\'UPR',st:'Candidat déclaré',poll:null,cl:['l\'UPR est un parti souverainiste : nuance « Droite souverainiste », rangée à droite (grille 2026 du ministère de l\'Intérieur).','grilleSen'],bio:'Partisan d\'une sortie de l\'UE, de l\'euro et de l\'OTAN.',t:{},s:['te']},
  {id:'branco',n:'Juan Branco',p:'Les Ruches',b:'g',age:37,role:'Avocat et essayiste',st:'Candidat déclaré',poll:null,cl:['Les Ruches n\'ont pas de nuance officielle. Classé à gauche : il a été candidat de La France insoumise aux législatives de 2017.','branPS'],bio:'Soutenu par le mouvement des Ruches.',t:{},s:['lcpList']},
@@ -882,6 +891,10 @@ const GLOSS = [
  ['Report de voix','La façon dont les électeurs d\'un candidat éliminé votent au second tour.'],
  ['Impôts de production','Taxes payées par les entreprises sur leur activité, qu\'elles fassent des bénéfices ou non (CVAE, C3S…).'],
  ['Capitalisation','Système où chacun épargne pour sa propre retraite, contre la répartition où les actifs paient pour les retraités.'],
+ ['Agrégateur','Site qui calcule une moyenne de plusieurs sondages publiés, pour lisser les écarts entre instituts.'],
+ ['Cour de cassation','Plus haute juridiction judiciaire en France : elle vérifie que le droit a été bien appliqué, sans rejuger les faits.'],
+ ['Pourvoi','Recours devant la Cour de cassation contre une décision de justice.'],
+ ['Inéligibilité','Interdiction, décidée par un juge, de se présenter à une élection pendant une durée donnée.'],
 ];
 const NEWS = [
  {id:'odoxa-lisnard-devance-le-pen',pk:'odoxa',d:'2026-12-08',g:'Sondages',h:"Sondage Odoxa : Lisnard devant Le Pen au second tour testé",t:"Au 1er tour, avec Lisnard et Philippe tous deux candidats, Marine Le Pen obtient 30,5 %, Mélenchon 19,5 %, Lisnard 17,5 % et Philippe 9 %. Au second tour, Lisnard l'emporterait sur Le Pen (53-47). Le Pen devancerait en revanche Philippe (53,5-46,5), Glucksmann (54-46) et Mélenchon (64-36).",w:"Dans cette enquête, Lisnard est le seul candidat testé qui passe devant Marine Le Pen ; le baromètre Harris réalisé les mêmes jours les donnait à égalité. Ça relance la bataille entre Lisnard et Philippe pour représenter la droite et le centre. Un sondage n'est pas une prévision : la marge d'erreur est d'environ 2,5 points.",s:[['Public Sénat, 1er tour','https://www.publicsenat.fr/actualites/politique/sondage-la-fusee-lisnard-bouscule-le-jeu-a-droite-et-fait-chuter-edouard-philippe'],['Public Sénat, 2nd tour','https://www.publicsenat.fr/actualites/politique/sondage-exclusif-david-lisnard-donne-gagnant-au-second-tour-a-53-des-voix-contre-47-pour-marine-le-pen'],['Ouest-France','https://www.ouest-france.fr/elections/presidentielle/sondage-presidentielle-2027-david-lisnard-devance-edouard-philippe-a-droite-et-serait-aujourdhui-le-seul-a-battre-marine-le-pen-6dbef220-f22b-11f1-bc2f-c3f38f7e51a5']]},
@@ -1014,6 +1027,14 @@ $('#tldr').innerHTML=TLDR.map(([b,t,k])=>`<div class="card"><b data-cu="${k==='d
 const nextI = AGENDA.findIndex(a=>ld(a[0])>=today);
 $('#agenda').innerHTML=AGENDA.map((a,i)=>`<li class="${ld(a[0])<today?'past':''}${i===nextI?' next':''}"><time>${a[1]}</time><div>${a[2]}<div class="k">${a[3]}${i===nextI?' · prochaine étape':''}</div></div></li>`).join('');
 $('#gloss').innerHTML=GLOSS.map(([t,d])=>`<div class="card"><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+/* Mots techniques cliquables dans les actus : la 1re occurrence de chaque mot du lexique (GLOSS) ouvre sa définition */
+const GLALT={'Parrainage':'parrainages?','Primaire':'primaires?','49.3':'49[.-]3','Motion de censure':'motions? de censure|censur(?:e|er|era|erait|és?)','Marge d\'erreur':"marges? d['’]erreur",'Report de voix':'reports? de voix','Agrégateur':'agrégateurs?','Pourvoi':'pourvois?','Inéligibilité':'inéligibilité|inéligibles?','Cour de cassation':'cour de cassation'};
+const GLRX=GLOSS.map(([t],i)=>[i,new RegExp('(^|[^\\p{L}\\d])('+(GLALT[t]||t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))+')(?![\\p{L}\\d])','iu')]);
+const glo=h=>{if(!h)return h;const used=new Set();let inA=0;return h.split(/(<[^>]+>)/).map(seg=>{if(seg[0]==='<'){if(/^<a[\s>]/i.test(seg))inA++;else if(/^<\/a>/i.test(seg))inA--;return seg}if(inA)return seg;const parts=[seg];GLRX.forEach(([i,rx])=>{if(used.has(i))return;for(let k=0;k<parts.length;k+=2){const m=parts[k].match(rx);if(m){used.add(i);const at=m.index+m[1].length;parts.splice(k,1,parts[k].slice(0,at),`<button type="button" class="glo" data-gi="${i}">${m[2]}</button>`,parts[k].slice(at+m[2].length));break}}});return parts.join('')}).join('')};
+{const pop=document.createElement('div');pop.id='glopop';pop.setAttribute('role','dialog');pop.setAttribute('aria-live','polite');pop.hidden=true;pop.innerHTML='<b></b><span></span><button type="button" aria-label="Fermer">×</button>';document.body.appendChild(pop);
+ const hide=()=>{pop.hidden=true};
+ document.addEventListener('click',e=>{const b=e.target.closest('.glo');if(b){e.preventDefault();const [t,d]=GLOSS[+b.dataset.gi];pop.querySelector('b').textContent=t;pop.querySelector('span').textContent=d;const tb=document.querySelector('.tabbar');pop.style.bottom=((tb&&getComputedStyle(tb).display!=='none'?innerHeight-tb.getBoundingClientRect().top:0)+12)+'px';pop.hidden=false;return}if(!e.target.closest('#glopop')||e.target.closest('#glopop button'))hide()});
+ addEventListener('hashchange',hide);addEventListener('keydown',e=>{if(e.key==='Escape')hide()});}
 
 const hemiEl=$('#hemi');
 let hemiAnim=true;
@@ -1060,7 +1081,7 @@ const drawHemi=()=>{
   setTimeout(()=>{hemiAnim=false},50);
   hemiEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Candidats rangés de gauche à droite, taille selon les sondages">${g}</svg>`;
   const [a1,a2,a3]=rank.map(by);
-  $('#hemiout').innerHTML=`<b>Si on votait aujourd'hui</b>, ${a1.n} (${pollTxt(a1)}) et ${a2.n} (${pollTxt(a2)}) iraient au second tour d'après ces sondages. ${a3.n} (${pollTxt(a3)}) est 3e. Les chiffres sont des fourchettes selon les scénarios testés.`;
+  $('#hemiout').innerHTML=`<b>Si on votait aujourd'hui</b>, ${a1.n} (${pollTxt(a1)}) et ${a2.n} (${pollTxt(a2)}) iraient au second tour d'après ces sondages. ${a3.n} (${pollTxt(a3)}) est 3e. Les chiffres sont des fourchettes selon les scénarios testés. Ils varient un peu d'un institut et d'une date à l'autre : la moyenne de tous les sondages est dans <a href="#sondages">Sondages</a>.`;
   $('#hemimeta').innerHTML=pmBox([POLL_DEF,...new Set(C.filter(c=>c.pk&&c.poll).map(c=>c.pk))]);
 };
 const roHemi=new ResizeObserver(drawHemi); roHemi.observe(hemiEl);
@@ -1071,13 +1092,16 @@ const sorted=[...C].sort((a,b)=>mid(b)-mid(a)||sn(a).localeCompare(sn(b),'fr'));
 const renderBlocs=()=>{$('#blocs').innerHTML=[['all','Tous','var(--ink)'],...Object.entries(BLOCS).map(([k,v])=>[k,v[0],v[1]])].map(([k,l,c])=>`<button class="chip" data-b="${k}" aria-pressed="${blocF===k}">${k!=='all'?`<span class="dot" style="background:${c}"></span>`:''}${l}</button>`).join('')};
 const renderCards=()=>{
   const q=$('#q').value.trim().toLowerCase();
-  const list=sorted.filter(c=>(blocF==='all'||c.b===blocF)&&(!q||(c.n+' '+c.p).toLowerCase().includes(q)));
+  const all=sorted.filter(c=>(blocF==='all'||c.b===blocF)&&(!q||(c.n+' '+c.p).toLowerCase().includes(q)));
+  const list=BLACKOUT?all:all.filter(c=>c.poll),rest=BLACKOUT?[]:all.filter(c=>!c.poll);
+  $('#cards2').innerHTML=rest.length?`<h3 class="mh">${list.length?'Autres candidats déclarés':'Candidats déclarés'} <small>non testés dans les sondages · ordre alphabétique</small></h3><div class="mini">${rest.map(c=>`<button class="card cmini" data-id="${c.id}">${av(c,36)}<span><b>${c.n}</b><span>${c.p}</span></span></button>`).join('')}</div>`:'';
   $('#cards').innerHTML=list.length?list.map(c=>`<button class="card cand" data-id="${c.id}"><div class="who">${av(c)}<div><b>${c.n}</b><span>${c.p}</span></div></div><div class="st">${c.st}</div><div class="pl"><i>${c.poll?`<em style="width:${Math.min(100,c.poll[1]/40*100)}%;background:${col(c)}"></em>`:''}</i>${pollTxt(c)}</div></button>`).join(''):'<p class="lede">Aucun candidat ne correspond. Essaie un autre nom.</p>';
+  if(!list.length&&rest.length)$('#cards').innerHTML='';
 };
 renderBlocs();renderCards();
 $('#blocs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;blocF=b.dataset.b;store.set('p27bloc',blocF);renderBlocs();renderCards()});
 $('#q').addEventListener('input',renderCards);
-$('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)location.hash='candidat-'+b.dataset.id});
+['#cards','#cards2'].forEach(k=>$(k).addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)location.hash='candidat-'+b.dataset.id}));
 
 const openC=id=>{
   const c=by(id); if(!c)return;
@@ -1126,14 +1150,14 @@ renderDuel();$('#d1').onchange=renderDuel;$('#d2').onchange=renderDuel;
 
 /* ======================= MATCH ======================= */
 let ans=store.get('p27ans',[]); if(!Array.isArray(ans)||ans.length>Q.length||store.get('p27qv','')!==QV){ans=[];store.set('p27ans',ans);store.set('p27qv',QV)}
-const deck=$('#deck');
+const deck=$('#deck');document.querySelectorAll('#mainn,.mainn').forEach(e=>e.textContent=MAIN.length);
 const renderDeck=()=>{
   const i=ans.length;deck.style.height='';
   $('#prog').style.width=(i/Q.length*100)+'%';
   if(i>=Q.length){deck.innerHTML=`<div class="qc" style="cursor:default"><div class="qtop"><span class="qth">Terminé</span></div><div class="s">Voilà ton classement.</div><div class="ctx">Pour aller plus loin, compare les propositions dans la rubrique Positions.</div></div>`;}
   else deck.innerHTML=(Q[i+1]?`<div class="qc back" aria-hidden="true"><div class="qtop"><span class="qth">${Q[i+1].th}</span><span class="n">${i+2} / ${Q.length}</span></div><div class="s">${Q[i+1].s}</div><div></div></div>`:'')+`<div class="qc" id="qc" tabindex="0" aria-label="Affirmation ${i+1} sur ${Q.length}"><span class="stamp" id="stamp"></span><div class="qtop"><span class="qth">${Q[i].th}</span><span class="n">${i+1} / ${Q.length}</span></div><div class="s">${Q[i].s}</div><div class="qfoot"><button class="qi" id="qi" aria-expanded="false" aria-controls="qx"><b aria-hidden="true">i</b>Comprendre la question</button></div><div class="qx" id="qx" hidden><button class="qxc" id="qxc" aria-label="Fermer l'explication">×</button><b>En bref</b><p>${Q[i].c}</p></div></div>`;
   ['bno','bskip','byes'].forEach(id=>$('#'+id).disabled=i>=Q.length);$('.mb').style.display=i>=Q.length?'none':'';
-  renderRes(); bindDrag(); $('#share').disabled=scores().length<1;
+  $('#res').classList.toggle('empty',!ans.length);renderRes(); bindDrag(); $('#share').disabled=scores().length<1;
   $('#seeres').hidden=!(ans.filter(Boolean).length>=10&&i<Q.length);
   const qi=$('#qi');if(qi){const tg=()=>{const x=$('#qx'),o=x.hidden;x.hidden=!o;qi.setAttribute('aria-expanded',o);const q=$('#qc');q.classList.toggle('open',o);deck.style.height='';if(o){deck.style.height=Math.max(deck.offsetHeight,q.scrollHeight+4)+'px'}};qi.onclick=tg;$('#qxc').onclick=tg}
 };
@@ -1207,8 +1231,9 @@ const renderNews=()=>{
   if(rest>0)$('#feedbtn').onclick=()=>{feedN+=25;renderNews()};
 };
 const NB=Object.fromEntries(NEWS.map(n=>[n.id,n]));
-const card=n=>{const age=(today-ld(n.d))/864e5;return `<article class="card news"><time datetime="${n.d}">${fmt(n.d)}<small>${ld(n.d).getFullYear()}</small></time><div><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><h3>${n.id?`<a href="#actu-${n.id}">${n.h}</a>`:n.h}</h3><p>${n.t}</p>${n.w?`<p class="why"><b>Pourquoi c'est important.</b> ${n.w}</p>`:''}${n.pk?`<p class="src">${pm(n.pk,1)}</p>`:''}<p class="src">${n.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div></article>`};
-$('#une').innerHTML=[...NEWS].sort((a,b)=>ld(b.d)-ld(a.d)).slice(0,3).map(card).join('')+'<a class="btn ghost" href="#actus" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Toutes les actus</a>';
+const card=n=>{const age=(today-ld(n.d))/864e5;return `<article class="card news"><time datetime="${n.d}">${fmt(n.d)}<small>${ld(n.d).getFullYear()}</small></time><div><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><h3>${n.id?`<a href="#actu-${n.id}">${n.h}</a>`:n.h}</h3><p>${glo(n.t)}</p>${n.w?`<p class="why"><b>Pourquoi c'est important.</b> ${glo(n.w)}</p>`:''}${n.pk?`<p class="src">${pm(n.pk,1)}</p>`:''}<p class="src">${n.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div></article>`};
+const mini=n=>{const age=(today-ld(n.d))/864e5;return `<a class="card nmini" href="#actu-${n.id}"><span class="meta"><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><time datetime="${n.d}">${fmt(n.d)}</time></span><b>${n.h} →</b>${n.pk?`<span class="src">${pm(n.pk,1)}</span>`:''}</a>`};
+$('#une').innerHTML=[...NEWS].filter(n=>n.id).sort((a,b)=>ld(b.d)-ld(a.d)).slice(0,3).map(mini).join('')+'<a class="btn ghost" href="#actus" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Toutes les actus</a>';
 {const nx=AGENDA.filter(a=>ld(a[0])>=today).slice(0,3);$('#nextstep').innerHTML=nx.map((a,i)=>`<div class="card" style="margin-bottom:12px${i===0?';background:var(--blue);color:#fff;border-color:var(--blue)':''}"><div style="font:900 ${i===0?34:22}px/1 Archivo,sans-serif;font-stretch:115%">${a[1]}</div><p style="margin:8px 0 0">${a[2]}</p></div>`).join('')+'<a class="btn ghost" href="#voter" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Tout l\'agenda</a>'}
 renderNews();
 const renderArt=id=>{const n=NB[id];const el=$('#v-article');
@@ -1217,8 +1242,8 @@ const renderArt=id=>{const n=NB[id];const el=$('#v-article');
   const i=NEWS.indexOf(n),more=[...NEWS.slice(i+1),...NEWS.slice(0,i)].filter(x=>x.id).slice(0,2);
   el.innerHTML=`<article class="art"><a class="back" href="#actus">← Toutes les actus</a>
   <div class="meta"><span class="tag">${n.g}</span><time datetime="${n.d}">${ld(n.d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</time></div>
-  <h1>${n.h}</h1><p class="body">${n.t}</p>
-  ${n.w?`<div class="why"><b>Pourquoi c'est important</b>${n.w}</div>`:''}${n.pk?pmBox([n.pk]):''}
+  <h1>${n.h}</h1><p class="body">${glo(n.t)}</p>
+  ${n.w?`<div class="why"><b>Pourquoi c'est important</b>${glo(n.w)}</div>`:''}${n.pk?pmBox([n.pk]):''}
   <aside class="srcbox" aria-label="Sources"><h2>Sources</h2><ol>${n.s.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('')}</ol><p>Résumé rédigé par Présid'27 à partir de ces articles. Clique pour lire l'original.</p></aside>
   <div class="acts"><button class="btn" id="acopy">Partager cette actu</button><a class="btn ghost" href="#actus" style="text-decoration:none;display:inline-flex;align-items:center">Toutes les actus</a></div>
   ${more.length?`<div class="more"><h2>À lire aussi</h2>${more.map(x=>`<a class="card lnk" href="#actu-${x.id}"><span class="meta"><span class="tag">${x.g}</span>${fmt(x.d)}</span><b>${x.h} →</b></a>`).join('')}</div>`:''}</article>`;
