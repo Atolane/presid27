@@ -502,6 +502,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
   <p class="lede">Uniquement l'essentiel pour la présidentielle et la vie politique : chaque info a son résumé et son « pourquoi c'est important ». <b class="updl"></b>.</p>
   <div class="chips" id="ntags" role="group" aria-label="Filtrer les actus"></div>
   <div class="feed" id="feed"></div>
+  <div id="feedmore"></div>
 </section>
 
 <!-- ===================== MÉTHODE (#methode) ===================== -->
@@ -1196,11 +1197,14 @@ $('#candmeta').innerHTML=`<p class="src">Sondages : ${[POLL_DEF,...new Set(C.fil
 $('#mood').innerHTML=MOOD.map(([b,t])=>`<div class="card"><b data-cu="${b}">${b}</b><p>${t}</p></div>`).join('');
 
 /* ======================= ACTUS ======================= */
-let tagF='Tout';
+let tagF='Tout',feedN=25;
 const tags=['Tout',...new Set(NEWS.map(n=>n.g))];
 const renderNews=()=>{
   $('#ntags').innerHTML=tags.map(t=>`<button class="chip" data-g="${t}" aria-pressed="${tagF===t}">${t}</button>`).join('');
-  $('#feed').innerHTML=NEWS.filter(n=>tagF==='Tout'||n.g===tagF).map(card).join('');
+  const L=NEWS.filter(n=>tagF==='Tout'||n.g===tagF),rest=L.length-feedN;
+  $('#feed').innerHTML=L.slice(0,feedN).map(card).join('');
+  $('#feedmore').innerHTML=rest>0?`<button class="btn ghost" id="feedbtn" style="margin-top:14px;width:100%">Voir les actus plus anciennes (${rest})</button>`:'';
+  if(rest>0)$('#feedbtn').onclick=()=>{feedN+=25;renderNews()};
 };
 const NB=Object.fromEntries(NEWS.map(n=>[n.id,n]));
 const card=n=>{const age=(today-ld(n.d))/864e5;return `<article class="card news"><time datetime="${n.d}">${fmt(n.d)}<small>${ld(n.d).getFullYear()}</small></time><div><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><h3>${n.id?`<a href="#actu-${n.id}">${n.h}</a>`:n.h}</h3><p>${n.t}</p>${n.w?`<p class="why"><b>Pourquoi c'est important.</b> ${n.w}</p>`:''}${n.pk?`<p class="src">${pm(n.pk,1)}</p>`:''}<p class="src">${n.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div></article>`};
@@ -1209,7 +1213,7 @@ $('#une').innerHTML=[...NEWS].sort((a,b)=>ld(b.d)-ld(a.d)).slice(0,3).map(card).
 renderNews();
 const renderArt=id=>{const n=NB[id];const el=$('#v-article');
   if(!n&&window.HIDDEN_NEWS&&HIDDEN_NEWS.has(id)){el.innerHTML='<div class="art"><a class="back" href="#actus">← Toutes les actus</a><h1>Actu masquée</h1>'+blackMsg()+'</div>';return}
-  if(!n){el.innerHTML='<div class="art"><a class="back" href="#actus">← Toutes les actus</a><h1>Actu introuvable</h1><p class="body">Elle a peut-être été retirée du fil. Les actus restent environ un mois.</p></div>';return}
+  if(!n){el.innerHTML='<div class="art"><a class="back" href="#actus">← Toutes les actus</a><h1>Actu introuvable</h1><p class="body">Le lien est peut-être incomplet. Toutes les actus publiées restent disponibles dans le fil.</p></div>';return}
   const i=NEWS.indexOf(n),more=[...NEWS.slice(i+1),...NEWS.slice(0,i)].filter(x=>x.id).slice(0,2);
   el.innerHTML=`<article class="art"><a class="back" href="#actus">← Toutes les actus</a>
   <div class="meta"><span class="tag">${n.g}</span><time datetime="${n.d}">${ld(n.d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</time></div>
@@ -1220,7 +1224,7 @@ const renderArt=id=>{const n=NB[id];const el=$('#v-article');
   ${more.length?`<div class="more"><h2>À lire aussi</h2>${more.map(x=>`<a class="card lnk" href="#actu-${x.id}"><span class="meta"><span class="tag">${x.g}</span>${fmt(x.d)}</span><b>${x.h} →</b></a>`).join('')}</div>`:''}</article>`;
   $('#acopy').onclick=()=>{const u=location.href,d={title:n.h+" · Présid'27",text:n.h,url:u};if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard.writeText(u).then(()=>toast('Lien copié'),()=>toast('Copie impossible ici'))};
 };
-$('#ntags').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;tagF=b.dataset.g;renderNews()});
+$('#ntags').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;tagF=b.dataset.g;feedN=25;renderNews()});
 
 /* ======================= STORY ======================= */
 {
