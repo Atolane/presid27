@@ -295,7 +295,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .spec{margin:10px 0 10px}
 .axis2{position:relative;margin:18px 0 8px;padding:0 4px}
 .axis2 .bar2{height:14px;border-radius:9px;background:linear-gradient(90deg,#8e1b2e,#d6304f,#e0628d,#e3a21a,#3a6fd8,#5a45c8)}
-.axis2 .nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:-22px}
+.axis2 .nums{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));margin-top:-22px}
 .axis2 .nums span{justify-self:center;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px solid;font:900 14px/1 Archivo,sans-serif}
 .axis2 .ends{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-top:8px}
 .fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:16px}
@@ -1075,7 +1075,7 @@ const FAM={eg:"Rupture avec le système économique actuel : forte hausse des sa
  ed:"Forte baisse de l'immigration, « priorité nationale » pour les Français, plus de souveraineté face à l'Union européenne. Le RN conteste ce classement.",
  x:"Petits candidats qu'aucune source fiable ne situe à gauche ou à droite, et dont le parti n'a pas de nuance officielle."};
 const chip=c=>`<a href="#candidat-${c.id}">${av(c)}${sn(c)}</a>`;
-$('#spec').innerHTML=`<div class="axis2" aria-hidden="true"><div class="bar2"></div><div class="nums">${order.map((b,i)=>`<span style="border-color:${BLOCS[b][1]};color:var(--ink)">${i+1}</span>`).join('')}</div><div class="ends"><span>← Gauche</span><span>Droite →</span></div></div>
+$('#spec').innerHTML=`<div class="axis2" aria-hidden="true" style="--n:${order.length}"><div class="bar2" style="background:linear-gradient(90deg,${order.map((b,i)=>`${BLOCS[b][1]} ${((i+.5)/order.length*100).toFixed(1)}%`).join(',')})"></div><div class="nums">${order.map((b,i)=>`<span style="border-color:${BLOCS[b][1]};color:var(--ink)">${i+1}</span>`).join('')}</div><div class="ends"><span>← Gauche</span><span>Droite →</span></div></div>
 <div class="fams">${[...order,'x'].map((b,i)=>`<div class="card fam" style="border-left-color:${BLOCS[b][1]}"><div class="fh"><i style="background:${BLOCS[b][1]};color:${onCol(BLOCS[b][1])}">${b==='x'?'?':i+1}</i><b>${BLOCS[b][0]}</b></div><p>${FAM[b]}</p><div class="who2">${C.filter(c=>c.b===b).sort((a,z)=>mid(z)-mid(a)||sn(a).localeCompare(sn(z),'fr')).map(chip).join('')}</div></div>`).join('')}</div>
 <details class="why2"><summary>Pourquoi on dit « gauche » et « droite » ?</summary><p>Ça date de la Révolution : en 1789, à l'Assemblée, les partisans d'un pouvoir fort du roi s'asseyaient à droite du président, ceux qui voulaient le limiter à gauche. L'expression est restée. Ici, chaque candidat est classé d'après le parti qui le soutient, avec la grille officielle du ministère de l'Intérieur (2026), validée par le Conseil d'État. Quand son parti n'y figure pas, sa fiche explique sur quoi repose le classement. Dans une même famille, les noms sont rangés par sondage puis par ordre alphabétique : leur place ne dit rien de leurs idées. Touche un nom pour voir sa fiche.</p></details>`;
 let theme=store.get('p27theme','retraites');
