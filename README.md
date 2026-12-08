@@ -56,6 +56,12 @@ Tous les textes respectent le contraste WCAG AA (4,5:1, ou 3:1 pour les gros tit
 - **Bouton « Voir le programme complet »** : constante `PROGRAMMES` (après `DECOUVRIR`). `[libellé, adresse]` vers le programme sur le site officiel du candidat ou de son parti ; `[null, null, 'note']` quand rien n'est publié (la fiche affiche la note). Sans ligne, la fiche dit « pas encore trouvé de programme complet publié en ligne ». Quand un candidat publie son programme, ajouter la ligne.
 - **Résumés par thème** (`t` de chaque candidat) : une phrase neutre par thème, tirée du programme officiel ou d'un grand média (LCP, Public Sénat, Toute l'Europe…), et la source ajoutée dans `s`. Un thème sans source reste vide : la fiche affiche « Pas de proposition précise publiée sur ce thème dans nos sources ». Ne jamais compléter de mémoire.
 
+## Outils de vérification (dossier `outils/`)
+
+- `outils/contraste.py` : contraste des textes sur toutes les rubriques, en clair et en sombre (attendu : « 0 issues »).
+- `outils/affichage.py` : affichage de 320 à 1920 px (débordements, textes coupés, petits boutons).
+- Les deux s'utilisent avec un serveur local lancé dans le dossier du dépôt : `python3 -m http.server 8765`. La vérification du dimanche les lance ; corriger dans `index.html` ce qu'ils signalent.
+
 ## Règles légales sur les sondages (à respecter à chaque mise à jour)
 
 - **Fiche technique obligatoire** : tout sondage repris doit être accompagné de l'institut, du commanditaire, des dates, de l'échantillon et de la marge d'erreur (loi du 19 juillet 1977, modifiée en 2016 et 2021). Ces infos sont dans `POLLS` ; `POLL_DEF` indique l'enquête utilisée pour `C.poll`, et `pk` (sur un candidat, une actu de `NEWS`, un écran de `STORY` ou un titre de `TICKER` en 4e position) renvoie à la fiche à afficher. Quand on change de sondage de référence, on met à jour `POLLS` avec la notice publiée sur commission-des-sondages.fr.
