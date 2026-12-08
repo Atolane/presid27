@@ -51,6 +51,11 @@ Tous les textes respectent le contraste WCAG AA (4,5:1, ou 3:1 pour les gros tit
 - **Position sur l'arc** : le champ `x` n'est plus saisi, il est calculé (famille, puis ordre alphabétique). Ne pas inventer d'ordre à l'intérieur d'une famille.
 - Si une nouvelle circulaire change le classement d'un parti, suivre la nouvelle circulaire et le dire dans `cl`.
 
+## Programmes des candidats
+
+- **Bouton « Voir le programme complet »** : constante `PROGRAMMES` (après `DECOUVRIR`). `[libellé, adresse]` vers le programme sur le site officiel du candidat ou de son parti ; `[null, null, 'note']` quand rien n'est publié (la fiche affiche la note). Sans ligne, la fiche dit « pas encore trouvé de programme complet publié en ligne ». Quand un candidat publie son programme, ajouter la ligne.
+- **Résumés par thème** (`t` de chaque candidat) : une phrase neutre par thème, tirée du programme officiel ou d'un grand média (LCP, Public Sénat, Toute l'Europe…), et la source ajoutée dans `s`. Un thème sans source reste vide : la fiche affiche « Pas de proposition précise publiée sur ce thème dans nos sources ». Ne jamais compléter de mémoire.
+
 ## Règles légales sur les sondages (à respecter à chaque mise à jour)
 
 - **Fiche technique obligatoire** : tout sondage repris doit être accompagné de l'institut, du commanditaire, des dates, de l'échantillon et de la marge d'erreur (loi du 19 juillet 1977, modifiée en 2016 et 2021). Ces infos sont dans `POLLS` ; `POLL_DEF` indique l'enquête utilisée pour `C.poll`, et `pk` (sur un candidat, une actu de `NEWS`, un écran de `STORY` ou un titre de `TICKER` en 4e position) renvoie à la fiche à afficher. Quand on change de sondage de référence, on met à jour `POLLS` avec la notice publiée sur commission-des-sondages.fr.
