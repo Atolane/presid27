@@ -43,6 +43,14 @@ Tous les textes respectent le contraste WCAG AA (4,5:1, ou 3:1 pour les gros tit
 - **Exception « Découvrir »** : chaque fiche candidat a un bouton « Découvrir » vers son article Wikipédia en français (constante `DECOUVRIR`, juste après `C`). C'est un lien pour aller plus loin, pas une source des fiches. Pour un nouveau candidat, ajouter une ligne dans `DECOUVRIR` (titre exact de l'article) ; sans article Wikipédia, mettre `['Nom du média', 'adresse']` vers un article fiable sur sa candidature. Sans ligne, le bouton lance une recherche Wikipédia.
 - La page `#methode` (« Notre méthode ») explique ces règles au public : la garder à jour si elles changent.
 
+## Classement gauche-droite des candidats (à respecter à chaque mise à jour)
+
+- **Cinq familles** dans `BLOCS` : `eg` extrême gauche, `g` gauche, `c` centre, `d` droite, `ed` extrême droite, plus `x` « Non classés » réservé aux petits candidats qu'aucune source ne situe.
+- **Règle** : le champ `b` d'un candidat vient de la grille officielle des nuances du ministère de l'Intérieur (circulaires de février et août 2026, validées par le Conseil d'État) selon le parti qui le soutient : LO, NPA, NPA-R, Révolution permanente et LFI en extrême gauche ; PCF, PS, Place publique, Les Écologistes, divers gauche en gauche ; Renaissance, MoDem, Horizons, UDI en centre ; LR, divers droite, souverainistes (Debout la France, UPR…) et UDR selon la circulaire en vigueur en droite ou extrême droite ; RN, Reconquête, Les Patriotes en extrême droite.
+- **Parti sans nuance** : dans l'ordre, la nuance officielle reçue à sa dernière élection, puis ce qu'il dit de lui-même, puis le classement d'un grand média. Toujours l'écrire dans `cl:['explication', 'clé de source', …]`, affiché sur la fiche (« Pourquoi … ? »). Sans aucune source : `b:'x'`.
+- **Position sur l'arc** : le champ `x` n'est plus saisi, il est calculé (famille, puis ordre alphabétique). Ne pas inventer d'ordre à l'intérieur d'une famille.
+- Si une nouvelle circulaire change le classement d'un parti, suivre la nouvelle circulaire et le dire dans `cl`.
+
 ## Règles légales sur les sondages (à respecter à chaque mise à jour)
 
 - **Fiche technique obligatoire** : tout sondage repris doit être accompagné de l'institut, du commanditaire, des dates, de l'échantillon et de la marge d'erreur (loi du 19 juillet 1977, modifiée en 2016 et 2021). Ces infos sont dans `POLLS` ; `POLL_DEF` indique l'enquête utilisée pour `C.poll`, et `pk` (sur un candidat, une actu de `NEWS`, un écran de `STORY` ou un titre de `TICKER` en 4e position) renvoie à la fiche à afficher. Quand on change de sondage de référence, on met à jour `POLLS` avec la notice publiée sur commission-des-sondages.fr.
