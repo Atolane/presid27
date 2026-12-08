@@ -11,7 +11,7 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18
 | **Brief** | Story du jour à faire défiler, compte à rebours J-xx, hémicycle des intentions de vote, l'essentiel en 30 secondes, les 3 dernières actus et les prochaines dates |
 | **Candidats** | Toutes les candidatures déclarées, filtrables par famille politique et par recherche, avec une fiche détaillée (statut, sondages, propositions, sources) et un lien partageable |
 | **Positions** | « Ce que ça change pour toi » selon ton profil, l'échiquier gauche-droite, les propositions thème par thème (retraites, économie, immigration, écologie…) et un **mode duel** pour comparer deux candidats |
-| **Match** | Un quiz à swiper : 13 affirmations tirées des programmes, ton classement de proximité avec 8 candidats, et une image format story pour partager ton résultat |
+| **Match** | Un quiz à swiper : 50 affirmations tirées des programmes, ton classement de proximité avec les 8 principaux candidats, et une image format story pour partager ton résultat |
 | **Sondages** | Fourchettes du 1er tour, moyennes des agrégateurs, seconds tours testés et l'humeur du pays |
 | **Actus** | Uniquement les infos majeures, chacune avec un résumé et un « pourquoi c'est important » |
 | **Voter** | L'agenda complet jusqu'au second tour, le mode d'emploi du vote (inscription, procuration, parrainages) et le dico de la campagne |
@@ -26,10 +26,11 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18
 
 ## Le Match (`Q`)
 
-- 50 affirmations réparties en 14 thèmes (dans l'ordre des thèmes). Chaque entrée : `th` (thème), `s` (affirmation courte et claire, sans double négation ni formule ambiguë), `c` (explication neutre affichée par le bouton « i » : définitions et faits, jamais d'argument pour ou contre), `p` (positions des candidats : 1 d'accord, -1 pas d'accord, absent si aucune prise de position publique et sourcée).
+- 50 affirmations réparties en 14 thèmes, mélangées entre les thèmes pour que les positions de chaque candidat soient réparties tout au long du quiz (une personne qui s'arrête à mi-chemin doit pouvoir être comparée à tout le monde). Chaque entrée : `th` (thème), `s` (affirmation courte et claire, sans double négation ni formule ambiguë), `c` (explication neutre affichée par le bouton « i » : définitions et faits, jamais d'argument pour ou contre), `p` (positions des candidats : 1 d'accord, -1 pas d'accord, absent si aucune prise de position publique et sourcée).
 - Équilibre obligatoire : répondre « d'accord » à tout ou « pas d'accord » à tout ne doit placer aucun candidat au-dessus d'environ 60 %. Si une modification déséquilibre, retourner une phrase (la reformuler dans l'autre sens et inverser les positions).
-- Chaque candidat principal doit avoir au moins 3 positions pour pouvoir être classé.
-- Classement par score lissé (accords + 1) / (sujets + 2) ; le pourcentage affiché reste accords / sujets. Ne pas revenir à un tri par pourcentage brut : il favorise les candidats qui ont peu de positions.
+- Il faut au moins 5 sujets en commun (`MINQ`) pour être classé ; en dessous, le candidat est listé à part (« Pas encore classés »), sans pourcentage. Chaque candidat de `MAIN` doit donc avoir au moins 5 positions.
+- Classement par pourcentage d'accord réel (accords / sujets, le chiffre affiché), puis par nombre de sujets à égalité. Ne pas revenir à un score lissé : le classement ne correspondait plus aux pourcentages affichés, ce qui pouvait faire croire à une erreur ou à un favoritisme.
+- Compléter en priorité les positions des candidats qui en ont peu, uniquement à partir de leur programme officiel ou d'un grand média ; noter la source dans le commentaire au-dessus de `Q`.
 - Si on change la liste ou l'ordre des affirmations, changer aussi `QV` : les réponses enregistrées des visiteurs sont alors remises à zéro (sinon elles seraient décalées).
 
 ## Couleurs et contraste
