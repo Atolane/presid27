@@ -668,7 +668,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 <script>
 {
 /* ======================= DONNÉES (à mettre à jour) ======================= */
-const UPDATED = '2026-12-09T06:56'; /* date et heure de la dernière mise à jour, heure de Paris */
+const UPDATED = '2026-12-09T18:43'; /* date et heure de la dernière mise à jour, heure de Paris */
 const ELECTION = new Date(2027,3,18);
 const BLOCS = {eg:['Extrême gauche','#8e1b2e'],g:['Gauche','#e0628d'],c:['Centre','#e3a21a'],d:['Droite','#3a6fd8'],ed:['Extrême droite','#5a45c8'],x:['Non classés','#6b6f8f']};
 const THEMES = {retraites:'Retraites',eco:'Économie et pouvoir d\'achat',etat:'État et fonctionnaires',immig:'Immigration',secu:'Sécurité et justice',ecolo:'Écologie et énergie',educ:'Éducation et jeunesse',inst:'Institutions',monde:'Europe et monde'};
@@ -934,11 +934,12 @@ const AGENDA = [
  ['2027-01-15','15 janv.','Grand Oral de la jeunesse : les candidats face aux étudiants, à La Villette','Campagne'],
  ['2027-01-17','Janvier','Primaire de la droite et du centre envisagée (dates à confirmer)','Campagne'],
  ['2027-01-18','18 janv.','Parcoursup : ouverture des vœux, jusqu\'au 11 mars','Jeunesse'],
+ ['2027-01-29','Fin janv.-début févr.','Décision attendue sur les dates de la présidentielle : 18 avril et 2 mai, ou 11 et 25 avril','Élection'],
  ['2027-03-12','12 mars','Dernier jour pour les 500 parrainages (18 h) et pour s\'inscrire en mairie','Élection'],
  ['2027-04-01','Début avril','Au plus tard : décision de la Cour de cassation sur le pourvoi de Marine Le Pen ; liste officielle des candidats','Élection'],
  ['2027-04-05','5 avril','Début de la campagne officielle','Élection'],
- ['2027-04-18','18 avril','1er tour (le 17 dans certains territoires d\'outre-mer)','Élection'],
- ['2027-05-02','2 mai','Second tour (le 1er mai dans certains territoires)','Élection'],
+ ['2027-04-18','18 avril','1er tour (le 17 dans certains territoires d\'outre-mer) ; date en discussion, le 11 avril est envisagé','Élection'],
+ ['2027-05-02','2 mai','Second tour (le 1er mai dans certains territoires) ; date en discussion, le 25 avril est envisagé','Élection'],
  ['2027-05-13','13 mai','Fin du mandat d\'Emmanuel Macron','Élection'],
 ];
 const GLOSS = [
@@ -957,6 +958,7 @@ const GLOSS = [
  ['Inéligibilité','Interdiction, décidée par un juge, de se présenter à une élection pendant une durée donnée.'],
 ];
 const NEWS = [
+ {id:'dates-presidentielle-nouvelles-consultations',d:'2026-12-09',g:'Élection',h:"Dates de la présidentielle : le gouvernement rouvre le débat",t:"En Conseil des ministres ce mercredi, Emmanuel Macron a demandé au ministre de l'Intérieur, Laurent Nuñez, de consulter à nouveau partis et candidats sur le calendrier. Pour l'instant, le 1er tour est fixé au 18 avril et le second au 2 mai, au lendemain des défilés du 1er-Mai. L'autre option, tout avancer d'une semaine (11 et 25 avril), est soutenue par plusieurs candidats et par le président du Sénat, Gérard Larcher. Nuñez assure que rien n'est tranché : la décision tombera fin janvier ou tout début février.",w:"La date du vote peut encore bouger, à quatre mois du scrutin. Bruno Retailleau et David Lisnard saluent l'annonce ; selon l'AFP, le calendrier actuel est aussi critiqué au RN, chez Édouard Philippe et chez Raphaël Glucksmann. LFI, elle, ne veut pas changer les règles en pleine partie. Le décret qui fixe officiellement la date doit paraître au moins dix semaines avant le 1er tour.",s:[['LCP','https://lcp.fr/actualites/emmanuel-macron-demande-de-nouvelles-consultations-sur-les-dates-de-l-election'],['Sud Radio (AFP)','https://www.sudradio.fr/societe/le-gouvernement-ouvre-la-voie-a-une-modification-des-dates-de-la-presidentielle-2'],['Le Quotidien (AFP)','https://www.lequotidien.lu/monde/les-dates-de-la-presidentielle-vont-changer/1685073']]},
  {id:'senat-vote-budget-etat',d:'2026-12-09',g:'Parlement',h:"Budget de l'État : le Sénat vote sa version, le RN pose ses conditions",t:"Le Sénat, où la droite et le centre sont majoritaires, vote ce mercredi après-midi sa version du budget 2027 : économies sur l'aide médicale d'État, un fonctionnaire sur deux non remplacé, sauf dans les missions régaliennes (sécurité, justice, défense…) et l'Éducation nationale, trois jours de carence dans la fonction publique. Le plafond de l'abattement fiscal de 10 % des retraités passerait de 4 439 à 1 000 €. Une commission mixte paritaire (7 députés, 7 sénateurs) se réunit le soir même, avec peu de chances d'accord. Le RN annonce deux amendements : rétablir entièrement l'abattement et éviter qu'un retraité non imposable en 2026 le devienne en 2027.",w:"Le texte revient à l'Assemblée dès vendredi, où un nouveau 49.3 est probable. Le gouvernement doit d'abord survivre aux motions de censure de la gauche sur le budget de la Sécu, et le RN n'a pas encore dit s'il les votera. Le budget 2027 sera le cadre des premiers mois du prochain président.",s:[['Sud Radio (AFP)','https://www.sudradio.fr/societe/budget-de-letat-le-senat-vote-sa-copie-en-attendant-un-nouveau-49-3'],['LCP','https://lcp.fr/actualites/budget-2027-apres-le-recours-au-493-marine-le-pen-met-la-pression-sur-le-gouvernement-au'],['Boursorama (AFP)','https://www.boursorama.com/actualite-economique/actualites/budget-le-rn-deposera-un-amendement-pour-retablir-totalement-l-abattement-des-retraites-annonce-le-pen-4339049b91b4d542b0dee2258f5634bf']]},
  {id:'macron-lance-huit-epr2',d:'2026-12-08',g:'Énergie',h:"Nucléaire\u00a0: Macron lance huit nouveaux réacteurs EPR2",t:"À l'issue d'un Conseil de politique nucléaire ce mardi, Emmanuel Macron a confirmé la construction de huit réacteurs EPR2 de plus, par paires, à Chinon (Indre-et-Loire), Nogent-sur-Seine (Aube), au Blayais (Gironde) et à Creys-Mépieu (Isère). Ils s'ajoutent aux six déjà prévus à Penly, Gravelines et Bugey, attendus entre 2038 et 2043. La décision finale d'investissement pour les huit nouveaux est prévue en 2030, et EDF doit étudier d'ici là d'autres réacteurs.",w:"Ce chantier engage le prochain mandat : sa conduite et son financement reviendront au président élu en 2027. Pour les six premiers réacteurs, le coût est estimé à environ 73 milliards d'euros (en euros de 2020), avec un prêt de l'État adossé au Livret A, inscrit dans le budget 2027 pas encore adopté. Les positions des candidats sur le nucléaire sont dans les rubriques Positions et Match.",s:[['AFP (via Boursorama)','https://boursorama.com/actualite-economique/actualites/macron-veut-doter-la-france-d-un-nouveau-programme-nucleaire-d-ampleur-c4a1b85234c742d56e772a240cfcc357'],['Reuters (via Boursorama)','https://www.boursorama.com/bourse/actualites/france-macron-devoile-les-sites-retenus-pour-construire-huit-nouveaux-reacteurs-nucleaires-cb31540e4ecb5e0842d385620885d12c'],['Actu-Environnement','https://www.actu-environnement.com/ae/news/relance-nucleaire-epr2-macron-sites-48903.php4']]},
  {id:'lecornu-49-3-budget-secu',d:'2026-12-08',g:'Parlement',h:"Budget de la Sécu\u00a0: Lecornu dégaine le 49.3, PS et LFI vont censurer",t:"Faute de compromis pour un vote, Sébastien Lecornu a engagé ce mardi la responsabilité du gouvernement sur la première partie du budget 2027 de la Sécurité sociale. LFI et le PS annoncent chacun une motion de censure, examinée au plus tôt vendredi 11 décembre. Le texte prévoit d'indexer toutes les retraites sur l'inflation en 2027.",w:"Pour faire tomber le gouvernement, une motion doit réunir la majorité absolue des députés : tout dépend donc du RN, qui a fait savoir qu'il ne voterait ni le budget ni les motions, selon L'Express. Une censure ouvrirait une crise en pleine campagne présidentielle.",s:[['Public Sénat','https://www.publicsenat.fr/actualites/politique/budget-de-la-securite-sociale-sebastien-lecornu-active-le-49-3-une-premiere-fois'],["L'Express (via 6Médias)",'https://actu.orange.fr/politique/budget-2027-sebastien-lecornu-active-le-49-3-l-express-via-6medias-CNT000002ufe6g.html']]},
@@ -990,9 +992,9 @@ const NEWS = [
 ];
 /* Bandeau défilant : 4 à 5 titres très courts (moins de 55 caractères), les plus importants du moment */
 const TICKER = [
- ['Budget',"Le Sénat vote le budget de l'État ce mercredi",'#actu-senat-vote-budget-etat'],
+ ['Élection',"Dates du vote : nouvelles consultations",'#actu-dates-presidentielle-nouvelles-consultations'],
+ ['Budget',"Budget de l'État : retour à l'Assemblée vendredi",'#actu-senat-vote-budget-etat'],
  ['Censure',"49.3 sur la Sécu : motions examinées dès vendredi",'#actu-lecornu-49-3-budget-secu'],
- ['Gauche',"Glucksmann et Roussel lancent leur campagne",'#actu-glucksmann-roussel-premiers-meetings'],
  ['Écolos',"Vote des adhérents sur Mélenchon dès jeudi",'#actu-accord-lfi-ecologistes-tondelier'],
  ['Nucléaire',"Macron lance 8 nouveaux réacteurs EPR2",'#actu-macron-lance-huit-epr2'],
 ]
@@ -1003,6 +1005,7 @@ const STORY = {d:'2026-12-09', slides:[
  {k:"Censure",h:"Le gouvernement suspendu au RN",t:"Après le 49.3 sur le budget de la Sécu, LFI et le PS annoncent chacun une motion de censure, examinée au plus tôt vendredi. Sans les voix du RN, elle ne peut pas passer.",bg:'#9c6a12',n:'lecornu-49-3-budget-secu'},
  {k:"Gauche",h:"Glucksmann et Roussel en meeting",t:"Glucksmann promet la fin du 49.3, la proportionnelle et une hausse des salaires sous 4 000 € net. Roussel, lui, ira « jusqu'au bout » sans se rallier à Mélenchon.",bg:'#c2456e',n:'glucksmann-roussel-premiers-meetings'},
  {k:"Dès demain",h:"Les Écologistes votent sur Mélenchon",t:"Du 10 au 13 décembre, les adhérents disent s'ils approuvent l'accord avec LFI. S'il passe, Marine Tondelier se retire en faveur de Jean-Luc Mélenchon.",bg:'#e0213f',n:'accord-lfi-ecologistes-tondelier'},
+ {k:"Calendrier",h:"Les dates du vote pourraient bouger",t:"Macron demande de nouvelles consultations sur le calendrier. Sur la table : 1er tour le 11 avril et second tour le 25 avril, au lieu des 18 avril et 2 mai. Décision fin janvier ou début février.",bg:'#0e1033',n:'dates-presidentielle-nouvelles-consultations'},
  {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"50 affirmations, cinq minutes, et tu sais quels candidats pensent comme toi.",bg:'#2b35ff',go:'#match',cta:"Faire le Match"},
 ]};
 /* Ce que ça change pour toi : mesures par profil et par candidat (absent = rien de précis trouvé) */
