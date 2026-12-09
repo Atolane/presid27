@@ -1472,7 +1472,7 @@ if(BLACKOUT){
    Seulement sur presid27.fr ; jamais en local, dans l'aperçu ni si le visiteur a refusé (« Ne pas être compté »). */
 const GC='https://presid27.goatcounter.com/count';let gcLast=null,gcBase=null,gcFirst=true;
 const gcCount=()=>{try{
-  if(!/(^|\.)presid27\.fr$/.test(location.hostname)||store.get('p27nocount',false))return;
+  if(!/(^|\.)presid27\.fr$/.test(location.hostname)||store.get('p27nocount',false)||navigator.webdriver)return;
   const p='/'+(location.hash.slice(1)||'brief');if(p===gcLast)return;gcLast=p;
   const fiche=p.startsWith('/candidat-')||(MOB()&&p.startsWith('/actu-'));if(!fiche){if(p===gcBase)return;gcBase=p}
   const fc=fiche&&by(p.slice(10)),t=fc?fc.n+" · Présid'27":document.title;
