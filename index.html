@@ -1441,7 +1441,7 @@ const GC='https://presid27.goatcounter.com/count';let gcLast=null,gcBase=null,gc
 const gcCount=()=>{try{
   if(!/(^|\.)presid27\.fr$/.test(location.hostname)||store.get('p27nocount',false))return;
   const p='/'+(location.hash.slice(1)||'brief');if(p===gcLast)return;gcLast=p;
-  const fiche=p.startsWith('/candidat-');if(!fiche){if(p===gcBase)return;gcBase=p}
+  const fiche=p.startsWith('/candidat-')||(MOB()&&p.startsWith('/actu-'));if(!fiche){if(p===gcBase)return;gcBase=p}
   const fc=fiche&&by(p.slice(10)),t=fc?fc.n+" · Présid'27":document.title;
   const q=new URLSearchParams({p,t,s:[screen.width,screen.height,devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2)});
   if(gcFirst&&document.referrer&&!document.referrer.includes(location.hostname))q.set('r',document.referrer);gcFirst=false;
