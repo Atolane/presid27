@@ -1140,7 +1140,9 @@ const openC=id=>{
   $('#mx').onclick=closeM;
   $('#mcopy').onclick=()=>{navigator.clipboard.writeText(location.href).then(()=>toast('Lien copié'),()=>toast('Copie impossible ici'))};
 };
-const closeM=()=>{if(!$('#modal').classList.contains('on'))return;$('#modal').classList.remove('on');if(location.hash.startsWith('#candidat-'))history.replaceState(null,'','#candidats')};
+/* La fiche s'ouvre par-dessus la page en cours (Brief, Positions…) : en la fermant, on reste sur cette page */
+let baseHash=null;
+const closeM=()=>{if(!$('#modal').classList.contains('on'))return;$('#modal').classList.remove('on');if(location.hash.startsWith('#candidat-'))history.replaceState(null,'',baseHash||'#candidats')};
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 
@@ -1376,16 +1378,20 @@ const route=()=>{
   const meth=h==='methode';if(meth)h='voter';
   if(SUBS.includes(h)){setSub(h);h='positions'}
   if(!VIEWS.includes(h))h='brief';
-  const vis=aid?'article':meth?'methode':h;
-  const ALLV=[...VIEWS,'article','methode'],prevI=ALLV.findIndex(v=>$('#v-'+v).classList.contains('on')),newI=ALLV.indexOf(vis);
+  let vis=aid?'article':meth?'methode':h;
+  const ALLV=[...VIEWS,'article','methode'],wasModal=$('#modal').classList.contains('on');
+  if(cid){const cur=ALLV.find(v=>$('#v-'+v).classList.contains('on'));if(cur){vis=cur;h=cur==='article'?'actus':cur==='methode'?'voter':cur}}
+  else baseHash=location.hash||'#brief';
+  const prevI=ALLV.findIndex(v=>$('#v-'+v).classList.contains('on')),newI=ALLV.indexOf(vis);
   document.documentElement.dataset.dir=prevI<0||prevI===newI?'':(newI>prevI?'r':'l');
   ALLV.forEach(v=>$('#v-'+v).classList.toggle('on',v===vis));
   document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#ptitle').textContent=TITLES[h]; document.title=(aid&&NB[aid]?NB[aid].h:meth?'Notre méthode':TITLES[h])+" · Présid'27";
   movePill(); countUp($('#v-'+vis));
   if(cid)openC(cid);else $('#modal').classList.remove('on');
-  if(h==='brief'){hemiAnim=true;drawHemi()}
-  if(!cid)window.scrollTo({top:0});
+  const stay=cid||(wasModal&&prevI===newI);
+  if(h==='brief'&&!stay){hemiAnim=true;drawHemi()}
+  if(!stay)window.scrollTo({top:0});
 };
 function movePill(){const a=document.querySelector('#nav a[aria-current=page]'),p=$('#pill');if(!a||a.classList.contains('cta')){p.style.opacity=0;return}const r=a.getBoundingClientRect(),n=$('#nav').getBoundingClientRect();p.style.opacity=1;p.style.left=(r.left-n.left+4)+'px';p.style.width=(r.width-8)+'px'}
 window.addEventListener('resize',movePill);
