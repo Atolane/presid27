@@ -137,6 +137,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .tick span{flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:7px 4px;text-align:center;font-size:11px;font-weight:600;opacity:.95}
 .tick b{display:block;font:900 20px/1 Archivo,sans-serif;font-stretch:110%;font-variant-numeric:tabular-nums}
 .hemi{padding:14px 14px 8px}.hemi .fig{position:relative;width:100%;height:clamp(250px,34vw,380px)}@media(max-width:519px){.hemi .fig{height:clamp(250px,calc(50vw + 90px),290px)}}.hemi .fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fx{display:block;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:14px;line-height:1.5}.fx b:first-child{display:block;margin-bottom:4px}
 .hemi h3{font-size:20px}.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;font-weight:600}.leg span{display:inline-flex;align-items:center;gap:6px}.leg svg{width:34px;height:18px;flex:none}.hemiout{margin:4px 0 6px;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--soft)}
 .lcol{display:flex;flex-direction:column;gap:14px}.tk{margin-top:6px}
 .tldr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -438,7 +439,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 </style>
 <section class="view" id="v-sondages" aria-label="Sondages">
   <h2>Ce que disent les sondages</h2>
-  <p class="lede">Un sondage, c'est une photo à un instant T, pas une prédiction. Les barres montrent la fourchette obtenue selon les hypothèses testées (qui est candidat au centre, à droite…), dans la plus grosse enquête du moment.</p>
+  <p class="lede">Un sondage, c'est une photo à un instant T, pas une prédiction. Les barres montrent, pour chaque candidat, son score le plus bas et son score le plus haut selon les listes de candidats testées (qui est candidat au centre, à droite…), dans la plus grosse enquête du moment. Ce n'est ni une moyenne, ni la marge d'erreur.</p>
   <div class="card">
     <h3>1er tour : fourchettes de décembre</h3>
     <p class="src">Lecture : Lisnard obtient 13,5 % à 17 % selon les scénarios. Zemmour : enquête Toluna Harris Interactive.</p>
@@ -865,7 +866,7 @@ const AGG = [
 /* Fiches techniques des sondages repris (obligatoire : institut, commanditaire, dates, échantillon, marge d'erreur).
    me = marge d'erreur ; quand l'institut ne la publie pas, elle est calculée par référence à la méthode aléatoire (calc:1). */
 const POLLS = {
- ipsos:{i:'Ipsos bva',c:'CEVIPOF, Fondation Jean-Jaurès, Institut Montaigne et Le Monde',d:'26 nov.–3 déc. 2026',n:'12 490 inscrits',me:'±0,2 à ±1 point selon le score',calc:1,u:'https://www.ipsos.com/fr-fr/presidentielle-2027-intentions-de-vote-enquete-electorale-decembre-2026'},
+ ipsos:{sc:5,i:'Ipsos bva',c:'CEVIPOF, Fondation Jean-Jaurès, Institut Montaigne et Le Monde',d:'26 nov.–3 déc. 2026',n:'12 490 inscrits',me:'±0,2 à ±1 point selon le score',calc:1,u:'https://www.ipsos.com/fr-fr/presidentielle-2027-intentions-de-vote-enquete-electorale-decembre-2026'},
  harris:{i:'Toluna Harris Interactive',c:'M6, RTL et L\'Express',d:'2–3 déc. 2026',n:'2 103 inscrits',me:'±1,4 à ±2,9 points au 1er tour, ±2,9 à ±3,1 points au 2nd tour',u:'https://www.commission-des-sondages.fr/files/notices/2026/decembre/10414-pres-iv-toluna-harris-interactive-rtl-6-decembre.pdf'},
  odoxa:{i:'Odoxa',c:'Public Sénat, la presse régionale et Le Nouvel Obs',d:'2–3 déc. 2026',n:'1 302 personnes, dont 1 202 inscrits (en ligne)',me:'environ ±2,5 points',u:'https://www.publicsenat.fr/actualites/politique/sondage-la-fusee-lisnard-bouscule-le-jeu-a-droite-et-fait-chuter-edouard-philippe'},
 };
@@ -1099,9 +1100,12 @@ const drawHemi=()=>{
   setTimeout(()=>{hemiAnim=false},50);
   hemiEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Candidats rangés de gauche à droite, taille selon les sondages">${g}</svg>`;
   const [a1,a2,a3]=rank.map(by);
-  $('#hemiout').innerHTML=`<b>Si on votait aujourd'hui</b>, ${a1.n} (${pollTxt(a1)}) et ${a2.n} (${pollTxt(a2)}) iraient au second tour d'après ces sondages. ${a3.n} (${pollTxt(a3)}) est 3e. Les chiffres sont des fourchettes selon les scénarios testés. Ils varient un peu d'un institut et d'une date à l'autre : la moyenne de tous les sondages est dans <a href="#sondages">Sondages</a>.`;
+  $('#hemiout').innerHTML=`<b>Si on votait aujourd'hui</b>, ${a1.n} (${pollTxt(a1)}) et ${a2.n} (${pollTxt(a2)}) iraient au second tour d'après ces sondages. ${a3.n} (${pollTxt(a3)}) est 3e.`+fourchette();
   $('#hemimeta').innerHTML=pmBox([POLL_DEF,...new Set(C.filter(c=>c.pk&&c.poll).map(c=>c.pk))]);
 };
+/* Explication des fourchettes : ni moyenne ni marge d'erreur, mais l'écart entre les scénarios (listes de candidats) testés */
+function fourchette(){const P=POLLS[POLL_DEF],ex=C.filter(c=>c.poll&&!c.pk&&c.poll[0]!==c.poll[1]).sort((a,b)=>(b.poll[1]-b.poll[0])-(a.poll[1]-a.poll[0]))[0];
+  return `<span class="fx"><b>Comment lire les fourchettes ?</b> On ne sait pas encore exactement qui sera candidat. ${P.i} a donc testé ${P.sc?P.sc+' listes':'plusieurs listes'} de candidats possibles (des « scénarios »). Le score de chacun change selon qui est en face de lui : la fourchette va de son score le plus bas à son score le plus haut${ex?` (exemple : ${ex.n}, ${pollTxt(ex)})`:''}. <b>Ce n'est ni une moyenne, ni la marge d'erreur</b>, qui s'ajoute en plus (voir la fiche technique). Un seul chiffre veut dire le même score dans toutes les listes.${(()=>{const o=C.filter(c=>c.poll&&c.pk&&c.x!==null);return o.length?` Pour ${o.map(c=>c.n).join(', ')}, le chiffre vient d'une autre enquête (voir la fiche technique).`:''})()} Les autres instituts trouvent des chiffres un peu différents : la moyenne de tous les sondages est dans <a href="#sondages">Sondages</a>.</span>`}
 const roHemi=new ResizeObserver(drawHemi); roHemi.observe(hemiEl);
 
 /* ======================= CANDIDATS ======================= */
