@@ -100,6 +100,7 @@ Tout est dans `index.html`, dans le bloc `DONNÉES (à mettre à jour)` en haut 
 
 - `C` : les candidats (parti, statut, fourchette de sondage `poll`, propositions par thème `t`, sources `s`)
 - `S` : la liste des sources citées
+- **Mobile (820 px et moins)** : les actus (#actu-<id>) et les fiches candidats s'ouvrent dans une « feuille » qui monte du bas, par-dessus la page en cours (`#amodal`/`#asheet` pour les actus, `#modal` pour les fiches), avec une poignée : on la glisse vers le bas pour la fermer (fonction `swipeClose`). Sur ordinateur, une actu reste une page à part (`#v-article`). C'est voulu : les tests en 390 px doivent chercher le titre et les sources de l'actu dans `#asheet`.
 - **Signalements** : formulaire Tally « Signaler un problème » (https://tally.so/r/8NKV75, constante `SIGNAL`), lié depuis le pied de page, la page Méthode, les mentions, chaque actu et chaque fiche candidat ; la page concernée est transmise dans le paramètre `page`. C'est un simple lien (aucun script Tally sur le site).
 - `GLOSS` : le lexique (rubrique Voter). Dans les actus, la 1re occurrence de chaque mot du lexique devient cliquable et ouvre sa définition : ajouter ici tout mot technique qui revient souvent (définition courte, neutre et exacte).
 - `MAIN` : les candidats comparés dans le Match (les principaux candidats ; le nombre affiché sur la page s'adapte tout seul).
