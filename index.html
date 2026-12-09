@@ -598,7 +598,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
     <h2>Le dico de la campagne</h2>
     <p class="lede">Les mots que tu vas entendre partout d'ici avril.</p>
     <dl class="gloss" id="gloss"></dl>
-    <p class="src" style="margin-top:24px">Présid'27 ne collecte aucune donnée personnelle. <a href="#methode">Notre méthode</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
+    <p class="src" style="margin-top:24px">Présid'27 ne collecte aucune donnée personnelle : juste un comptage anonyme des visites, sans cookie. <a href="#methode">Notre méthode</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
   </div>
 </section>
 
@@ -1346,8 +1346,10 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!framed){try{navi
 /* ======================= CONFIDENTIALITÉ ======================= */
 document.addEventListener('click',e=>{if(!e.target.closest('[data-privacy]'))return;
   $('#sheet').innerHTML=`<button class="x" id="mx" aria-label="Fermer">×</button><h2 id="mtitle">Confidentialité et mentions</h2>
-  <h3 style="margin-top:16px">Ce que Présid'27 collecte : rien</h3>
-  <p>Pas de compte, pas de cookie, pas de publicité, pas de statistiques de visite, pas de traceur. Aucune donnée ne nous est envoyée.</p>
+  <h3 style="margin-top:16px">Ce que Présid'27 mesure : seulement le nombre de visites</h3>
+  <p>Pas de compte, pas de cookie, pas de publicité. Pour savoir quelles pages sont lues, Présid'27 compte les visites avec <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, un outil libre de mesure d'audience. À chaque page ouverte, il reçoit uniquement : la page, son titre, le site d'où tu viens et la taille de ton écran, ainsi que, comme tout site web, ton adresse IP et ton type de navigateur, qui servent à en déduire le pays et à compter les visiteurs sans les identifier. Aucun cookie n'est déposé, rien ne permet de te suivre d'un site à l'autre, et tes réponses au Match ne sont jamais envoyées. Les statistiques sont uniquement agrégées.</p>
+  <p id="gcstate"></p>
+  <button class="btn ghost" id="gcopt"></button>
   <h3>Ce qui reste sur ton téléphone</h3>
   <p>Pour te simplifier la vie, l'appli garde quelques réglages <b>uniquement dans ton navigateur</b> : tes réponses au Match, ton profil « Pour toi », l'onglet ouvert, la story déjà vue, le message d'accueil déjà lu et le bandeau d'installation masqué. Personne d'autre n'y a accès, et tu peux tout effacer ici :</p>
   <button class="btn" id="wipe">Effacer mes données</button>
@@ -1360,7 +1362,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-privacy]'))ret
   <p>Chaque information renvoie à sa source ; les résumés sont rédigés par Présid'27. Les sondages repris sont accompagnés de leur fiche technique (institut, commanditaire, dates, échantillon, marge d'erreur) ; les notices complètes sont publiées par la <a href="https://www.commission-des-sondages.fr/notices/" target="_blank" rel="noopener">Commission des sondages</a>. Conformément à la loi, aucun sondage n'est affiché la veille et le jour de chaque tour, et aucun résultat n'est publié avant la fermeture du dernier bureau de vote. Le classement gauche-droite et le quiz Match sont indicatifs.</p>
   <p class="src">Polices Inter et Archivo Black, sous licence SIL Open Font License 1.1.</p>`;
   $('#modal').classList.add('on');$('#mx').onclick=()=>$('#modal').classList.remove('on');
-  $('#wipe').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('p27')).forEach(k=>localStorage.removeItem(k))}catch(x){}toast('Données effacées');setTimeout(()=>location.reload(),700)};
+  $('#wipe').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('p27')&&k!=='p27nocount').forEach(k=>localStorage.removeItem(k))}catch(x){}toast('Données effacées');setTimeout(()=>location.reload(),700)};
+  const gcUI=()=>{const off=store.get('p27nocount',false);$('#gcstate').innerHTML=off?'<b>Tes visites ne sont pas comptées</b> sur cet appareil.':'Tu peux refuser d\'être compté : ce choix est gardé dans ton navigateur.';$('#gcopt').textContent=off?'Accepter d\'être compté':'Ne pas être compté'};gcUI();
+  $('#gcopt').onclick=()=>{store.set('p27nocount',!store.get('p27nocount',false));gcUI();toast(store.get('p27nocount',false)?'Tes visites ne seront plus comptées':'Merci !')};
 });
 
 /* ======================= ROUTAGE ======================= */
@@ -1405,10 +1409,23 @@ if(BLACKOUT){
   const l=document.querySelector('#v-candidats .lede');if(l)l.textContent="Les candidats, par ordre alphabétique. Touche une carte pour la fiche complète.";
   if(!TICKER.length&&$('#flash'))$('#flash').style.display='none';
 }
-window.addEventListener('hashchange',route);route();
+/* Mesure d'audience GoatCounter (presid27.goatcounter.com) : sans cookie ni script externe, une simple requête par page vue.
+   Seulement sur presid27.fr ; jamais en local, dans l'aperçu ni si le visiteur a refusé (« Ne pas être compté »). */
+const GC='https://presid27.goatcounter.com/count';let gcLast=null,gcBase=null,gcFirst=true;
+const gcCount=()=>{try{
+  if(!/(^|\.)presid27\.fr$/.test(location.hostname)||store.get('p27nocount',false))return;
+  const p='/'+(location.hash.slice(1)||'brief');if(p===gcLast)return;gcLast=p;
+  const fiche=p.startsWith('/candidat-');if(!fiche){if(p===gcBase)return;gcBase=p}
+  const fc=fiche&&by(p.slice(10)),t=fc?fc.n+" · Présid'27":document.title;
+  const q=new URLSearchParams({p,t,s:[screen.width,screen.height,devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2)});
+  if(gcFirst&&document.referrer&&!document.referrer.includes(location.hostname))q.set('r',document.referrer);gcFirst=false;
+  if(navigator.webdriver)q.set('b','153');
+  const i=new Image();i.referrerPolicy='no-referrer-when-downgrade';i.src=GC+'?'+q;
+}catch(e){}};
+window.addEventListener('hashchange',()=>{route();gcCount()});route();gcCount();
 /* Message d'accueil, affiché une seule fois (première visite) */
 if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.userAgent)){store.set('p27hello','1');setTimeout(()=>{
-  $('#sheet').innerHTML=`<div class="hello"><div class="hh"><img src="icon-192.png" alt=""><div><h2 id="mtitle">Bienvenue sur Présid'27</h2><span>La présidentielle 2027, simplement.</span></div></div><ul><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>À quoi ça sert</b>L'essentiel de la campagne en 30 secondes par jour : actus, sondages expliqués, propositions des candidats et ce qu'elles changent pour toi. Le Match te dit de qui tu es proche.</div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><div><b>Neutre, promis</b>Même traitement pour tous les candidats, aucun parti derrière. Chaque info renvoie à sa source. <a href="#methode" id="hmeth">Notre méthode</a></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5v.01"/></svg></span><div><b>Une erreur ?</b>Une info fausse, une source pas fiable, un oubli : viens me voir, je corrige.</div></li></ul><button class="btn" id="hok">C'est parti</button><p class="hf">Sans pub · sans compte · aucune donnée collectée</p></div>`;
+  $('#sheet').innerHTML=`<div class="hello"><div class="hh"><img src="icon-192.png" alt=""><div><h2 id="mtitle">Bienvenue sur Présid'27</h2><span>La présidentielle 2027, simplement.</span></div></div><ul><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>À quoi ça sert</b>L'essentiel de la campagne en 30 secondes par jour : actus, sondages expliqués, propositions des candidats et ce qu'elles changent pour toi. Le Match te dit de qui tu es proche.</div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><div><b>Neutre, promis</b>Même traitement pour tous les candidats, aucun parti derrière. Chaque info renvoie à sa source. <a href="#methode" id="hmeth">Notre méthode</a></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5v.01"/></svg></span><div><b>Une erreur ?</b>Une info fausse, une source pas fiable, un oubli : viens me voir, je corrige.</div></li></ul><button class="btn" id="hok">C'est parti</button><p class="hf">Sans pub · sans compte · sans cookie</p></div>`;
   $('#modal').classList.add('on');$('#hok').focus();$('#hok').onclick=()=>$('#modal').classList.remove('on');
 },350)}
 /* Swipe gauche/droite pour changer de rubrique, comme Snapchat */
