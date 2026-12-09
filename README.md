@@ -100,6 +100,7 @@ Tout est dans `index.html`, dans le bloc `DONNÉES (à mettre à jour)` en haut 
 
 - `C` : les candidats (parti, statut, fourchette de sondage `poll`, propositions par thème `t`, sources `s`)
 - `S` : la liste des sources citées
+- **Signalements** : formulaire Tally « Signaler un problème » (https://tally.so/r/8NKV75, constante `SIGNAL`), lié depuis le pied de page, la page Méthode, les mentions, chaque actu et chaque fiche candidat ; la page concernée est transmise dans le paramètre `page`. C'est un simple lien (aucun script Tally sur le site).
 - `GLOSS` : le lexique (rubrique Voter). Dans les actus, la 1re occurrence de chaque mot du lexique devient cliquable et ouvre sa définition : ajouter ici tout mot technique qui revient souvent (définition courte, neutre et exacte).
 - `MAIN` : les candidats comparés dans le Match (les principaux candidats ; le nombre affiché sur la page s'adapte tout seul).
 - `POLLS.<clé>.sc` (optionnel) : nombre de scénarios (listes de candidats) testés par l'enquête. Il sert à l'explication « Comment lire les fourchettes ? » sous l'hémicycle : une fourchette va du score le plus bas au plus haut d'un candidat selon les scénarios ; ce n'est ni une moyenne ni la marge d'erreur. À mettre à jour si on change d'enquête de référence.

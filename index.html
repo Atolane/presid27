@@ -241,7 +241,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
       <div id="nextstep"></div>
     </div>
   </div>
-  <p class="src" style="margin-top:30px">Présid'27 · appli d'info indépendante et non partisane. <span class="updl">Données à jour …</span>, chaque info renvoie à sa source. Classement gauche-droite selon la grille officielle des nuances politiques du ministère de l'Intérieur. <a href="#methode">Notre méthode</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
+  <p class="src" style="margin-top:30px">Présid'27 · appli d'info indépendante et non partisane. <span class="updl">Données à jour …</span>, chaque info renvoie à sa source. Classement gauche-droite selon la grille officielle des nuances politiques du ministère de l'Intérieur. <a href="#methode">Notre méthode</a> · <a href="https://tally.so/r/8NKV75?page=/" target="_blank" rel="noopener">Signaler un problème</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
 </section>
 
 <!-- ===================== CANDIDATS ===================== -->
@@ -390,6 +390,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 .res .row b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .warn{font-size:14px;color:var(--mute);margin-top:14px}
 .ncl{font-size:15px;margin:16px 0 2px}
+.sig{font-size:14px;margin:10px 0 0;color:var(--mute)}.sig a{color:var(--mute)}
 .burst{position:fixed;left:50%;top:45%;width:10px;height:14px;border-radius:3px;z-index:80;pointer-events:none;animation:burst 1.1s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes burst{from{transform:translate(-50%,-50%) rotate(0);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}
 @media(max-width:900px){.mwrap{grid-template-columns:minmax(0,1fr)}.res.empty{display:none}}
@@ -564,7 +565,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
   <li>Une erreur reste possible : si tu en vois une, signale-la.</li></ul></div>
 
   <div class="mcard hl"><h2>Une erreur, une source pas fiable ?</h2>
-  <p>Viens me voir, ou <a href="https://github.com/Atolane/presid27/issues" target="_blank" rel="noopener">ouvre un signalement</a>. Toute erreur vérifiée est corrigée.</p></div>
+  <p>Remplis le <a href="https://tally.so/r/8NKV75?page=/methode" target="_blank" rel="noopener">formulaire « Signaler un problème »</a> : ça prend une minute, sans compte. Toute erreur vérifiée est corrigée.</p></div>
   <p class="src"><button class="lnk" data-privacy>Confidentialité et mentions légales</button></p>
 </article>
 </section>
@@ -598,7 +599,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
     <h2>Le dico de la campagne</h2>
     <p class="lede">Les mots que tu vas entendre partout d'ici avril.</p>
     <dl class="gloss" id="gloss"></dl>
-    <p class="src" style="margin-top:24px">Présid'27 ne collecte aucune donnée personnelle : juste un comptage anonyme des visites, sans cookie. <a href="#methode">Notre méthode</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
+    <p class="src" style="margin-top:24px">Présid'27 ne collecte aucune donnée personnelle : juste un comptage anonyme des visites, sans cookie. <a href="#methode">Notre méthode</a> · <a href="https://tally.so/r/8NKV75?page=/" target="_blank" rel="noopener">Signaler un problème</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
   </div>
 </section>
 
@@ -1135,11 +1136,14 @@ const openC=id=>{
   ${th?`<h3 style="margin-top:18px">Ses propositions</h3><ul class="th">${th}</ul>`:'<p class="src">Pas encore de propositions détaillées dans les sources consultées.</p>'}
   ${(()=>{const p=PROGRAMMES[c.id];return p&&p[1]?`<a class="disc progl" href="${p[1]}" target="_blank" rel="noopener"><span><b>Voir le programme complet</b><small>${p[0]} · site officiel</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`:`<p class="src" style="margin-top:14px"><b>Programme complet :</b> ${p&&p[2]?p[2]:'pas encore trouvé de programme complet publié en ligne.'}</p>`})()}
   <p class="src" style="margin-top:14px">Sources : ${c.s.map(k=>`<a href="${S[k][1]}" target="_blank" rel="noopener">${S[k][0]}</a>`).join(' · ')}</p>
+  <p class="sig"><a href="${sig('/candidat-'+c.id)}" target="_blank" rel="noopener">Signaler une erreur sur cette fiche</a></p>
   <div class="acts"><button class="btn" id="mcopy">Copier le lien</button>${MAIN.includes(c.id)?`<a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#duel">Comparer</a>`:''}</div>`;
   $('#modal').classList.add('on'); $('#mx').focus();
   $('#mx').onclick=closeM;
   $('#mcopy').onclick=()=>{navigator.clipboard.writeText(location.href).then(()=>toast('Lien copié'),()=>toast('Copie impossible ici'))};
 };
+/* Formulaire Tally « Signaler un problème » : la page concernée est transmise dans le champ caché « page » */
+const SIGNAL='https://tally.so/r/8NKV75',sig=p=>SIGNAL+'?page='+encodeURIComponent(p);
 /* La fiche s'ouvre par-dessus la page en cours (Brief, Positions…) : en la fermant, on reste sur cette page */
 let baseHash=null;
 const closeM=()=>{if(!$('#modal').classList.contains('on'))return;$('#modal').classList.remove('on');if(location.hash.startsWith('#candidat-'))history.replaceState(null,'',baseHash||'#candidats')};
@@ -1273,6 +1277,7 @@ const renderArt=id=>{const n=NB[id];const el=$('#v-article');
   <h1>${n.h}</h1><p class="body">${glo(n.t)}</p>
   ${n.w?`<div class="why"><b>Pourquoi c'est important</b>${glo(n.w)}</div>`:''}${n.pk?pmBox([n.pk]):''}
   <aside class="srcbox" aria-label="Sources"><h2>Sources</h2><ol>${n.s.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('')}</ol><p>Résumé rédigé par Présid'27 à partir de ces articles. Clique pour lire l'original.</p></aside>
+  <p class="sig"><a href="${sig('/actu-'+n.id)}" target="_blank" rel="noopener">Signaler une erreur sur cette actu</a></p>
   <div class="acts"><button class="btn" id="acopy">Partager cette actu</button><a class="btn ghost" href="#actus" style="text-decoration:none;display:inline-flex;align-items:center">Toutes les actus</a></div>
   ${more.length?`<div class="more"><h2>À lire aussi</h2>${more.map(x=>`<a class="card lnk" href="#actu-${x.id}"><span class="meta"><span class="tag">${x.g}</span>${fmt(x.d)}</span><b>${x.h} →</b></a>`).join('')}</div>`:''}</article>`;
   $('#acopy').onclick=()=>{const u=location.href,d={title:n.h+" · Présid'27",text:n.h,url:u};if(navigator.share)navigator.share(d).catch(()=>{});else navigator.clipboard.writeText(u).then(()=>toast('Lien copié'),()=>toast('Copie impossible ici'))};
@@ -1356,7 +1361,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-privacy]'))ret
   <h3 style="margin-top:18px">Mentions légales</h3>
   <p><b>Éditeur :</b> Présid'27 est édité à titre non professionnel par un particulier, qui a communiqué son identité à l'hébergeur (article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique). Projet indépendant, non partisan, sans publicité ni but commercial, lié à aucun candidat, parti ou média, et sans aucun financement.</p>
   <p><b>Hébergeur :</b> GitHub, Inc. (service GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. Site : github.com. Nom de domaine enregistré chez IONOS.</p>
-  <p><b>Contact, erreur ou droit de réponse :</b> <a href="https://github.com/Atolane/presid27/issues" target="_blank" rel="noopener">ouvre un signalement sur GitHub</a>. Toute erreur signalée et vérifiée est corrigée.</p>
+  <p><b>Contact, erreur ou droit de réponse :</b> <a href="https://tally.so/r/8NKV75?page=/mentions" target="_blank" rel="noopener">formulaire « Signaler un problème »</a> (ou, si tu as un compte GitHub, <a href="https://github.com/Atolane/presid27/issues" target="_blank" rel="noopener">un signalement sur GitHub</a>). Toute erreur signalée et vérifiée est corrigée.</p>
+  <p><b>Formulaire de signalement :</b> il est géré par Tally, une entreprise belge dont les données sont hébergées dans l'Union européenne. Il reçoit ton message, la page concernée et, seulement si tu le donnes, ton e-mail, qui sert uniquement à te répondre et est supprimé une fois le signalement traité.</p>
   <p>Comme tout hébergeur, GitHub reçoit l'adresse IP des visiteurs pour afficher le site et le protéger ; Présid'27 n'y a pas accès. Les polices de caractères sont hébergées avec l'appli : aucune connexion à Google.</p>
   <h3>Sources, sondages et neutralité</h3>
   <p>Chaque information renvoie à sa source ; les résumés sont rédigés par Présid'27. Les sondages repris sont accompagnés de leur fiche technique (institut, commanditaire, dates, échantillon, marge d'erreur) ; les notices complètes sont publiées par la <a href="https://www.commission-des-sondages.fr/notices/" target="_blank" rel="noopener">Commission des sondages</a>. Conformément à la loi, aucun sondage n'est affiché la veille et le jour de chaque tour, et aucun résultat n'est publié avant la fermeture du dernier bureau de vote. Le classement gauche-droite et le quiz Match sont indicatifs.</p>
