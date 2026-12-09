@@ -455,6 +455,10 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 .rows .r b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .axis{display:grid;grid-template-columns:170px minmax(0,1fr) 96px;gap:12px;font-size:12px;color:var(--mute)}
 .axis div{display:flex;justify-content:space-between;white-space:nowrap}@media(max-width:380px){.axis div span:nth-child(2n){display:none}}@media(max-width:340px){.axis{display:none}}
+.psum ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}.psum li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:baseline;padding-top:10px;border-top:1px solid var(--line)}.psum li:first-child{border-top:0;padding-top:0}.psum li b{font:800 13px/1.3 Inter;text-transform:uppercase;letter-spacing:.05em;color:var(--blue2)}.psum li span{line-height:1.5}
+@media(max-width:600px){.psum li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.lex{margin-top:14px}.lex dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 0}.lex dl>div{padding:12px 14px;border-radius:14px;background:var(--soft)}.lex dt{font-weight:800;margin-bottom:4px}.lex dd{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}@media(max-width:800px){.lex dl{grid-template-columns:minmax(0,1fr)}}
+.dhead{margin:18px 0 0;font-weight:800;font-size:14px}.dhead:first-child{margin-top:8px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .split{display:flex;height:46px;border-radius:14px;overflow:hidden;margin:10px 0 6px;font-weight:800;color:#fff}
 .split div{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
@@ -468,18 +472,28 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 </style>
 <section class="view" id="v-sondages" aria-label="Sondages">
   <h2>Ce que disent les sondages</h2>
-  <p class="lede">Un sondage, c'est une photo à un instant T, pas une prédiction. Les barres montrent, pour chaque candidat, son score le plus bas et son score le plus haut selon les listes de candidats testées (qui est candidat au centre, à droite…), dans la plus grosse enquête du moment. Ce n'est ni une moyenne, ni la marge d'erreur.</p>
-  <div class="card">
-    <h3>1er tour : fourchettes de décembre</h3>
-    <p class="src">Lecture : Lisnard obtient 13,5 % à 17 % selon les scénarios. Zemmour : enquête Toluna Harris Interactive.</p>
+  <p class="lede">Un sondage, c'est une photo à un instant T, pas une prédiction. D'abord l'essentiel en 4 lignes, puis le détail.</p>
+  <div class="card psum">
+    <h3>L'essentiel</h3>
+    <ol id="psum"></ol>
+  </div>
+  <details class="card mfold lex" open>
+    <summary><h3>3 mots pour tout comprendre</h3></summary>
+    <dl>
+      <div><dt>Moyenne</dt><dd>Des sites (les « agrégateurs ») combinent tous les sondages récents pour donner un seul chiffre par candidat. C'est le chiffre le plus simple à retenir.</dd></div>
+      <div><dt>Fourchette</dt><dd>Un même sondage teste plusieurs listes de candidats (par exemple avec ou sans tel candidat au centre). Le score change selon la liste : on montre le plus bas et le plus haut.</dd></div>
+      <div><dt>Marge d'erreur</dt><dd>On interroge quelques milliers de personnes, pas tout le pays. Le vrai score peut donc être de 1 à 3 points au-dessus ou en dessous.</dd></div>
+    </dl>
+  </details>
+  <details class="card mfold sec" open><summary><h3>La moyenne des sondages</h3></summary><p class="src">Chiffre calculé par chacun de ces sites à partir de tous les sondages publiés ces dernières semaines. Les 3 sites n'utilisent pas exactement les mêmes sondages ni la même méthode, d'où de petites différences.</p><table class="stack" id="agg"></table><div class="pmbox"><p>Une moyenne n'est pas un sondage : elle combine plusieurs enquêtes qui ont chacune leur marge d'erreur, d'environ ±1 à ±3 points. La méthode de chaque agrégateur est détaillée sur son site.</p></div></details>
+  <div class="card sec">
+    <h3>1er tour : le détail du dernier grand sondage</h3>
+    <p class="src" id="pdet"></p>
     <div class="rows" id="polls"></div>
     <div class="axis"><span></span><div><span>0 %</span><span>10</span><span>20</span><span>30</span><span>40 %</span></div><span></span></div>
     <div id="pm1"></div>
   </div>
-  <div class="sec duo">
-    <details class="card mfold" open><summary><h3>Moyennes des agrégateurs</h3></summary><p class="src">Moyennes calculées par ces sites à partir des sondages publiés.</p><table class="stack" id="agg"></table><div class="pmbox"><p>Une moyenne n'est pas un sondage : elle combine plusieurs enquêtes qui ont chacune leur marge d'erreur, d'environ ±1 à ±3 points. La méthode de chaque agrégateur est détaillée sur son site.</p></div></details>
-    <div class="card"><h3>Seconds tours testés</h3><div id="duels"></div><div id="pm2"></div></div>
-  </div>
+  <div class="card sec"><h3>Second tour : les duels testés</h3><p class="src">Si le second tour opposait ces deux candidats. Les résultats changent selon l'institut : compare les lignes.</p><div id="duels"></div><div id="pm2"></div></div>
   <details class="sec mfold" open>
     <summary><h2>L'humeur du pays</h2></summary>
     <p class="lede">Même enquête Ipsos/CEVIPOF : ce qui pèsera dans le vote.</p>
@@ -901,7 +915,9 @@ const POLLS = {
  odoxa:{i:'Odoxa',c:'Public Sénat, la presse régionale et Le Nouvel Obs',d:'2–3 déc. 2026',n:'1 302 personnes, dont 1 202 inscrits (en ligne)',me:'environ ±2,5 points',u:'https://www.publicsenat.fr/actualites/politique/sondage-la-fusee-lisnard-bouscule-le-jeu-a-droite-et-fait-chuter-edouard-philippe'},
 };
 const POLL_DEF = 'ipsos'; /* enquête utilisée par défaut pour les fourchettes des candidats (C.poll), sauf si le candidat a pk */
-const DUELS = [['lepen',69,'melenchon',31],['lepen',50,'lisnard',50]];
+const AGG_C = ['lepen','melenchon','lisnard']; /* candidats des 3 colonnes chiffrées de AGG, dans l'ordre */
+/* Seconds tours : [candidat A, % A, candidat B, % B, clé POLLS de l'enquête]. Mettre le même candidat à gauche pour comparer facilement. */
+const DUELS = [['lepen',69,'melenchon',31,'harris'],['lepen',50,'lisnard',50,'harris'],['lepen',64,'melenchon',36,'odoxa'],['lepen',47,'lisnard',53,'odoxa'],['lepen',53.5,'philippe',46.5,'odoxa'],['lepen',54,'glucksmann',46,'odoxa']];
 const MOOD = [['76 %','jugent la santé déterminante pour leur vote'],['71 %','citent le pouvoir d\'achat comme enjeu déterminant'],['82 %','trouvent la situation de la dette et du déficit mauvaise'],['65 %','des 18-24 ans sont certains d\'aller voter, +22 points par rapport à fin 2021'],['77 %','des Français s\'intéressent à la présidentielle'],['63 %','préfèrent un dirigeant prêt au compromis'],['70 %','trouvent qu\'il y a trop d\'idées et de comportements radicaux'],['76 %','s\'attendent à une dégradation du pays dans les mois à venir']];
 const AGENDA = [
  ['2026-12-07','7 déc.','Lecornu annonce 2 Md€ pour les lycéens et étudiants (bourses, places, Parcoursup)','Jeunesse'],
@@ -1019,7 +1035,7 @@ const PROFILS = {
  retraite:{l:"Ta future retraite",s:[['Euronews, réforme RN','https://fr.euronews.com/2026/11/17/dose-de-capitalisation-depart-de-60-a-62-ans-marine-le-pen-devoile-sa-reforme-des-retraite'],['LCP, programme LFI','https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841'],['Public Sénat, plan Retailleau','https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu']],m:{}}
 };
 MAIN.forEach(id=>{const c=C.find(x=>x.id===id);if(c.t.retraites)PROFILS.retraite.m[id]=c.t.retraites});
-const TLDR = [['Place libre','Emmanuel Macron ne peut pas se représenter après deux mandats : aucun président sortant dans la course.'],['32 %','Marine Le Pen en tête de la moyenne des sondages, devant Mélenchon (18 %) et Lisnard (13 %).','agg'],['≈40','personnes ont annoncé leur candidature. Il faudra 500 parrainages pour être sur le bulletin.'],['65 %','des 18-24 ans se disent certains d\'aller voter : 22 points de plus qu\'il y a cinq ans.','ipsos']];
+const TLDR = [['Place libre','Emmanuel Macron ne peut pas se représenter après deux mandats : aucun président sortant dans la course.'],['31–32 %','Marine Le Pen en tête de la moyenne des sondages, devant Mélenchon (18 %) et Lisnard (12 à 15 %).','agg'],['≈40','personnes ont annoncé leur candidature. Il faudra 500 parrainages pour être sur le bulletin.'],['65 %','des 18-24 ans se disent certains d\'aller voter : 22 points de plus qu\'il y a cinq ans.','ipsos']];
 
 /* ======================= UTILITAIRES ======================= */
 const $ = s=>document.querySelector(s);
@@ -1140,7 +1156,7 @@ const drawHemi=()=>{
   setTimeout(()=>{hemiAnim=false},50);
   hemiEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Candidats rangés de gauche à droite, taille selon les sondages">${g}</svg>`;
   const [a1,a2,a3]=rank.map(by);
-  $('#hemiout').innerHTML=`<b>Si on votait aujourd'hui</b>, ${a1.n} (${pollTxt(a1)}) et ${a2.n} (${pollTxt(a2)}) iraient au second tour d'après ces sondages. ${a3.n} (${pollTxt(a3)}) est 3e.`+fourchette();
+  $('#hemiout').innerHTML=`<b>D'après le dernier grand sondage</b> (${POLLS[POLL_DEF].i}), si on votait aujourd'hui, ${a1.n} (${pollTxt(a1)}) et ${a2.n} (${pollTxt(a2)}) arriveraient en tête et iraient au second tour. ${a3.n} (${pollTxt(a3)}) serait 3e.`+fourchette();
   $('#hemimeta').innerHTML=pmBox([POLL_DEF,...new Set(C.filter(c=>c.pk&&c.poll).map(c=>c.pk))]);
 };
 /* Explication des fourchettes : ni moyenne ni marge d'erreur, mais l'écart entre les scénarios (listes de candidats) testés */
@@ -1298,9 +1314,21 @@ renderDeck();
 /* ======================= SONDAGES ======================= */
 const pl=C.filter(c=>c.poll).sort((a,b)=>mid(b)-mid(a));
 $('#polls').innerHTML=pl.map(c=>`<div class="r"><span><span class="dot" style="background:${col(c)}"></span>${sn(c)}</span><div class="track"><em style="left:${c.poll[0]/40*100}%;width:${(c.poll[1]-c.poll[0])/40*100}%;background:${col(c)}"></em></div><b>${pollTxt(c)}</b></div>`).join('');
-$('#agg').innerHTML=`<thead><tr><th>Agrégateur</th><th>Le Pen</th><th>Mélenchon</th><th>Lisnard</th></tr></thead><tbody>${AGG.map(a=>`<tr><td><a href="${a[5]}" target="_blank" rel="noopener">${a[0]}</a> <span class="src">${a[1]}</span></td><td data-l="Le Pen">${pct(a[2])} %</td><td data-l="Mélenchon">${pct(a[3])} %</td><td data-l="Lisnard">${a[4]?pct(a[4])+' %':'–'}</td></tr>`).join('')}</tbody>`;
-$('#duels').innerHTML=DUELS.map(([a,va,b,vb])=>{const A=by(a),B=by(b);return `<div class="dlab"><span><i style="background:${col(A)}"></i>${sn(A)} <b>${va} %</b></span><span><b>${vb} %</b> ${sn(B)}<i style="background:${col(B)}"></i></span></div><div class="split" aria-hidden="true"><div style="width:${va}%;background:${col(A)}"></div><div style="width:${vb}%;background:${col(B)}"></div></div>`}).join('')+`<p class="src">Le duel Le Pen-Mélenchon est le plus testé (29 sondages selon Sondax). Sources : <a href="https://sondax.fr/">Sondax</a>, <a href="${S.harris[1]}">Toute l'Europe</a>.</p>`;
-$('#pm1').innerHTML=pmBox([POLL_DEF,...new Set(C.filter(c=>c.pk&&c.poll).map(c=>c.pk))]);$('#pm2').innerHTML=pmBox(['harris']);$('#pm3').innerHTML=pmBox([POLL_DEF]);
+const aggV=id=>AGG.map(a=>a[2+AGG_C.indexOf(id)]).filter(v=>typeof v==='number'),rg=v=>{const lo=Math.min(...v),hi=Math.max(...v);return lo===hi?pct(lo)+' %':pct(lo)+' à '+pct(hi)+' %'};
+$('#agg').innerHTML=`<thead><tr><th>Agrégateur</th>${AGG_C.map(id=>`<th>${sn(by(id))}</th>`).join('')}</tr></thead><tbody>${AGG.map(a=>`<tr><td><a href="${a[5]}" target="_blank" rel="noopener">${a[0]}</a> <span class="src">${a[1]}</span></td>${AGG_C.map((id,i)=>`<td data-l="${sn(by(id))}">${typeof a[2+i]==='number'?pct(a[2+i])+' %':'–'}</td>`).join('')}</tr>`).join('')}</tbody>`;
+/* « L'essentiel » : écrit automatiquement à partir de AGG, AGG_C et DUELS (rien à mettre à jour à la main) */
+{const avg=id=>{const v=aggV(id);return v.reduce((x,y)=>x+y,0)/(v.length||1)},ord=[...AGG_C].sort((a,b)=>avg(b)-avg(a)),L=by(ord[0]),top=AGG.every(a=>AGG_C.every((id,i)=>typeof a[2+i]!=='number'||a[2+i]<=a[2+AGG_C.indexOf(ord[0])]));
+ const D=DUELS.filter(d=>d[0]===L.id||d[2]===L.id).map(([a,va,b,vb,k])=>a===L.id?{o:by(b),m:va,t:vb,k}:{o:by(a),m:vb,t:va,k}),w=D.filter(d=>d.m>d.t).length,ex=D.filter(d=>d.m<=d.t).map(d=>d.m===d.t?`égalité avec ${d.o.n} (${(POLLS[d.k]||{}).i||'sondage'})`:`${d.o.n} devant, ${pct(d.t)}–${pct(d.m)} (${(POLLS[d.k]||{}).i||'sondage'})`);
+ $('#psum').innerHTML=[['En tête',`${L.n} : de ${rg(aggV(L.id))} en moyenne selon les ${AGG.length} agrégateurs${top?', en tête chez chacun':''}.`],
+  ['Ensuite',ord.slice(1).map(id=>`${by(id).n} (${rg(aggV(id))})`).join(' puis ')+'.'],
+  D.length?['2nd tour',`${L.n} l'emporte dans ${w===D.length?'tous les':w+' des'} ${D.length} duels testés${ex.length?'. Exceptions : '+ex.join(' ; '):''}.`]:null,
+  ['À retenir',`Il reste ${days} jours avant le 1er tour. Un écart de 1 à 3 points peut venir de la marge d'erreur, et un sondage n'est pas une prédiction.`]].filter(Boolean).map(([b,t])=>`<li><b>${b}</b><span>${t}</span></li>`).join('');
+ const P=POLLS[POLL_DEF],ex1=pl.find(c=>c.poll[0]!==c.poll[1]&&!c.pk&&pl.indexOf(c)>0)||pl.find(c=>c.poll[0]!==c.poll[1]),oth=C.filter(c=>c.pk&&c.poll&&c.pk!==POLL_DEF);
+ $('#pdet').innerHTML=`${P.i}, ${P.d}, ${P.n}. Chaque barre va du score le plus bas au score le plus haut selon ${P.sc?'les '+P.sc+' listes':'les listes'} de candidats testées.${ex1?` Lecture : ${sn(ex1)} obtient de ${pct(ex1.poll[0])} à ${pct(ex1.poll[1])} % selon la liste.`:''}${oth.length?` ${oth.map(sn).join(', ')} : chiffre de l'enquête ${[...new Set(oth.map(c=>POLLS[c.pk].i))].join(', ')}.`:''}`;}
+{const ks=[...new Set(DUELS.map(d=>d[4]||'harris'))];
+$('#duels').innerHTML=ks.map(k=>`<p class="dhead">${POLLS[k]?POLLS[k].i+', '+POLLS[k].d:''}</p>`+DUELS.filter(d=>(d[4]||'harris')===k).map(([a,va,b,vb])=>{const A=by(a),B=by(b);return `<div class="dlab"><span><i style="background:${col(A)}"></i>${sn(A)} <b>${pct(va)} %</b></span><span><b>${pct(vb)} %</b> ${sn(B)}<i style="background:${col(B)}"></i></span></div><div class="split" aria-hidden="true"><div style="width:${va}%;background:${col(A)}"></div><div style="width:${vb}%;background:${col(B)}"></div></div>`}).join('')).join('');
+$('#pm2').innerHTML=pmBox(ks);}
+$('#pm1').innerHTML=pmBox([POLL_DEF,...new Set(C.filter(c=>c.pk&&c.poll).map(c=>c.pk))]);$('#pm3').innerHTML=pmBox([POLL_DEF]);
 $('#candmeta').innerHTML=`<p class="src">Sondages : ${[POLL_DEF,...new Set(C.filter(c=>c.pk&&c.poll).map(c=>c.pk))].map(k=>pm(k,1)).join(' ; ')}. Tout sondage est affecté d'une marge d'erreur ; fiche technique complète dans Sondages.</p>`;
 $('#mood').innerHTML=MOOD.map(([b,t])=>`<div class="card"><b data-cu="${b}">${b}</b><p>${t}</p></div>`).join('');
 
