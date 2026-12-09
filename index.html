@@ -92,6 +92,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--blue2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{var m=JSON.parse(localStorage.getItem('p27mode'));if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){}</script>
 </head>
 <body>
 
@@ -100,7 +101,8 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:62px}
 .logo{display:flex;align-items:center;gap:10px;font:900 21px/1 Archivo,sans-serif;font-stretch:120%;text-decoration:none;color:var(--ink)}
 .logo svg{width:32px;height:32px;flex:none}.top .jtop{flex:none}@media(max-width:480px){.logo .lt{display:none}.top .wrap{gap:12px}}
-.ptitle{display:flex;flex-direction:column;gap:4px;padding-left:12px;border-left:1px solid var(--line)}.ptitle b{font:800 15px/1 Inter;color:var(--ink)}.ptitle small{font:600 12px/1.1 Inter;color:var(--mute);white-space:nowrap}.ptitle small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px;vertical-align:1px}
+.ptitle{display:flex;flex-direction:column;gap:4px;min-width:0;padding-left:12px;border-left:1px solid var(--line)}.ptitle b{font:800 15px/1 Inter;color:var(--ink)}.ptitle small{font:600 12px/1.1 Inter;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptitle small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px;vertical-align:1px}
+.mode{flex:none;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.mode:active{transform:scale(.88)}.mode svg{width:20px;height:20px}.mode:focus-visible{outline:2px solid var(--blue);outline-offset:2px}@media(max-width:360px){.mode{width:34px;height:34px}}
 .jtop{font:800 14px/1 Inter;background:var(--red);color:#fff;padding:7px 10px;border-radius:999px;white-space:nowrap;margin-left:auto}
 .tabbar{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:fit-content;max-width:calc(100% - 20px);margin-inline:auto;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:light-dark(rgba(9,11,38,.86),rgba(30,34,86,.82));-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px -12px rgba(9,11,38,.55),0 4px 12px -4px rgba(9,11,38,.35),inset 0 1px 0 rgba(255,255,255,.08)}
 .tabbar a{position:relative;z-index:1;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:72px;height:56px;border-radius:999px;text-decoration:none;color:#a7acdf;font:600 11px/1 Inter;transition:color .2s}
@@ -123,6 +125,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
   <a class="logo" href="#brief" aria-label="Présid'27 accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2b35ff"/><rect x="14" y="30" width="36" height="22" rx="4" fill="#fff"/><rect x="22" y="12" width="20" height="24" rx="3" fill="#ff3d55"/><rect x="18" y="28" width="28" height="4" rx="2" fill="#0e1033"/></svg><span class="lt">Présid'27</span></a>
   <span class="ptitle"><b id="ptitle">Brief</b><small class="upd">À jour …</small></span>
   <span class="jtop" id="jtop">J-…</span>
+  <button class="mode" id="mode" type="button"></button>
 </div></header>
 
 <main class="wrap">
@@ -1057,8 +1060,11 @@ const ld = s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const today = (()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
 const days = Math.max(0,Math.round((ELECTION-today)/864e5));
 const fmt = d=>ld(d).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const MODES={auto:['Auto','suit le réglage de ton appareil','<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>'],light:['Jour','mode clair','<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>'],dark:['Nuit','mode sombre','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>']};
+const setMode=(m,say)=>{if(!MODES[m])m='auto';const [n,d,ic]=MODES[m],b=$('#mode');if(m==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=m;store.set('p27mode',m);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">'+ic+'</svg>';b.setAttribute('aria-label','Thème : '+n+' ('+d+'). Toucher pour changer');b.title='Thème : '+n;if(say)toast('Thème : '+n+(m==='auto'?' (comme ton appareil)':''))};
 const toast = m=>{const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.opacity=0,1800)};
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+setMode(store.get('p27mode','auto'));$('#mode').addEventListener('click',()=>{const k=matchMedia('(prefers-color-scheme: dark)').matches?['auto','light','dark']:['auto','dark','light'];setMode(k[(k.indexOf(store.get('p27mode','auto'))+1)%k.length],true)});
 /* Couleur de texte lisible (blanc ou encre) sur un fond coloré, selon le contraste WCAG */
 const onCol=h=>{const L=x=>{const v=parseInt(x,16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};const m=String(h).replace('#','');if(m.length!==6)return '#fff';const l=.2126*L(m.slice(0,2))+.7152*L(m.slice(2,4))+.0722*L(m.slice(4,6));return 1.05/(l+.05)>=4.5?'#fff':'#0e1033'};
 const av = (c,size)=>`<span class="av" style="background:${col(c)};color:${onCol(col(c))}${size?`;width:${size}px;height:${size}px`:''}">${ini(c.n)}</span>`;
@@ -1400,7 +1406,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-privacy]'))ret
   <p id="gcstate"></p>
   <button class="btn ghost" id="gcopt"></button>
   <h3>Ce qui reste sur ton téléphone</h3>
-  <p>Pour te simplifier la vie, l'appli garde quelques réglages <b>uniquement dans ton navigateur</b> : tes réponses au Match, ton profil « Pour toi », l'onglet ouvert, la story déjà vue, le message d'accueil déjà lu et le bandeau d'installation masqué. Personne d'autre n'y a accès, et tu peux tout effacer ici :</p>
+  <p>Pour te simplifier la vie, l'appli garde quelques réglages <b>uniquement dans ton navigateur</b> : tes réponses au Match, ton profil « Pour toi », l'onglet ouvert, la story déjà vue, le message d'accueil déjà lu, le bandeau d'installation masqué et ton choix de thème (jour/nuit). Personne d'autre n'y a accès, et tu peux tout effacer ici :</p>
   <button class="btn" id="wipe">Effacer mes données</button>
   <h3 style="margin-top:18px">Mentions légales</h3>
   <p><b>Éditeur :</b> Présid'27 est édité à titre non professionnel par un particulier, qui a communiqué son identité à l'hébergeur (article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique). Projet indépendant, non partisan, sans publicité ni but commercial, lié à aucun candidat, parti ou média, et sans aucun financement.</p>

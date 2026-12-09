@@ -2,7 +2,7 @@
 
 👉 **[presid27.fr](https://presid27.fr)**
 
-Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18 avril, second tour le 2 mai 2027), pensée pour les 16-30 ans : rapide, mobile d'abord, une rubrique par page avec une barre d'onglets en bas, mode sombre automatique, zéro pub, zéro tracking.
+Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18 avril, second tour le 2 mai 2027), pensée pour les 16-30 ans : rapide, mobile d'abord, une rubrique par page avec une barre d'onglets en bas, mode jour/nuit (automatique, ou au choix avec le bouton en haut à droite), zéro pub, zéro tracking.
 
 ## Les rubriques
 
@@ -103,6 +103,7 @@ Tout est dans `index.html`, dans le bloc `DONNÉES (à mettre à jour)` en haut 
 - **Mobile (820 px et moins)** : les actus (#actu-<id>) et les fiches candidats s'ouvrent dans une « feuille » qui monte du bas, par-dessus la page en cours (`#amodal`/`#asheet` pour les actus, `#modal` pour les fiches), avec une poignée : on la glisse vers le bas pour la fermer (fonction `swipeClose`). Sur ordinateur, une actu reste une page à part (`#v-article`). C'est voulu : les tests en 390 px doivent chercher le titre et les sources de l'actu dans `#asheet`.
 - **Téléphone (600 px et moins, `PHONE()`)** : tout est plus compact pour éviter de scroller. « À la une » devient un carrousel horizontal ; les cartes d'actu montrent date, titre et 3 lignes de résumé (le « pourquoi c'est important » et les sources sont dans la feuille) et 10 actus par page au lieu de 25 ; l'encadré « Comment lire les fourchettes ? » (qui reprend la légende du graphique), « Moyennes des agrégateurs », « L'humeur du pays » et les définitions du glossaire sont repliés (`details.mfold`, ouverts d'office sur ordinateur) ; l'agenda montre la dernière échéance passée et les 6 suivantes, avec « Voir tout l'agenda ». La fiche technique des sondages reste toujours visible (obligation légale). Sur ordinateur, rien ne change.
 - **Barre de navigation** : un dock flottant en forme de pilule, centré en bas (`.tabbar`, `#pill` suit l'onglet actif via `movePill`). Sur ordinateur, icône + nom de la rubrique ; sur téléphone, icônes seules (le nom reste lu par les lecteurs d'écran grâce à `span.lb`), avec un point rouge sous l'onglet actif.
+- **Thème jour/nuit** : le bouton rond en haut à droite (`#mode`, fonction `setMode`) passe de Auto (suit l'appareil) à Nuit ou Jour. Le choix est gardé dans `p27mode` et appliqué dès le `<head>` (petit script) pour éviter un flash. Les couleurs passent toutes par `light-dark()` : en ajouter une nouvelle, c'est toujours `light-dark(clair,sombre)`.
 - **Signalements** : formulaire Tally « Signaler un problème » (https://tally.so/r/8NKV75, constante `SIGNAL`), lié depuis le pied de page, la page Méthode, les mentions, chaque actu et chaque fiche candidat ; la page concernée est transmise dans le paramètre `page`. C'est un simple lien (aucun script Tally sur le site).
 - `GLOSS` : le lexique (rubrique Voter). Dans les actus, la 1re occurrence de chaque mot du lexique devient cliquable et ouvre sa définition : ajouter ici tout mot technique qui revient souvent (définition courte, neutre et exacte).
 - `MAIN` : les candidats comparés dans le Match (les principaux candidats ; le nombre affiché sur la page s'adapte tout seul).
