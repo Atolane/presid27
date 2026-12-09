@@ -1097,7 +1097,9 @@ const hemiEl=$('#hemi');
 let hemiAnim=true;
 const drawHemi=()=>{
   if(BLACKOUT)return;
-  const W=hemiEl.clientWidth,H=hemiEl.clientHeight; if(!W)return;
+  const W=hemiEl.clientWidth; if(!W)return;
+  // Hauteur calculée d'après la largeur : l'arc remplit le cadre, sans grand vide au-dessus
+  const sm0=W<520,R0=W*(sm0?(W<350?.37:.4):.37),H=Math.round(Math.min(460,R0+(sm0?40:30)+(sm0?54:62)));if(Math.abs(hemiEl.clientHeight-H)>1)hemiEl.style.height=H+'px';
   const list=C.filter(c=>c.poll&&c.x!==null).sort((a,b)=>a.x-b.x);
   const rank=[...list].sort((a,b)=>mid(b)-mid(a)).map(c=>c.id);
   const sm=W<520,xs=W<350,cx=W/2,cy=H-(sm?40:30),R=sm?Math.min(W*(xs?.37:.4),H-78):Math.min(W*.37,H-86);
