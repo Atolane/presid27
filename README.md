@@ -88,7 +88,7 @@ Ne jamais charger une police depuis Google Fonts ou un autre site : ça envoie l
 
 ## Moteurs de recherche
 
-- Titre de la page d'accueil (onglet et Google) : « Présidentielle 2027 : candidats, sondages, programmes | Présid'27 », description de 154 caractères ; garder la page d'accueil avec ce titre (`HOME_TITLE`), les autres rubriques ont leur propre titre.
+- Titre de la page d'accueil (onglet et Google) : « Présidentielle 2027 : candidats, sondages, programmes | Présid'27 », description de 149 caractères (« La présidentielle 2027 expliquée simplement, en 30 secondes… ») ; garder la page d'accueil avec ce titre (`HOME_TITLE`), les autres rubriques ont leur propre titre.
 - `robots.txt` autorise l'indexation et indique `sitemap.xml`, qui liste l'unique page (https://presid27.fr/). Les rubriques (#candidats, #sondages…) ne sont pas des pages séparées pour les moteurs. Ne pas supprimer ces deux fichiers.
 - Le site est déclaré dans Google Search Console et Bing Webmaster Tools par l'éditeur (vérification par un enregistrement TXT dans les DNS chez IONOS, à ne pas supprimer).
 
