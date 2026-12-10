@@ -86,6 +86,11 @@ Ne jamais charger une police depuis Google Fonts ou un autre site : ça envoie l
 2. Branche `main`, dossier `/ (root)` → *Save*
 3. L'appli est en ligne en une minute environ. Ici, elle est servie sur le domaine **presid27.fr** (fichier `CNAME`, DNS chez IONOS : 4 enregistrements A et AAAA vers GitHub Pages, CNAME `www` vers `atolane.github.io`).
 
+## Moteurs de recherche
+
+- `robots.txt` autorise l'indexation et indique `sitemap.xml`, qui liste l'unique page (https://presid27.fr/). Les rubriques (#candidats, #sondages…) ne sont pas des pages séparées pour les moteurs. Ne pas supprimer ces deux fichiers.
+- Le site est déclaré dans Google Search Console et Bing Webmaster Tools par l'éditeur (vérification par un enregistrement TXT dans les DNS chez IONOS, à ne pas supprimer).
+
 ## Installer l'appli sur son téléphone
 
 Pas de store : Présid'27 est une appli web installable (PWA).
