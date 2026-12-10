@@ -248,7 +248,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
       <div id="nextstep"></div>
     </div>
   </div>
-  <p class="src" style="margin-top:30px">Présid'27 · appli d'info indépendante et non partisane. <span class="updl">Données à jour …</span>, chaque info renvoie à sa source. Classement gauche-droite selon la grille officielle des nuances politiques du ministère de l'Intérieur. <a href="#faq">Questions fréquentes</a> · <a href="#methode">Notre méthode</a> · <a href="https://tally.so/r/8NKV75?page=/" target="_blank" rel="noopener">Signaler un problème</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
+  <p class="src" style="margin-top:30px">Présid'27 · appli d'info indépendante et non partisane. <span class="updl">Données à jour …</span>, chaque info renvoie à sa source. Classement gauche-droite selon la grille officielle des nuances politiques du ministère de l'Intérieur. <a href="#faq">Questions fréquentes</a> · <a href="/candidats/">Tous les candidats</a> · <a href="#methode">Notre méthode</a> · <a href="https://tally.so/r/8NKV75?page=/" target="_blank" rel="noopener">Signaler un problème</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
 </section>
 
 <!-- ===================== CANDIDATS ===================== -->
@@ -300,7 +300,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
   <div class="chips" id="blocs" role="group" aria-label="Filtrer par famille politique"></div>
   <div class="grid" id="cards" style="margin-top:12px"></div>
   <div id="cards2"></div>
-  <p class="src" style="margin-top:18px">Une quarantaine de personnes ont annoncé leur candidature ; seules celles qui réuniront 500 parrainages figureront sur le bulletin. Liste complète : <a href="https://poligraph.fr/elections/presidentielle-2027/candidats">Poligraph</a>, <a href="https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932">LCP</a>.</p>
+  <p class="src" style="margin-top:18px">Une quarantaine de personnes ont annoncé leur candidature ; seules celles qui réuniront 500 parrainages figureront sur le bulletin. Liste complète : <a href="https://poligraph.fr/elections/presidentielle-2027/candidats">Poligraph</a>, <a href="https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932">LCP</a>. Une page par candidat : <a href="/candidats/">la liste des candidats</a>.</p>
 </section>
 
 <!-- ===================== POSITIONS ===================== -->
@@ -445,7 +445,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
       <h3>Ton classement</h3>
       <p class="src">Il se remplit au fil de tes réponses.</p>
       <div id="rows"></div>
-      <div class="acts"><button class="btn" id="share" disabled>Partager mon résultat</button><button class="btn ghost" id="reset">Recommencer</button></div>
+      <div class="acts"><button class="btn" id="share" disabled>Partager en story</button><button class="btn ghost" id="reset">Recommencer</button></div>
       <p class="warn">Outil ludique et indicatif : il couvre les <span class="mainn">8</span> principaux candidats et 50 sujets. Un candidat n'est comparé que sur les sujets où il a pris position publiquement, et il faut au moins 5 sujets en commun pour être classé, par ordre de pourcentage d'accord. Rien ne remplace la lecture des programmes. Aucune réponse ne quitte ton appareil.</p>
     </div>
   </div>
@@ -1142,6 +1142,30 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 .why2 summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--blue2);border-bottom:2px solid var(--blue2);transform:rotate(45deg);margin-top:-4px;transition:transform .35s var(--spring)}
 .why2[open] summary::after{transform:rotate(-135deg);margin-top:4px}
 .why2>p{margin:0;padding:0 20px 18px;line-height:1.6}
+/* Dates clés (.ics), résultats, équilibre et journal (déc. 2026) */
+.calbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:4px}
+.calbtn svg{width:20px;height:20px;flex:none}
+.drawer .calbtn{margin-top:18px}
+.vlinks{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:700px){.vlinks{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.vlinks .t-res .tsub{display:block;font-size:13px;color:var(--mute);margin-top:4px;font-weight:500}
+.art>#resout{margin-top:22px}
+.rescard .resw{font-size:17px;line-height:1.5;color:var(--mute);margin:0}.rescard .resw b{color:var(--ink)}
+.resmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.resl{list-style:none;padding:0;margin:14px 0 6px}
+.resl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:12px;row-gap:8px;padding:12px 0;border-top:1px solid var(--edge)}
+.resl li:first-child{border-top:0}
+.resl .rn b{display:block}.resl .rn small{display:block;color:var(--mute);font-size:13px}
+.resl .rq{display:inline-block;white-space:nowrap;margin-top:6px;padding:3px 10px;line-height:1.3;border-radius:999px;background:var(--grad);color:#fff;font-style:normal;font-size:12px;font-weight:700}
+.resl .rsv{font-size:22px;font-variant-numeric:tabular-nums}
+.resl .rb{grid-column:1/-1;display:block;height:8px;border-radius:9px;background:var(--soft);overflow:hidden}.resl .rb i{display:block;height:100%;border-radius:9px}
+.resban{display:flex;align-items:center;gap:12px;margin:0 0 var(--gap);padding:16px 20px;border-radius:22px;background:var(--grad);color:#fff;text-decoration:none;font-size:18px}
+.resban b{flex:1}.resban .tag{background:rgba(255,255,255,.2);color:#fff}
+.neul{list-style:none;padding:0;margin:12px 0}
+.neul li{display:grid;grid-template-columns:120px minmax(0,1fr) 36px;align-items:center;gap:12px;padding:6px 0;font-size:15px}
+.neul li>i{display:block;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.neul li>i>i{display:block;height:100%;border-radius:9px}
+.neul li b{text-align:right;font-variant-numeric:tabular-nums}
+.corl{padding-left:18px}.corl time{font-weight:700}
 @media(max-width:600px){.cnav{display:none}}
 .flip:not(.flipped)>.fc-b{visibility:hidden;transition:transform .7s var(--spring),visibility 0s .3s}
 .flip.flipped>.fc-b{visibility:visible;transition:transform .7s var(--spring),visibility 0s}
@@ -1261,6 +1285,12 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
   <li>Ces mises à jour sont préparées avec l'aide d'une intelligence artificielle, qui suit ces règles : sources reconnues, neutralité, rien d'inventé. Le site est testé avant chaque publication.</li>
   <li>Une erreur reste possible : si tu en vois une, signale-la.</li></ul></div>
 
+  <div class="mcard"><h2>L'équilibre des actus</h2>
+  <div id="neutre"></div></div>
+
+  <div class="mcard"><h2>Journal des corrections</h2>
+  <div id="corrlog"></div></div>
+
   <div class="mcard hl"><h2>Une erreur, une source pas fiable ?</h2>
   <p>Remplis le <a href="https://tally.so/r/8NKV75?page=/methode" target="_blank" rel="noopener">formulaire « Signaler un problème »</a> : ça prend une minute, sans compte. Toute erreur vérifiée est corrigée.</p></div>
   <p class="src"><button class="lnk" data-privacy>Confidentialité et mentions légales</button></p>
@@ -1268,6 +1298,15 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 </section>
 
 <!-- ===================== FAQ (#faq) : questions et réponses dans la constante FAQ ===================== -->
+<section class="view" id="v-resultats" aria-label="Résultats">
+<article class="art meth">
+  <a class="back" href="#voter">← Retour</a>
+  <h1>Résultats de la présidentielle 2027</h1>
+  <p class="body">Les résultats du 1er tour (dimanche 18 avril 2027) et du 2nd tour (dimanche 2 mai 2027), à partir de 20 h le soir du vote : d'abord les estimations des instituts, puis les résultats officiels du ministère de l'Intérieur. Avant 20 h, la loi interdit de publier le moindre résultat ou estimation.</p>
+  <div id="resout"></div>
+  <p class="src"><button class="lnk" data-privacy>Confidentialité et mentions légales</button></p>
+</article>
+</section>
 <section class="view" id="v-faq" aria-label="Questions fréquentes">
 <article class="art meth faq">
   <a class="back" href="#voter">← Retour</a>
@@ -1300,6 +1339,7 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
     <button class="tile tdrw t-dico" type="button" data-open="dlg-dico" aria-haspopup="dialog"><span><b>Le dico de la campagne</b><span class="tsub">Les mots que tu vas entendre partout d'ici avril.</span></span><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <a class="tile tdrw t-faq" href="#faq"><b>Questions fréquentes</b><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="tile tdrw t-meth" href="#methode"><b>Notre méthode</b><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="tile tdrw t-res" href="#resultats"><span><b>Résultats</b><span class="tsub">Dès 20 h le soir du vote</span></span><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
      </div>
     </div>
     <div class="tile t-agenda"><h2>Agenda</h2>
@@ -1307,7 +1347,7 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
       <ul class="tl" id="agenda"></ul>
     </div>
   </div>
-  <p class="src" style="margin-top:24px">Présid'27 ne collecte aucune donnée personnelle : juste un comptage anonyme des visites, sans cookie. <a href="#faq">Questions fréquentes</a> · <a href="#methode">Notre méthode</a> · <a href="https://tally.so/r/8NKV75?page=/" target="_blank" rel="noopener">Signaler un problème</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
+  <p class="src" style="margin-top:24px">Présid'27 ne collecte aucune donnée personnelle : juste un comptage anonyme des visites, sans cookie. <a href="#faq">Questions fréquentes</a> · <a href="/candidats/">Tous les candidats</a> · <a href="#methode">Notre méthode</a> · <a href="https://tally.so/r/8NKV75?page=/" target="_blank" rel="noopener">Signaler un problème</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
   <dialog class="drawer" id="dlg-dico" aria-labelledby="dlg-dico-t"><div class="dh"><h2 id="dlg-dico-t">Le dico de la campagne</h2><button class="dx" type="button" data-close aria-label="Fermer">×</button></div><div class="db"><div class="gloss" id="gloss"></div></div></dialog>
 </section>
 
@@ -1584,6 +1624,14 @@ const AGG_C = ['lepen','melenchon','lisnard']; /* candidats des 3 colonnes chiff
 /* Seconds tours : [candidat A, % A, candidat B, % B, clé POLLS de l'enquête]. Mettre le même candidat à gauche pour comparer facilement. */
 const DUELS = [['lepen',69,'melenchon',31,'harris'],['lepen',50,'lisnard',50,'harris'],['lepen',64,'melenchon',36,'odoxa'],['lepen',47,'lisnard',53,'odoxa'],['lepen',53.5,'philippe',46.5,'odoxa'],['lepen',54,'glucksmann',46,'odoxa']];
 const MOOD = [['76 %','jugent la santé déterminante pour leur vote'],['71 %','citent le pouvoir d\'achat comme enjeu déterminant'],['82 %','trouvent la situation de la dette et du déficit mauvaise'],['65 %','des 18-24 ans sont certains d\'aller voter, +22 points par rapport à fin 2021'],['77 %','des Français s\'intéressent à la présidentielle'],['63 %','préfèrent un dirigeant prêt au compromis'],['70 %','trouvent qu\'il y a trop d\'idées et de comportements radicaux'],['76 %','s\'attendent à une dégradation du pays dans les mois à venir']];
+/* SOIRÉES ÉLECTORALES : à remplir seulement à partir de 20 h le soir du vote (l'appli n'affiche de toute façon rien avant 20 h).
+   t1 = 1er tour (18 avril 2027), t2 = 2nd tour (2 mai 2027). Pour chaque tour : type 'estimation' (institut, dès 20 h), 'partiel' ou 'officiel'
+   (ministère de l'Intérieur) ; h = heure de la dernière mise à jour 'AAAA-MM-JJTHH:MM' (Paris) ; src = [nom, adresse] ; part = participation en %
+   (facultatif) ; r = [[id du candidat, % des suffrages exprimés], …] ; q = ids qualifiés pour le 2nd tour (1er tour) ; elu = id de l'élu (2nd tour). */
+const RESULTS = {t1:null, t2:null};
+/* Journal des corrections (page Notre méthode) : ['AAAA-MM-JJ', 'ce qui était faux et ce qui a été corrigé', lien facultatif ('#actu-<id>', '#candidat-<id>'…)].
+   Le plus récent en premier. On y note chaque erreur factuelle corrigée dans un contenu déjà publié (pas les fautes de frappe). */
+const CORRECTIONS = [];
 const AGENDA = [
  ['2026-12-07','7 déc.','Lecornu annonce 2 Md€ pour les lycéens et étudiants (bourses, places, Parcoursup)','Jeunesse'],
  ['2026-12-09','9 déc.','Vote du Sénat sur le budget 2027, qui doit intégrer les mesures pour la jeunesse','Parlement'],
@@ -1975,21 +2023,34 @@ const scores=()=>rawSc().filter(r=>r.n>=MINQ).sort((a,b)=>b.pc-a.pc||b.n-a.n);
 $('#share').onclick=async()=>{
   const top=scores().slice(0,3); if(!top.length)return;
   try{await document.fonts.ready}catch(e){}
+  /* Image de story 1080 × 1920, aux couleurs de l'appli (V5) */
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-  x.fillStyle='#2b35ff';x.fillRect(0,0,W,H);
-  x.fillStyle='#e0213f';x.beginPath();x.arc(W+40,-40,300,0,Math.PI*2);x.fill();
-  x.fillStyle='#fff';x.font='700 44px Inter, sans-serif';x.fillText("Présid'27 · Présidentielle 2027",80,150);
-  x.font='900 112px Archivo, Inter, sans-serif';x.fillText('Mon Match',80,330);
-  x.font='500 46px Inter, sans-serif';x.globalAlpha=.85;x.fillText('Les candidats les plus proches',80,420);x.fillText('de mes idées :',80,480);x.globalAlpha=1;
-  top.forEach((r,i)=>{const c=by(r.id),y=640+i*300;
-    x.fillStyle='rgba(255,255,255,.12)';x.beginPath();x.roundRect(60,y-90,W-120,250,40);x.fill();
-    x.fillStyle='#fff';{const t=(i+1)+'. '+c.n;let fs=72;do{x.font=`900 ${fs}px Archivo, Inter, sans-serif`;fs-=2}while(x.measureText(t).width>W-220&&fs>36);x.fillText(t,110,y);}
-    x.font='600 38px Inter, sans-serif';x.globalAlpha=.8;x.fillText(c.p,110,y+56);x.globalAlpha=1;
-    x.fillStyle='rgba(255,255,255,.25)';x.beginPath();x.roundRect(110,y+92,W-480,26,13);x.fill();
-    x.fillStyle='#fff';x.beginPath();x.roundRect(110,y+92,Math.max(26,(W-480)*r.v),26,13);x.fill();
-    x.font='900 64px Archivo, Inter, sans-serif';x.textAlign='right';x.fillText(Math.round(r.v*100)+' %',W-110,y+122);x.textAlign='left';});
-  x.fillStyle='#fff';x.font='600 40px Inter, sans-serif';x.fillText('Fais le tien sur Présid\'27',80,1620);
-  x.font='500 34px Inter, sans-serif';x.globalAlpha=.8;x.fillText('Quiz ludique et non partisan, d\'après les programmes.',80,1680);x.fillText('presid27.fr',80,1736);x.globalAlpha=1;
+  const logo=await new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src='icon-192.png'});
+  x.fillStyle='#07081a';x.fillRect(0,0,W,H);
+  const glow=(cx,cy,r,c)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(7,8,26,0)');x.fillStyle=g;x.fillRect(0,0,W,H)};
+  glow(120,260,820,'rgba(85,68,242,.55)');glow(1020,1780,860,'rgba(212,25,95,.38)');glow(980,520,520,'rgba(138,60,224,.35)');
+  const grad=(x0,y0,x1,y1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#5141f0');g.addColorStop(1,'#8a3ce0');return g};
+  if(logo){x.save();x.beginPath();x.roundRect(80,110,84,84,24);x.clip();x.drawImage(logo,80,110,84,84);x.restore()}
+  x.fillStyle='#fff';x.font='800 46px Inter, sans-serif';x.fillText("Présid'27",186,168);
+  x.font='600 30px Inter, sans-serif';x.fillStyle='#a9adcf';x.textAlign='right';x.fillText('Présidentielle 2027',W-80,166);x.textAlign='left';
+  x.fillStyle=grad(80,300,330,300);x.beginPath();x.roundRect(80,290,250,62,31);x.fill();
+  x.fillStyle='#fff';x.font='800 30px Inter, sans-serif';x.fillText('MON MATCH',112,332);
+  x.font='800 96px Inter, sans-serif';x.fillText('Les candidats',80,480);x.fillText('les plus proches',80,584);
+  x.fillStyle='#a9adcf';x.font='500 40px Inter, sans-serif';x.fillText('de mes idées, sur '+ans.filter(Boolean).length+' réponses :',80,654);
+  top.forEach((r,i)=>{const c=by(r.id),y=730+i*270,cc=col(c);
+    x.fillStyle='rgba(255,255,255,.06)';x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2;x.beginPath();x.roundRect(60,y,W-120,240,44);x.fill();x.stroke();
+    x.fillStyle=cc;x.beginPath();x.roundRect(100,y+40,112,112,34);x.fill();
+    x.fillStyle='#fff';x.font='800 44px Inter, sans-serif';x.textAlign='center';x.fillText(ini(c.n),156,y+113);
+    x.fillStyle=grad(186,y+22,236,y+72);x.beginPath();x.arc(206,y+44,26,0,Math.PI*2);x.fill();x.fillStyle='#fff';x.font='800 28px Inter, sans-serif';x.fillText(String(i+1),206,y+54);x.textAlign='left';
+    {let fs=58;do{x.font=`800 ${fs}px Inter, sans-serif`;fs-=2}while(x.measureText(c.n).width>W-560&&fs>34);x.fillText(c.n,250,y+92)}
+    x.fillStyle='#a9adcf';{let fs=32;do{x.font=`500 ${fs}px Inter, sans-serif`;fs-=2}while(x.measureText(c.p).width>W-560&&fs>22);x.fillText(c.p,250,y+140)}
+    x.fillStyle='rgba(255,255,255,.1)';x.beginPath();x.roundRect(100,y+182,W-200,20,10);x.fill();
+    x.fillStyle=cc;x.beginPath();x.roundRect(100,y+182,Math.max(20,(W-200)*r.pc/100),20,10);x.fill();
+    x.fillStyle='#fff';x.font='800 76px Inter, sans-serif';x.textAlign='right';x.fillText(r.pc+' %',W-100,y+120);x.textAlign='left'});
+    x.fillStyle='#fff';x.font='700 44px Inter, sans-serif';x.fillText('Et toi ? Fais ton Match sur',80,1630);
+  x.fillStyle=grad(80,1670,560,1770);x.beginPath();x.roundRect(80,1668,440,96,48);x.fill();
+  x.fillStyle='#fff';x.font='800 52px Inter, sans-serif';x.fillText('presid27.fr',118,1734);
+  x.fillStyle='#a9adcf';x.font='500 28px Inter, sans-serif';x.fillText('Outil ludique et indicatif, pas une consigne de vote.',80,1830);
   const url=cv.toDataURL('image/png');
   const txt="Mon Match Présid'27 : "+top.map((r,i)=>(i+1)+'. '+by(r.id).n+' ('+Math.round(r.v*100)+' %)').join(', ')+'. Et toi ?';
   $('#sheet').innerHTML=`<button class="x" id="mx" aria-label="Fermer">×</button><h2 id="mtitle">Ton résultat à partager</h2><p class="src">Sur téléphone : appui long sur l'image pour l'enregistrer, puis poste-la en story.</p><img src="${url}" alt="Mon Match : ${top.map(r=>by(r.id).n).join(', ')}" style="width:100%;max-width:340px;display:block;margin:14px auto;border-radius:18px"><div class="acts"><button class="btn" id="sh1">Partager</button>${window.self===window.top?`<a class="btn ghost" id="sh2" href="${url}" download="mon-match-presid27.png" style="text-decoration:none;display:inline-flex;align-items:center">Télécharger</a>`:''}<button class="btn ghost" id="sh3">Copier le texte</button></div>`;
@@ -2182,18 +2243,18 @@ const route=()=>{
   const mob=MOB();
   if(h.startsWith('actu-')){aid=decodeURIComponent(h.slice(5));h='actus';if(!mob)renderArt(aid)}
   const asheet=!!aid&&mob;
-  const meth=h==='methode',faq=h==='faq';if(meth||faq)h='voter';
+  const meth=h==='methode',faq=h==='faq',rsl=h==='resultats';if(meth||faq||rsl)h='voter';
   if(SUBS.includes(h)){setSub(h);h='positions'}
   if(!VIEWS.includes(h))h='brief';
-  let vis=aid&&!mob?'article':meth?'methode':faq?'faq':h;
-  const ALLV=[...VIEWS,'article','methode','faq'],wasModal=$('#modal').classList.contains('on')||$('#amodal').classList.contains('on');
-  if(cid||asheet){const cur=ALLV.find(v=>$('#v-'+v).classList.contains('on'));if(cur){vis=cur;h=cur==='article'?'actus':(cur==='methode'||cur==='faq')?'voter':cur}}
+  let vis=aid&&!mob?'article':meth?'methode':faq?'faq':rsl?'resultats':h;
+  const ALLV=[...VIEWS,'article','methode','faq','resultats'],wasModal=$('#modal').classList.contains('on')||$('#amodal').classList.contains('on');
+  if(cid||asheet){const cur=ALLV.find(v=>$('#v-'+v).classList.contains('on'));if(cur){vis=cur;h=cur==='article'?'actus':(cur==='methode'||cur==='faq'||cur==='resultats')?'voter':cur}}
   else baseHash=location.hash||'#brief';
   const prevI=ALLV.findIndex(v=>$('#v-'+v).classList.contains('on')),newI=ALLV.indexOf(vis);
   document.documentElement.dataset.dir=prevI<0||prevI===newI?'':(newI>prevI?'r':'l');
   ALLV.forEach(v=>$('#v-'+v).classList.toggle('on',v===vis));
   const navH={positions:'candidats',sondages:'actus'}[h]||h;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navH)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('#ptitle').textContent=TITLES[h]; document.title=aid&&NB[aid]?NB[aid].h+" · Présid'27":meth?"Notre méthode · Présid'27":faq?"Questions fréquentes sur la présidentielle 2027 · Présid'27":vis==='brief'?HOME_TITLE:TITLES[h]+" · Présid'27";
+  $('#ptitle').textContent=TITLES[h]; document.title=aid&&NB[aid]?NB[aid].h+" · Présid'27":meth?"Notre méthode · Présid'27":faq?"Questions fréquentes sur la présidentielle 2027 · Présid'27":rsl?"Résultats de la présidentielle 2027 · Présid'27":vis==='brief'?HOME_TITLE:TITLES[h]+" · Présid'27";
   movePill(); countUp($('#v-'+vis));
   if(cid)openC(cid);else $('#modal').classList.remove('on');
   if(asheet)openA(aid);else $('#amodal').classList.remove('on');
@@ -2252,6 +2313,35 @@ let sx=null,sy=0;
 const hScroll=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX))return true}return false};
 document.addEventListener('touchstart',e=>{if($('#modal').classList.contains('on')||$('#amodal').classList.contains('on')||$('#sv').classList.contains('on')||e.target.closest('.chips,.deck,.scroll,table,input,select,textarea,.tabbar,#hemi,.flash,.t-tldr,#une,#nextstep,.hflt,.seg,.rsw,.live,dialog')||hScroll(e.target)){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.6)return;if($('#v-article').classList.contains('on')){if(dx>0)location.hash='actus';return}if($('#v-methode').classList.contains('on')){if(dx>0)location.hash='voter';return}const cur=VIEWS.findIndex(v=>$('#v-'+v).classList.contains('on'));const nx=cur+(dx<0?1:-1);if(nx>=0&&nx<VIEWS.length)location.hash=VIEWS[nx]},{passive:true});
+/* ===== Dates clés dans l'agenda du téléphone (.ics fabriqué sur place, rien n'est envoyé) ===== */
+const ICS_EV=[['20270312',"Dernier jour pour s'inscrire sur les listes électorales","En ligne sur service-public.fr, en mairie ou par courrier. Vérifie ton inscription : service-public.fr (Interroger sa situation électorale).",'-P7D'],
+  ['20270418',"Présidentielle : 1er tour","Pense à ta pièce d'identité. Absent ? Fais une procuration sur maprocuration.gouv.fr.",'-P1D'],
+  ['20270502',"Présidentielle : 2nd tour","Pense à ta pièce d'identité. Absent ? Fais une procuration sur maprocuration.gouv.fr.",'-P1D']];
+const icsDL=()=>{const e=t=>t.replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m),nx=d=>{const x=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6)+1));return x.toISOString().slice(0,10).replace(/-/g,'')},st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0',"PRODID:-//Présid'27//Présidentielle 2027//FR",'CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    ...ICS_EV.flatMap(([d,t,desc,al],i)=>['BEGIN:VEVENT',`UID:presid27-${d}-${i}@presid27.fr`,'DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+nx(d),'SUMMARY:'+e(t),'DESCRIPTION:'+e(desc+" Présid'27 : presid27.fr"),'URL:https://presid27.fr/#voter','TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(t),'TRIGGER:'+al,'END:VALARM','END:VEVENT']),'END:VCALENDAR'];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));a.download='presidentielle-2027.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Ouvre le fichier pour ajouter les 3 dates à ton agenda')};
+const calBtn=()=>{const b=document.createElement('button');b.type='button';b.className='btn ghost calbtn';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Ajouter les dates clés à mon agenda';b.onclick=icsDL;return b};
+{const h=document.querySelector('.bv .howto');if(h)h.after(calBtn())}
+/* ===== Soirées électorales : page #resultats (rien n'est affiché avant 20 h, heure de Paris) ===== */
+const RES_T=[['t1','1er tour','dimanche 18 avril 2027',Date.UTC(2027,3,18,18)],['t2','2nd tour','dimanche 2 mai 2027',Date.UTC(2027,4,2,18)]];
+const resShown=k=>{const t=RES_T.find(x=>x[0]===k),R=RESULTS[k];return !!(R&&R.r&&R.r.length&&Date.now()>=t[3])};
+{const out=$('#resout');if(out){const TY={estimation:'Estimation',partiel:'Résultats partiels',officiel:'Résultats officiels'};
+  out.innerHTML=RES_T.map(([k,l,d])=>{const R=RESULTS[k];if(!resShown(k))return `<div class="mcard rescard"><h2>${l}</h2><p class="resw"><b>${d.charAt(0).toUpperCase()+d.slice(1)}</b><br>Premiers résultats ici à partir de 20 h.</p></div>`;
+    const hh=R.h?(([H,M])=>`${+H} h${M!=='00'?' '+M:''}`)(R.h.slice(11,16).split(':')):'',rows=[...R.r].sort((a,b)=>b[1]-a[1]);
+    return `<div class="mcard rescard"><h2>${l}</h2><p class="resmeta"><span class="tag">${TY[R.type]||'Résultats'}</span> ${hh?'à '+hh+' · ':''}${R.src?`<a href="${R.src[1]}" target="_blank" rel="noopener">${R.src[0]}</a>`:''}${R.part?` · participation : <b>${pct(R.part)} %</b>`:''}</p>
+      <ol class="resl">${rows.map(([id,v])=>{const c=by(id);if(!c)return '';const q=(R.q||[]).includes(id),e=R.elu===id;return `<li>${av(c)}<span class="rn"><b>${c.n}</b><small>${c.p}</small>${q?'<em class="rq">Qualifié'+(/e$/.test(c.st.split(' ')[0])?'e':'')+' pour le 2nd tour</em>':''}${e?'<em class="rq">Élu'+(/e$/.test(c.st.split(' ')[0])?'e':'')+'</em>':''}</span><b class="rsv">${pct(v)} %</b><i class="rb"><i style="width:${Math.min(100,v*2)}%;background:${col(c)}"></i></i></li>`}).join('')}</ol>
+      <p class="src">En % des suffrages exprimés.${R.type!=='officiel'?' Une estimation peut encore bouger dans la soirée.':''}</p></div>`}).join('');}
+ const shown=RES_T.filter(([k])=>resShown(k));if(shown.length){const [k,l]=shown[shown.length-1],b=document.createElement('a');b.className='resban';b.href='#resultats';b.innerHTML=`<span class="tag">En direct</span><b>Résultats du ${l}</b><span aria-hidden="true">→</span>`;const bh=document.querySelector('#v-brief .bh');if(bh)bh.before(b)}}
+/* ===== Notre méthode : équilibre des actus (calculé sur les actus publiées) et journal des corrections ===== */
+{const el=$('#neutre');if(el){const since=today-30*864e5,L=NEWS.filter(n=>ld(n.d)>=since),snm=c=>c.sn||c.n.split(' ').pop(),
+   rx=Object.fromEntries(C.map(c=>[c.id,new RegExp('(?<![\\p{L}])'+snm(c).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','u')])),
+   cnt=Object.fromEntries(Object.keys(BLOCS).map(b=>[b,L.filter(n=>{const t=n.h+' '+n.t+' '+(n.w||'');return C.some(c=>c.b===b&&rx[c.id].test(t))}).length])),mx=Math.max(1,...Object.values(cnt));
+  el.innerHTML=`<p>Sur les <b>${L.length} actus</b> des 30 derniers jours, combien citent au moins un candidat de chaque famille (une actu peut en citer plusieurs) :</p>
+   <ul class="neul">${Object.entries(BLOCS).filter(([b])=>b!=='x'||cnt.x).map(([b,[l,c]])=>`<li><span>${l}</span><i><i style="width:${cnt[b]/mx*100}%;background:${c}"></i></i><b>${cnt[b]}</b></li>`).join('')}</ul>
+   <p class="src">Calculé automatiquement à partir des actus publiées. C'est un indicateur de présence, pas de ton : l'actualité n'est pas toujours égale entre les camps, mais on cherche chaque jour l'actu de chacun séparément, et on vérifie cet équilibre chaque semaine.</p>`}}
+{const el=$('#corrlog');if(el)el.innerHTML=CORRECTIONS.length?`<ul class="corl">${CORRECTIONS.map(([d,t,u])=>`<li><time datetime="${d}">${ld(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</time> ${t}${u?` <a href="${u}">Voir</a>`:''}</li>`).join('')}</ul>`:`<p>Aucune correction à signaler depuis l'ouverture de ce journal, le 10 décembre 2026.</p>`;
+ if(el)el.insertAdjacentHTML('beforeend','<p class="src">Chaque erreur factuelle corrigée dans un contenu déjà publié est notée ici, avec sa date. Les fautes de frappe ne sont pas listées.</p>')}
 /* ===================== V5 « APPLI » : bouton (i) + tiroirs, widgets, filtres, parcours, recherche ===================== */
 {
 let IN=0;
@@ -2265,7 +2355,7 @@ document.querySelectorAll('.art.meth>h1').forEach(h=>{const n=h.nextElementSibli
 /* 2. Fiches techniques : la ligne légale courte reste visible, la fiche complète passe dans un tiroir */
 document.querySelectorAll('main .pmbox').forEach(pb=>{if(pb.closest('dialog'))return;const m=pb.previousElementSibling;if(m&&m.classList.contains('pmini'))info(m,[pb],'Fiche technique')});
 /* 3. Brief : pilule du compte à rebours */
-{const k=document.querySelector('.t-count');if(k){const sm=k.querySelector(':scope>small:not(.tk)');info(k,[sm,k.querySelector(':scope>p'),k.querySelector(':scope>.tk')],sm?sm.textContent.trim():'Compte à rebours')}}
+{const k=document.querySelector('.t-count');if(k){const sm=k.querySelector(':scope>small:not(.tk)');const ib=info(k,[sm,k.querySelector(':scope>p'),k.querySelector(':scope>.tk')],sm?sm.textContent.trim():'Compte à rebours');const d=ib&&document.getElementById(ib.dataset.open);if(d)d.querySelector('.db').appendChild(calBtn())}}
 /* 4. Brief : « Qui mène » épuré, filtres en pilules, explications dans (i) Infos */
 {const hm=document.querySelector('.t-hemi');if(hm&&$('#hemi')){const h3=hm.querySelector('h3'),row=hrow(h3);
   info(row,[hm.querySelector(':scope>.src'),hm.querySelector(':scope>.leg'),$('#hemiout'),$('#hemimeta'),hm.querySelector(':scope>a[href="#echiquier"]')],h3.textContent.trim(),'Infos');

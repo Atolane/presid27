@@ -63,6 +63,9 @@ Tous les textes respectent le contraste WCAG AA (4,5:1, ou 3:1 pour les gros tit
 - `outils/contraste.py` : contraste des textes sur toutes les rubriques, en clair et en sombre (attendu : « 0 issues »).
 - `outils/affichage.py` : affichage de 320 à 1920 px (débordements, textes coupés, petits boutons).
 - Les deux s'utilisent avec un serveur local lancé dans le dossier du dépôt : `python3 -m http.server 8765`. La vérification du dimanche les lance ; corriger dans `index.html` ce qu'ils signalent.
+- `node outils/pages.js` : fabrique les pages fixes des candidats (`candidats/index.html` et `candidats/<id>/index.html`) et `sitemap.xml` à partir du bloc DONNÉES. **À lancer après chaque mise à jour des données, juste avant le commit**, et commiter ce qu'il produit. Ne jamais modifier ces pages à la main (elles sont effacées et refaites à chaque fois).
+- `node outils/neutralite.js` (ou `node outils/neutralite.js 14` pour 14 jours) : combien d'actus, d'écrans de story et de titres du bandeau citent chaque candidat et chaque famille sur 30 jours. Indicateur de présence, pas de ton. La vérification du dimanche le lance et commente le résultat.
+- `outils/donnees.js` : lit le bloc DONNÉES d'index.html pour les deux outils ci-dessus (pas besoin de navigateur).
 
 ## Règles légales sur les sondages (à respecter à chaque mise à jour)
 
@@ -89,8 +92,16 @@ Ne jamais charger une police depuis Google Fonts ou un autre site : ça envoie l
 ## Moteurs de recherche
 
 - Titre de la page d'accueil (onglet et Google) : « Présidentielle 2027 : candidats, sondages, programmes | Présid'27 », description de 149 caractères (« La présidentielle 2027 expliquée simplement, en 30 secondes… ») ; garder la page d'accueil avec ce titre (`HOME_TITLE`), les autres rubriques ont leur propre titre.
-- `robots.txt` autorise l'indexation et indique `sitemap.xml`, qui liste l'unique page (https://presid27.fr/). Les rubriques (#candidats, #sondages…) ne sont pas des pages séparées pour les moteurs. Ne pas supprimer ces deux fichiers.
+- `robots.txt` autorise l'indexation et indique `sitemap.xml`. Les rubriques (#candidats, #sondages…) ne sont pas des pages séparées pour les moteurs : c'est pourquoi chaque candidat a aussi une **page fixe** (https://presid27.fr/candidats/<id>/, plus la liste https://presid27.fr/candidats/), avec son titre et sa description pour Google, fabriquée par `node outils/pages.js` (voir Outils), qui refait aussi `sitemap.xml`. Ces pages reprennent la fiche (statut, bio, classement, propositions, programme, sources) mais **jamais de chiffre de sondage** : les phrases qui en parlent sont retirées, pour rester conforme la veille et le jour du vote ; elles renvoient vers l'appli. Elles ont la même mesure d'audience GoatCounter que l'appli. Ne pas supprimer `robots.txt` ni `sitemap.xml`.
 - Le site est déclaré dans Google Search Console et Bing Webmaster Tools par l'éditeur (vérification par un enregistrement TXT dans les DNS chez IONOS, à ne pas supprimer).
+
+## Partager, agenda, soirées électorales, équilibre, corrections
+
+- **Story du Match** : le bouton « Partager en story » fabrique sur le téléphone une image 1080 × 1920 aux couleurs de l'appli (3 candidats les plus proches, %, « pas une consigne de vote »), à partager ou enregistrer. Rien n'est envoyé.
+- **Dates clés dans l'agenda** : bouton « Ajouter les dates clés à mon agenda » (Voter, sous Voter 101, et tiroir du compte à rebours). Il fabrique un fichier `.ics` avec 3 dates : fin des inscriptions (12 mars 2027, rappel 7 jours avant), 1er tour (18 avril) et 2nd tour (2 mai), rappel la veille. Dates dans `ICS_EV` : à corriger si une date officielle change.
+- **Soirées électorales** : page `#resultats` (raccourci « Résultats » dans Voter), remplie par la constante `RESULTS` du bloc DONNÉES (format expliqué au-dessus). L'appli n'affiche rien avant 20 h (heure de Paris) le soir du vote, même si `RESULTS` est rempli. Dès qu'un tour a des résultats, un bandeau « En direct · Résultats du … tour » apparaît en haut du Brief. Sources : estimations des instituts à 20 h (avec leur nom), puis résultats du ministère de l'Intérieur.
+- **Équilibre des actus** (Notre méthode) : calculé dans le navigateur à partir de `NEWS` : sur 30 jours, nombre d'actus qui citent au moins un candidat de chaque famille. Même logique que `outils/neutralite.js`.
+- **Journal des corrections** (Notre méthode) : constante `CORRECTIONS` du bloc DONNÉES. Chaque erreur factuelle corrigée dans un contenu déjà publié y est notée (date, ce qui a été corrigé, lien facultatif), la plus récente en premier.
 
 ## Installer l'appli sur son téléphone
 
