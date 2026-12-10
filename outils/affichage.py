@@ -21,6 +21,7 @@ async def main():
         for w,h in W:
           for theme in ['light','dark']:
             ctx=await b.new_context(viewport={'width':w,'height':h},color_scheme=theme,has_touch=w<900,is_mobile=w<900)
+            await ctx.add_init_script("try{if(!localStorage.getItem('p27mode'))localStorage.setItem('p27mode','\"auto\"')}catch(e){}")  # le site est sombre par défaut : on teste le thème qui suit l'appareil
             pg=await ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:80]))
             await pg.goto('http://localhost:8765/index.html');await pg.wait_for_timeout(500)
             aid=await pg.evaluate("(document.querySelector('a[href^=\"#actu-\"]')||{}).getAttribute?.('href').slice(6)")

@@ -47,6 +47,7 @@ async def main():
         for scheme in ['light','dark']:
             for w,h in [(390,844),(1280,900)]:
                 ctx=await b.new_context(viewport={'width':w,'height':h},color_scheme=scheme,reduced_motion='reduce')
+                await ctx.add_init_script("try{if(!localStorage.getItem('p27mode'))localStorage.setItem('p27mode','\"auto\"')}catch(e){}")  # le site est sombre par défaut : on teste le thème qui suit l'appareil
                 pg=await ctx.new_page()
                 async def check(label):
                     await pg.wait_for_timeout(500)
@@ -75,6 +76,7 @@ async def main():
                 await pg.wait_for_timeout(800);await check('match-res')
                 await ctx.close()
                 c2=await b.new_context(viewport={'width':w,'height':h},color_scheme=scheme,user_agent='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1')
+                await c2.add_init_script("try{if(!localStorage.getItem('p27mode'))localStorage.setItem('p27mode','\"auto\"')}catch(e){}")  # le site est sombre par défaut : on teste le thème qui suit l'appareil
                 await c2.add_init_script("Object.defineProperty(navigator,'webdriver',{get:()=>false})")
                 pg=await c2.new_page();await pg.goto('http://localhost:8765/index.html#brief');await pg.wait_for_timeout(1200);await check('hello')
                 await c2.close()
