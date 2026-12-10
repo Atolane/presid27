@@ -1166,6 +1166,10 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 .neul li>i{display:block;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.neul li>i>i{display:block;height:100%;border-radius:9px}
 .neul li b{text-align:right;font-variant-numeric:tabular-nums}
 .corl{padding-left:18px}.corl time{font-weight:700}
+/* Titres de page : de l'air entre le titre et ce qui suit */
+main .view>.hrow,main .sec>.hrow,main .bhead>.hrow,main .art>.hrow{margin-bottom:22px}
+main .sub>.hrow{margin-bottom:16px}
+@media(max-width:600px){main .view>.hrow,main .sec>.hrow,main .bhead>.hrow,main .art>.hrow{margin-bottom:18px}}
 @media(max-width:600px){.cnav{display:none}}
 .flip:not(.flipped)>.fc-b{visibility:hidden;transition:transform .7s var(--spring),visibility 0s .3s}
 .flip.flipped>.fc-b{visibility:visible;transition:transform .7s var(--spring),visibility 0s}
@@ -2230,7 +2234,7 @@ const VIEWS=['brief','candidats','positions','match','sondages','actus','voter']
 const SUBS=['echiquier','pourtoi','themes','duel'];
 let sub=store.get('p27sub','echiquier');if(!SUBS.includes(sub))sub='echiquier';
 const setSub=k=>{sub=k;store.set('p27sub',k);document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===k));document.querySelectorAll('.sub').forEach(d=>d.classList.toggle('on',d.dataset.sub===k))};
-$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;setSub(b.dataset.s);history.replaceState(null,'','#'+b.dataset.s);window.scrollTo({top:0})});
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;setSub(b.dataset.s);history.replaceState(null,'','#'+b.dataset.s);window.scrollTo({top:0,behavior:'instant'})});
 setSub(sub);
 {const strip=h=>h.replace(/<[^>]+>/g,'');
  $('#faqlist').innerHTML=FAQ.map(([g,qs])=>`<h2 class="fg">${g}</h2>`+qs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')).join('');
@@ -2260,7 +2264,8 @@ const route=()=>{
   if(asheet)openA(aid);else $('#amodal').classList.remove('on');
   const stay=cid||asheet||(wasModal&&prevI===newI);
   if(h==='brief'&&!stay){hemiAnim=true;drawHemi()}
-  if(!stay)window.scrollTo({top:0});
+  /* Nouvelle page : on repart tout en haut, instantanément (sans le défilement doux) */
+  if(!stay)window.scrollTo({top:0,left:0,behavior:'instant'});
 };
 function movePill(){const a=document.querySelector('#nav a[aria-current=page]'),p=$('#pill');if(!a||a.classList.contains('cta')){p.style.opacity=0;return}p.style.opacity=1;p.style.left=a.offsetLeft+'px';p.style.width=a.offsetWidth+'px';if(SIDE()){p.style.top=a.offsetTop+'px';p.style.height=a.offsetHeight+'px';p.style.bottom='auto'}else{p.style.top=p.style.height=p.style.bottom=''}}
 const SIDE=()=>matchMedia('(min-width:1024px)').matches;
