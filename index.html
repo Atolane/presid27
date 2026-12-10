@@ -1126,6 +1126,20 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 .srch input{width:100%;min-height:50px;padding:12px 18px 12px 46px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:500 16px Inter,sans-serif}
 .srch input:focus{outline:2px solid var(--blue2);outline-offset:2px}
 .faq .srch{margin-top:20px}
+/* Voter V5 : sans trous — Voter 101 en étapes (2 × 2 sur grand écran), les 3 raccourcis, puis l'agenda sur toute la largeur (en 2 colonnes sur ordinateur) */
+.bv{display:flex!important;flex-direction:column;gap:var(--gap)}
+.bv .t-agenda{grid-column:auto;grid-row:auto}
+.vmain{display:flex;flex-direction:column;gap:12px;min-width:0}
+.vmain .t-v101{padding:0 4px 4px}
+.bv .howto{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+.bv .howto .card{grid-column:auto}
+.vlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.vlinks .tdrw{grid-column:auto!important;min-height:96px;padding:18px 20px;align-items:center}
+.vlinks .tdrw b{line-height:1.25}
+.vlinks .t-dico .tsub{display:none}
+@media(min-width:1024px){.t-agenda #agenda{columns:2;column-gap:44px}.t-agenda #agenda li{break-inside:avoid}}
+@media(max-width:700px){.bv .howto{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.step summary{padding:16px 18px;gap:12px}.step .sb{padding:0 18px 18px}.vlinks .tdrw b{text-wrap:balance}.vlinks{gap:8px}.vlinks .tdrw{min-height:92px;padding:14px;flex-direction:column;align-items:flex-start;justify-content:space-between}.vlinks .tdrw b{font-size:14px;line-height:1.25}.vlinks .tdrw>span{display:block;line-height:1.25}}
 .t-une #une>.rv,.t-next #nextstep>.rv,#v-brief .t-tldr>.rv{opacity:1!important;transform:none!important;animation:none!important}
 .t-next #nextstep>*{margin:0!important}
 </style>
@@ -1212,20 +1226,24 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 <section class="view" id="v-voter" aria-label="Voter">
   <div class="bhead"><h2 style="margin-bottom:6px">Voter, mode d'emploi</h2>
   <p class="lede">L'agenda complet, comment voter et les mots de la campagne.</p></div>
-  <div class="bento bv">
-    <div class="tile t-agenda"><h2>Agenda</h2>
-      <p class="lede">Les prochaines échéances qui comptent, de la politique en général jusqu'au second tour.</p>
-      <ul class="tl" id="agenda"></ul>
-    </div>
+   <div class="bento bv">
+    <div class="vmain">
     <div class="t-v101"><h2>Voter 101</h2>
       <p class="lede">Le minimum pour ne pas rater ta première (ou deuxième) présidentielle.</p></div>
     <div class="howto"><div class="card"><h3>S'inscrire sur les listes</h3>À 18 ans tu es en principe inscrit d'office si tu as fait ton recensement. Sinon : en ligne, en mairie ou par courrier, jusqu'au <b>vendredi 12 mars 2027</b> (même date partout depuis juillet 2026). Vérifie ta situation sur <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/N47">service-public.gouv.fr</a>.</div>
         <div class="card"><h3>Absent le jour J ?</h3>Fais une procuration sur <a href="https://www.maprocuration.gouv.fr">maprocuration.gouv.fr</a>, puis valide-la au commissariat ou à la gendarmerie. Le mandataire peut voter dans une autre commune que la tienne.</div>
         <div class="card"><h3>Encore une question ?</h3>Qui peut voter, quoi apporter, 18 ans entre les deux tours, vote blanc, résultats… <a href="#faq">Toutes les réponses dans la FAQ</a>.</div>
         <div class="card"><h3>Les 500 parrainages</h3>Pour être sur le bulletin, chaque candidat doit réunir 500 signatures d'élus d'au moins 30 départements ou collectivités, envoyées au Conseil constitutionnel avant le <b>12 mars 2027 à 18 h</b>.</div></div>
+     <div class="vlinks">
     <button class="tile tdrw t-dico" type="button" data-open="dlg-dico" aria-haspopup="dialog"><span><b>Le dico de la campagne</b><span class="tsub">Les mots que tu vas entendre partout d'ici avril.</span></span><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <a class="tile tdrw t-faq" href="#faq"><b>Questions fréquentes</b><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="tile tdrw t-meth" href="#methode"><b>Notre méthode</b><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+     </div>
+    </div>
+    <div class="tile t-agenda"><h2>Agenda</h2>
+      <p class="lede">Les prochaines échéances qui comptent, de la politique en général jusqu'au second tour.</p>
+      <ul class="tl" id="agenda"></ul>
+    </div>
   </div>
   <p class="src" style="margin-top:24px">Présid'27 ne collecte aucune donnée personnelle : juste un comptage anonyme des visites, sans cookie. <a href="#faq">Questions fréquentes</a> · <a href="#methode">Notre méthode</a> · <a href="https://tally.so/r/8NKV75?page=/" target="_blank" rel="noopener">Signaler un problème</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
   <dialog class="drawer" id="dlg-dico" aria-labelledby="dlg-dico-t"><div class="dh"><h2 id="dlg-dico-t">Le dico de la campagne</h2><button class="dx" type="button" data-close aria-label="Fermer">×</button></div><div class="db"><div class="gloss" id="gloss"></div></div></dialog>
@@ -2151,7 +2169,9 @@ if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.u
 },350)}
 /* Swipe gauche/droite pour changer de rubrique, comme Snapchat */
 let sx=null,sy=0;
-document.addEventListener('touchstart',e=>{if($('#modal').classList.contains('on')||$('#amodal').classList.contains('on')||$('#sv').classList.contains('on')||e.target.closest('.chips,.deck,.scroll,table,input,select,textarea,.tabbar,#hemi,.flash')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+/* Un élément qui défile de côté (carrousel, pilules…) garde le glissé pour lui : pas de changement de rubrique */
+const hScroll=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX))return true}return false};
+document.addEventListener('touchstart',e=>{if($('#modal').classList.contains('on')||$('#amodal').classList.contains('on')||$('#sv').classList.contains('on')||e.target.closest('.chips,.deck,.scroll,table,input,select,textarea,.tabbar,#hemi,.flash,.t-tldr,#une,#nextstep,.hflt,.seg,.rsw,.live,dialog')||hScroll(e.target)){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.6)return;if($('#v-article').classList.contains('on')){if(dx>0)location.hash='actus';return}if($('#v-methode').classList.contains('on')){if(dx>0)location.hash='voter';return}const cur=VIEWS.findIndex(v=>$('#v-'+v).classList.contains('on'));const nx=cur+(dx<0?1:-1);if(nx>=0&&nx<VIEWS.length)location.hash=VIEWS[nx]},{passive:true});
 /* ===================== V5 « APPLI » : bouton (i) + tiroirs, widgets, filtres, parcours, recherche ===================== */
 {
