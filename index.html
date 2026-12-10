@@ -982,7 +982,7 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 :root{--spring:cubic-bezier(.34,1.56,.64,1)}
 .hrow{display:flex;align-items:center;gap:12px}
 .hrow>h1,.hrow>h2,.hrow>h3{margin:0;min-width:0}
-#cards .cand .who span{line-height:1.35}
+#cards .cand .who>div>span{display:block;line-height:1.3;margin-top:3px}
 .ib{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:34px;height:34px;padding:0;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--blue2);font:700 13px/1 Inter,sans-serif;cursor:pointer;transition:transform .45s var(--spring),background-color .2s}
 .ib .ii{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:light-dark(rgba(85,68,242,.12),rgba(178,168,255,.16));font:800 12px/1 Georgia,serif;font-style:italic}
 .ib.ibt{width:auto;padding:0 14px 0 8px}
@@ -1126,6 +1126,25 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 .srch input{width:100%;min-height:50px;padding:12px 18px 12px 46px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:500 16px Inter,sans-serif}
 .srch input:focus{outline:2px solid var(--blue2);outline-offset:2px}
 .faq .srch{margin-top:20px}
+/* Audit déc. 2026 : tablette (601–899 px) — vignette à droite ; liens de pied de page en ligne ; « Pourquoi gauche et droite » en carte dépliable */
+@media(min-width:601px) and (max-width:899px){
+ #v-actus #feed .news{--np:20px;display:grid!important;grid-template-columns:96px minmax(0,1fr) 112px!important;column-gap:18px;align-items:start}
+ #v-actus #feed .news>.ncov{grid-column:3;grid-row:1/span 2;margin:0;width:112px;height:104px;border-radius:18px}
+ #v-actus #feed .news>time{grid-column:1;grid-row:1}
+ #v-actus #feed .news>div{grid-column:2;grid-row:1/span 2}
+ #v-actus #feed .news>.ncov .ncs{display:none}
+ #v-actus #feed .news>.ncov .ncb{width:52px;height:52px;right:30px;top:26px;opacity:.6;transform:none}
+}
+.art p.src .lnk,.art .src button.lnk{display:inline;padding:0;margin:0;color:var(--blue2);text-decoration:underline;font:inherit}
+.why2{margin-top:20px;border:1px solid var(--edge);border-radius:22px;background-color:var(--glass)}
+.why2 summary{list-style:none;justify-content:space-between;gap:14px;padding:16px 20px;min-height:56px}
+.why2 summary::-webkit-details-marker{display:none}
+.why2 summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--blue2);border-bottom:2px solid var(--blue2);transform:rotate(45deg);margin-top:-4px;transition:transform .35s var(--spring)}
+.why2[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.why2>p{margin:0;padding:0 20px 18px;line-height:1.6}
+@media(max-width:600px){.cnav{display:none}}
+.flip:not(.flipped)>.fc-b{visibility:hidden;transition:transform .7s var(--spring),visibility 0s .3s}
+.flip.flipped>.fc-b{visibility:visible;transition:transform .7s var(--spring),visibility 0s}
 /* Carrousels : défilement sur mobile (annule l'ancien blocage) ; flèches sur ordinateur */
 .t-une #une,.t-next #nextstep{overflow-x:auto!important;scroll-snap-type:x mandatory!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .t-une #une.drag,.t-next #nextstep.drag,#tldr.drag{scroll-snap-type:none!important;cursor:grabbing;user-select:none}
@@ -2261,7 +2280,7 @@ document.querySelectorAll('main .pmbox').forEach(pb=>{if(pb.closest('dialog'))re
 document.querySelectorAll('#tldr>.card').forEach(cd=>{const b=cd.querySelector('b'),num=b?b.textContent:'',t=cd.textContent.slice(num.length).trim();
   const back=document.createElement('div');back.className='fc-b';while(cd.firstChild)back.appendChild(cd.firstChild);
   const front=document.createElement('div');front.className='fc-f';front.innerHTML='<b></b><span></span><i class="fh" aria-hidden="true">↻</i>';front.querySelector('b').textContent=num;front.querySelector('span').textContent=t.split(/\s+/).slice(0,4).join(' ')+'…';
-  cd.append(front,back);cd.classList.add('flip');cd.tabIndex=0;cd.setAttribute('role','button');cd.setAttribute('aria-pressed','false');
+  front.setAttribute('aria-hidden','true');cd.append(front,back);cd.classList.add('flip');cd.tabIndex=0;cd.setAttribute('role','button');cd.setAttribute('aria-pressed','false');
   const tg=()=>{cd.classList.toggle('flipped');cd.setAttribute('aria-pressed',String(cd.classList.contains('flipped')))};
   cd.addEventListener('click',e=>{if(!e.target.closest('a'))tg()});cd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});
 /* 6. Sondages : explications des cartes dans (i) */
