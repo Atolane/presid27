@@ -555,6 +555,105 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 .faq summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--blue2);border-bottom:2px solid var(--blue2);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}.faq details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
 .faq summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:16px}.faq details p{margin:0;padding:0 16px 14px;line-height:1.6}
 .art .lnk{display:block;text-decoration:none;color:inherit;margin-bottom:10px;padding:14px 16px}.art .lnk .meta{margin:0 0 6px;font-size:13px}.art .lnk b{font-size:17px;line-height:1.3}
+/* ===================== REFONTE « RESPIRATION » (déc. 2026) =====================
+   Plus d'espace, presque plus de bordures ni d'ombres : la hiérarchie passe par la taille des titres,
+   les surfaces douces et l'espacement. Ces règles viennent en dernier et priment sur celles du dessus. */
+:root{--gap:clamp(16px,2vw,24px);--pad:clamp(20px,2.4vw,30px);--secgap:clamp(52px,6vw,80px);--r:24px}
+body{line-height:1.6}
+.wrap{max-width:1140px;padding:0 max(5vw,20px)}
+.view{padding:clamp(28px,4vw,56px) 0 clamp(48px,6vw,80px)}
+#v-match.view{padding:24px 0 40px}
+h2{letter-spacing:-.01em}h3{line-height:1.2}
+.lede{margin:14px 0 clamp(28px,3.4vw,44px);font-size:clamp(16px,1.3vw,18px);line-height:1.6;max-width:60ch}
+.sec{margin-top:var(--secgap)}
+.src{line-height:1.6}
+/* Cartes : surface douce, sans bordure ni ombre */
+.card{border:0;border-radius:var(--r);padding:var(--pad);box-shadow:none}
+.chip{border:0;background:var(--card);padding:8px 16px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(hover:hover){.chip:hover{border-color:transparent;background:var(--soft)}.chip[aria-pressed=true]:hover{background:var(--ink)}}
+.chips{gap:10px}
+.search,.sel{border:0;background:var(--card);border-radius:16px;padding:12px 18px}
+.mode{border:0;background:var(--card)}
+.sheet .x{border:0;background:var(--soft)}
+.top{border-bottom:0}.top.sc{box-shadow:0 1px 0 var(--line)}
+.storyrow{border:0;padding:16px 18px;margin-bottom:var(--gap)}
+.flash{border:0;margin-bottom:var(--gap)}
+.disc{border:0}
+.seg{margin:18px 0 clamp(28px,3vw,40px);background:var(--soft)}
+.seg button[aria-selected=true]{box-shadow:none}
+/* Grilles plus aérées */
+.grid{gap:var(--gap)}.mini{gap:12px}.fams{gap:var(--gap);margin-top:24px}.pgrid{gap:var(--gap);margin-top:20px}
+.tldr{gap:var(--gap)}.stats{gap:var(--gap)}.gloss{gap:var(--gap)}.howto{gap:var(--gap)}
+.hero{gap:var(--gap)}.two{gap:clamp(28px,5vw,72px)}
+.feed{gap:var(--gap);margin-top:20px}
+/* Brief */
+.count{border-radius:var(--r);padding:var(--pad)}
+.hemi{padding:var(--pad) var(--pad) 18px}
+.hemi .leg{margin-top:16px;gap:8px 20px}
+.hemiout{margin:14px 0 4px;padding:16px 18px;border-radius:18px;font-size:15.5px;line-height:1.6}
+.fx{border:0;background:transparent;padding:0;margin-top:14px}
+.tldr .card{font-size:15px;line-height:1.55}
+.tldr .card b{margin-bottom:10px}
+/* Fiche technique des sondages : toujours visible, mais légère */
+.pmbox{border:0;padding:0;margin:22px 0 0;font-size:12.5px;line-height:1.55}
+.pmbox>b{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.pmbox p{margin:4px 0}
+/* Listes : l'espace remplace les traits de séparation */
+.tl li{border-bottom:0;padding:14px 0}
+.rows .r{border-bottom:0;padding:11px 0}
+.fam{border-left:0}
+.fam .fh{margin-bottom:4px}
+.fam p{margin:10px 0 16px;line-height:1.55}
+/* Actus : cartes compactes partout, le détail (pourquoi c'est important, sources) s'ouvre sur la page de l'actu */
+.feed .news{display:flex;flex-direction:column;gap:6px;position:relative}
+.feed .news time{font:700 13px/1.3 Inter,sans-serif;font-stretch:100%;color:var(--mute)}
+.feed .news time small{display:inline;font:inherit;margin:0 0 0 4px}
+.feed .news h3{font-size:clamp(19px,1.6vw,22px);margin:8px 0 4px;line-height:1.25}
+.feed .news h3 a{color:inherit;text-decoration:none}.feed .news h3 a::before{content:'';position:absolute;inset:0;border-radius:var(--r)}
+.feed .news .glo,.feed .news p.src a{position:relative;z-index:1}
+.feed .news .why,.feed .news>div>p.src:last-child{display:none}
+.feed .news>div>p:not(.src):not(.why){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute);margin:0}
+@media(hover:hover){.feed .news{transition:background-color .2s}.feed .news:hover{background:var(--soft)}}
+@media(min-width:900px){#feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tl.clip li.fold{display:none}
+.lcol{gap:var(--gap)}
+@media(min-width:901px){.hero .tldr{grid-template-columns:minmax(0,1fr)}.hero .tldr .card b{font-size:30px}}
+#une .news{padding:20px 22px}
+/* Accordéon « Comment lire les fourchettes ? » : replié par défaut, sur ordinateur comme sur téléphone */
+.fx>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.fx>summary::-webkit-details-marker{display:none}
+.fx>summary::after{content:'';flex:none;width:9px;height:9px;border-right:2px solid var(--blue2);border-bottom:2px solid var(--blue2);transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.fx[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.fx>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+.tl li{grid-template-columns:112px minmax(0,1fr);gap:18px}.tl time{white-space:normal}
+.mini .card{padding:14px 16px;border-radius:18px}
+/* Match sur un petit téléphone : tout tient sans faire défiler (boutons au-dessus du dock) */
+@media(max-width:600px) and (max-height:740px){#v-match.view{padding-top:12px}#v-match h2{font-size:26px}#v-match .lede{font-size:14px;line-height:1.45;margin:8px 0 10px}#v-match .deck{height:clamp(262px,calc(100svh - 430px),360px)}#v-match .mb{margin-top:8px}}
+.top .logo{flex:none}
+@media(max-width:600px){.top .wrap{padding:0 max(4vw,16px)}}
+/* Candidats */
+.cand{gap:12px}
+.cand:hover{transform:translateY(-2px)}
+/* Pages longues (méthode, FAQ, actu) */
+.meth .mcard{border:0;border-radius:var(--r);padding:var(--pad);margin:0 0 var(--gap)}
+.meth .mcard h2{margin:0 0 10px}
+.faq details{border:0;border-radius:20px;margin:0 0 12px}
+.faq summary{padding:16px 22px}.faq details p{padding:0 22px 20px}
+.faq h2.fg{margin:clamp(36px,4vw,52px) 0 16px}
+.art .body{line-height:1.7}
+/* Sondages */
+.psum ol{gap:16px}.psum li{border-top:0;padding-top:0}
+.lex dl{gap:var(--gap);margin-top:18px}.lex dl>div{padding:18px 20px;border-radius:18px}
+.stack td{border:0}
+@media(max-width:600px){
+ :root{--pad:20px;--gap:14px;--secgap:48px}
+ .view{padding:24px 0 44px}
+ .lede{margin:10px 0 24px}
+ .feed .news h3{margin:6px 0 2px}
+ .tl li{grid-template-columns:86px minmax(0,1fr);gap:14px;padding:12px 0}
+ .tldr{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*max(5vw,20px));padding-inline:max(5vw,20px);scroll-padding-inline:max(5vw,20px)}.tldr::-webkit-scrollbar{display:none}
+ .tldr>*{flex:0 0 78%;scroll-snap-align:start}
+}
 </style>
 <section class="view" id="v-actus" aria-label="Actualités">
   <h2>Les actus qui comptent</h2>
@@ -1145,7 +1244,7 @@ $('#tldr').innerHTML=TLDR.map(([b,t,k])=>`<div class="card"><b data-cu="${k==='d
 const nextI = AGENDA.findIndex(a=>ld(a[0])>=today);
 const agN=nextI<0?AGENDA.length:nextI;
 $('#agenda').innerHTML=AGENDA.map((a,i)=>`<li class="${ld(a[0])<today?'past':''}${i===nextI?' next':''}${(i<agN-1||i>agN+5)?' fold':''}"><time>${a[1]}</time><div>${a[2]}<div class="k">${a[3]}${i===nextI?' · prochaine étape':''}</div></div></li>`).join('');
-if(PHONE()&&$('#agenda .fold')){const n=document.querySelectorAll('#agenda .fold').length;$('#agenda').classList.add('clip');$('#agenda').insertAdjacentHTML('afterend',`<button class="btn ghost" id="agall" style="width:100%;margin-top:12px">Voir tout l'agenda (${n} de plus)</button>`);$('#agall').onclick=()=>{$('#agenda').classList.remove('clip');$('#agall').remove()}}
+if($('#agenda .fold')){const n=document.querySelectorAll('#agenda .fold').length;$('#agenda').classList.add('clip');$('#agenda').insertAdjacentHTML('afterend',`<button class="btn ghost" id="agall" style="width:100%;margin-top:12px">Voir tout l'agenda (${n} de plus)</button>`);$('#agall').onclick=()=>{$('#agenda').classList.remove('clip');$('#agall').remove()}}
 $('#gloss').innerHTML=GLOSS.map(([t,d])=>`<details class="card mfold"${PHONE()?'':' open'}><summary><b>${t}</b></summary><p>${d}</p></details>`).join('');
 /* Mots techniques cliquables dans les actus : la 1re occurrence de chaque mot du lexique (GLOSS) ouvre sa définition */
 const GLALT={'Parrainage':'parrainages?','Primaire':'primaires?','49.3':'49[.-]3','Motion de censure':'motions? de censure|censur(?:e|er|era|erait|és?)','Marge d\'erreur':"marges? d['’]erreur",'Report de voix':'reports? de voix','Agrégateur':'agrégateurs?','Pourvoi':'pourvois?','Inéligibilité':'inéligibilité|inéligibles?','Cour de cassation':'cour de cassation'};
@@ -1208,7 +1307,7 @@ const drawHemi=()=>{
 };
 /* Explication des fourchettes : ni moyenne ni marge d'erreur, mais l'écart entre les scénarios (listes de candidats) testés */
 function fourchette(){const P=POLLS[POLL_DEF],ex=C.filter(c=>c.poll&&!c.pk&&c.poll[0]!==c.poll[1]).sort((a,b)=>(b.poll[1]-b.poll[0])-(a.poll[1]-a.poll[0]))[0];
-  return `<details class="fx mfold"${PHONE()?'':' open'}><summary><b>Comment lire les fourchettes ?</b></summary>${PHONE()?"Plus la bulle est grosse, plus le score est haut ; sa couleur et sa portion d'arc indiquent la famille politique (grille officielle) ; les pointillés entourent les 2 premiers. ":''}On ne sait pas encore exactement qui sera candidat. ${P.i} a donc testé ${P.sc?P.sc+' listes':'plusieurs listes'} de candidats possibles (des « scénarios »). Le score de chacun change selon qui est en face de lui : la fourchette va de son score le plus bas à son score le plus haut${ex?` (exemple : ${ex.n}, ${pollTxt(ex)})`:''}. <b>Ce n'est ni une moyenne, ni la marge d'erreur</b>, qui s'ajoute en plus (voir la fiche technique). Un seul chiffre veut dire le même score dans toutes les listes.${(()=>{const o=C.filter(c=>c.poll&&c.pk&&c.x!==null);return o.length?` Pour ${o.map(c=>c.n).join(', ')}, le chiffre vient d'une autre enquête (voir la fiche technique).`:''})()} Les autres instituts trouvent des chiffres un peu différents : la moyenne de tous les sondages est dans <a href="#sondages">Sondages</a>.</details>`}
+  return `<details class="fx"><summary><b>Comment lire les fourchettes ?</b></summary>${PHONE()?"Plus la bulle est grosse, plus le score est haut ; sa couleur et sa portion d'arc indiquent la famille politique (grille officielle) ; les pointillés entourent les 2 premiers. ":''}On ne sait pas encore exactement qui sera candidat. ${P.i} a donc testé ${P.sc?P.sc+' listes':'plusieurs listes'} de candidats possibles (des « scénarios »). Le score de chacun change selon qui est en face de lui : la fourchette va de son score le plus bas à son score le plus haut${ex?` (exemple : ${ex.n}, ${pollTxt(ex)})`:''}. <b>Ce n'est ni une moyenne, ni la marge d'erreur</b>, qui s'ajoute en plus (voir la fiche technique). Un seul chiffre veut dire le même score dans toutes les listes.${(()=>{const o=C.filter(c=>c.poll&&c.pk&&c.x!==null);return o.length?` Pour ${o.map(c=>c.n).join(', ')}, le chiffre vient d'une autre enquête (voir la fiche technique).`:''})()} Les autres instituts trouvent des chiffres un peu différents : la moyenne de tous les sondages est dans <a href="#sondages">Sondages</a>.</details>`}
 const roHemi=new ResizeObserver(drawHemi); roHemi.observe(hemiEl);
 
 /* ======================= CANDIDATS ======================= */
