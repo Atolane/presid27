@@ -1126,6 +1126,38 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 .srch input{width:100%;min-height:50px;padding:12px 18px 12px 46px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:500 16px Inter,sans-serif}
 .srch input:focus{outline:2px solid var(--blue2);outline-offset:2px}
 .faq .srch{margin-top:20px}
+/* Vignettes des actus (V5) */
+.ncov{position:relative;overflow:hidden;display:flex;align-items:flex-end;height:128px;background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.22),transparent 55%),linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.ncov::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-35deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px);pointer-events:none}
+.ncov i{position:absolute;display:block}
+.ncov .ncb{right:-18px;top:-22px;width:150px;height:150px;opacity:.28;transform:rotate(-10deg)}
+.ncov .ncs{left:18px;top:16px;width:30px;height:30px;padding:7px;border-radius:12px;background:rgba(255,255,255,.18)}
+.ncov svg{display:block;width:100%;height:100%}
+.ncov i{line-height:0}
+.nmed{letter-spacing:0;font-stretch:normal}
+.nmed{position:relative;margin:0 0 14px 18px;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 36px);padding:5px 11px;border-radius:999px;background:rgba(7,8,26,.62);color:#fff;font:700 12px/1.2 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(6px)}
+.nmed em{font-style:normal;opacity:.85;font-weight:600}
+#feed .news{--np:26px;padding:var(--np)!important;overflow:hidden}
+#feed .news>.ncov{flex:none;margin:calc(-1*var(--np)) calc(-1*var(--np)) 18px;transition:transform .6s var(--spring)}
+@media(hover:hover){#feed .news:hover>.ncov .ncb{transform:rotate(-4deg) scale(1.06);transition:transform .6s var(--spring)}}
+@media(min-width:900px){#feed .news:first-child>.ncov{flex:1 1 auto;height:auto;min-height:220px}#feed .news:first-child>.ncov .ncb{width:260px;height:260px;right:-30px;top:-40px}}
+#feed .news{min-height:0!important;justify-content:flex-start!important}
+#une .nmini{--np:20px;padding:var(--np)!important;overflow:hidden}
+#une .nmini>.ncov{margin:calc(-1*var(--np)) calc(-1*var(--np)) 14px;height:104px}
+#une .nmini>.ncov .ncb{width:120px;height:120px}
+.art>.ncov.big{height:clamp(150px,22vw,220px);border-radius:24px;margin:8px 0 18px}
+.art>.ncov.big .ncb{width:240px;height:240px;right:-20px;top:-40px}
+.art>.ncov.big .ncs{width:38px;height:38px;padding:9px;top:20px;left:20px}
+.art>.ncov.big .nmed{margin:0 0 18px 20px;font-size:13px}
+@media(max-width:600px){
+ #feed .news{--np:16px;display:grid!important;grid-template-columns:minmax(0,1fr) 92px;column-gap:14px;align-items:start}
+ #feed .news>.ncov{grid-column:2;grid-row:1/span 2;margin:0;width:92px;height:92px;border-radius:18px;align-items:flex-end}
+ #feed .news>time,#feed .news>div{grid-column:1}
+ #feed .news>.ncov .ncb{width:76px;height:76px;right:-14px;top:-12px}
+ #feed .news>.ncov .ncs{display:none}
+ #feed .news>.ncov .nmed{margin:0 0 8px 8px;max-width:calc(100% - 16px);padding:4px 8px;font-size:11px;white-space:normal;line-height:1.15}
+ #feed .news>.ncov .nmed em{display:none}
+}
 /* Voter V5 : sans trous — Voter 101 en étapes (2 × 2 sur grand écran), les 3 raccourcis, puis l'agenda sur toute la largeur (en 2 colonnes sur ordinateur) */
 .bv{display:flex!important;flex-direction:column;gap:var(--gap)}
 .bv .t-agenda{grid-column:auto;grid-row:auto}
@@ -1975,8 +2007,23 @@ const renderNews=()=>{
   if(rest>0)$('#feedbtn').onclick=()=>{feedN+=FEEDP;renderNews()};
 };
 const NB=Object.fromEntries(NEWS.map(n=>[n.id,n]));
-const card=n=>{const age=(today-ld(n.d))/864e5;return `<article class="card news"><time datetime="${n.d}">${fmt(n.d)}<small>${ld(n.d).getFullYear()}</small></time><div><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><h3>${n.id?`<a href="#actu-${n.id}">${n.h}</a>`:n.h}</h3><p>${glo(n.t)}</p>${n.w?`<p class="why"><b>Pourquoi c'est important.</b> ${glo(n.w)}</p>`:''}${n.pk?`<p class="src">${pm(n.pk,1)}</p>`:''}<p class="src">${n.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div></article>`};
-const mini=n=>{const age=(today-ld(n.d))/864e5;return `<a class="card nmini" href="#actu-${n.id}"><span class="meta"><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><time datetime="${n.d}">${fmt(n.d)}</time></span><b>${n.h} →</b>${n.pk?`<span class="src">${pm(n.pk,1)}</span>`:''}</a>`};
+/* Vignettes des actus : illustration maison par rubrique + nom du média source (en texte). Pas de photo de presse : droits d'auteur, et aucune ressource externe. */
+const NCOV={'Campagne':['#5141f0','#8a3ce0','M3 11v2a1 1 0 0 0 1 1h2l5 4V6l-5 4H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12'],
+ 'Parlement':['#3a6fd8','#5141f0','M3 21h18M4 10h16M12 3l8 5H4zM6 10v8M10 10v8M14 10v8M18 10v8'],
+ 'Programmes':['#8a3ce0','#d4195f','M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6'],
+ 'Sondages':['#5a45c8','#3a6fd8','M4 20V10M10 20V4M16 20v-7M2 20h20'],
+ 'Élection':['#d4195f','#8a3ce0','M4 12h16v8H4zM8 12l3-7 6 3-2 4M9 16h6'],
+ 'Énergie':['#e3a21a','#d4195f','M13 2 4 14h7l-1 8 9-12h-7z'],
+ 'Jeunesse':['#e0628d','#8a3ce0','M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6'],
+ 'Justice':['#5a45c8','#0e1033','M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z'],
+ "Pouvoir d'achat":['#e3a21a','#5141f0','M18 7a7 7 0 1 0 0 10M4 10h10M4 14h10'],
+ 'Immigration':['#3a6fd8','#8a3ce0','M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18']};
+const NCOV0=['#5141f0','#8a3ce0','M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4'];
+const medName=n=>{let m=((n.s&&n.s[0]&&n.s[0][0])||'').split(',')[0].trim();if(/\bAFP\b/.test(m))m='AFP';m=m.replace(/\s*\(.*?\)\s*/g,' ').trim();return [m,n.s?n.s.length-1:0]};
+const cover=(n,cls='')=>{const [c1,c2,d]=NCOV[n.g]||NCOV0,[m,k]=medName(n),ic=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  return `<div class="ncov ${cls}" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><i class="ncb">${ic}</i><i class="ncs">${ic}</i>${m?`<span class="nmed">${m}${k>0?`<em>+${k}</em>`:''}</span>`:''}</div>`};
+const card=n=>{const age=(today-ld(n.d))/864e5;return `<article class="card news">${cover(n)}<time datetime="${n.d}">${fmt(n.d)}<small>${ld(n.d).getFullYear()}</small></time><div><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><h3>${n.id?`<a href="#actu-${n.id}">${n.h}</a>`:n.h}</h3><p>${glo(n.t)}</p>${n.w?`<p class="why"><b>Pourquoi c'est important.</b> ${glo(n.w)}</p>`:''}${n.pk?`<p class="src">${pm(n.pk,1)}</p>`:''}<p class="src">${n.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div></article>`};
+const mini=n=>{const age=(today-ld(n.d))/864e5;return `<a class="card nmini" href="#actu-${n.id}">${cover(n)}<span class="meta"><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><time datetime="${n.d}">${fmt(n.d)}</time></span><b>${n.h} →</b>${n.pk?`<span class="src">${pm(n.pk,1)}</span>`:''}</a>`};
 $('#une').innerHTML=[...NEWS].filter(n=>n.id).sort((a,b)=>ld(b.d)-ld(a.d)).slice(0,3).map(mini).join('')+'<a class="btn ghost" href="#actus" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Toutes les actus</a>';
 {const nx=AGENDA.filter(a=>ld(a[0])>=today).slice(0,3);$('#nextstep').innerHTML=nx.map((a,i)=>`<div class="card" style="margin-bottom:12px${i===0?';background:var(--blue);color:#fff;border-color:var(--blue)':''}"><div style="font:900 ${i===0?34:22}px/1 Archivo,sans-serif;font-stretch:115%">${a[1]}</div><p style="margin:8px 0 0">${a[2]}</p></div>`).join('')+'<a class="btn ghost" href="#voter" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Tout l\'agenda</a>'}
 renderNews();
@@ -1985,7 +2032,7 @@ const renderArt=(id,el=$('#v-article'))=>{const n=NB[id];
   if(!n){el.innerHTML='<div class="art"><a class="back" href="#actus">← Toutes les actus</a><h1>Actu introuvable</h1><p class="body">Le lien est peut-être incomplet. Toutes les actus publiées restent disponibles dans le fil.</p></div>';return}
   const i=NEWS.indexOf(n),more=[...NEWS.slice(i+1),...NEWS.slice(0,i)].filter(x=>x.id).slice(0,2);
   el.innerHTML=`<article class="art"><a class="back" href="#actus">← Toutes les actus</a>
-  <div class="meta"><span class="tag">${n.g}</span><time datetime="${n.d}">${ld(n.d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</time></div>
+  ${cover(n,'big')}<div class="meta"><span class="tag">${n.g}</span><time datetime="${n.d}">${ld(n.d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</time></div>
   <h1>${n.h}</h1><p class="body">${glo(n.t)}</p>
   ${n.w?`<div class="why"><b>Pourquoi c'est important</b>${glo(n.w)}</div>`:''}${n.pk?pmBox([n.pk]):''}
   <aside class="srcbox" aria-label="Sources"><h2>Sources</h2><ol>${n.s.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('')}</ol><p>Résumé rédigé par Présid'27 à partir de ces articles. Clique pour lire l'original.</p></aside>
