@@ -1170,6 +1170,10 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 main .view>.hrow,main .sec>.hrow,main .bhead>.hrow,main .art>.hrow{margin-bottom:22px}
 main .sub>.hrow{margin-bottom:16px}
 @media(max-width:600px){main .view>.hrow,main .sec>.hrow,main .bhead>.hrow,main .art>.hrow{margin-bottom:18px}}
+/* Carrousels sur écran tactile : pas d'effet « appui » quand on pose le doigt pour faire défiler (il faisait rétrécir tout le bloc
+   et pouvait bloquer le défilement de côté). L'effet reste sur les tuiles cliquables seules (Match, story, tiroirs). */
+.tile:not(a):not(button):active,#tldr>*:active,#une>*:active,#nextstep>*:active,.hflt>*:active,.seg>*:active,.chips>*:active,.rsw>*:active{transform:none!important}
+#une,#nextstep,#v-brief .t-tldr,.hflt,.seg,.chips{touch-action:pan-x pan-y}
 @media(max-width:600px){.cnav{display:none}}
 .flip:not(.flipped)>.fc-b{visibility:hidden;transition:transform .7s var(--spring),visibility 0s .3s}
 .flip.flipped>.fc-b{visibility:visible;transition:transform .7s var(--spring),visibility 0s}
