@@ -1127,11 +1127,11 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 .srch input:focus{outline:2px solid var(--blue2);outline-offset:2px}
 .faq .srch{margin-top:20px}
 /* Vignettes des actus (V5) */
-.ncov{position:relative;overflow:hidden;display:flex;align-items:flex-end;height:128px;background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.22),transparent 55%),linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
-.ncov::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-35deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px);pointer-events:none}
+.ncov{position:relative;overflow:hidden;display:flex;align-items:flex-end;height:96px;background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.2),transparent 55%),linear-gradient(var(--ga,135deg),var(--c1),var(--c2));color:#fff}
+.ncov::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(var(--pa,-35deg),rgba(255,255,255,.06) 0 2px,transparent 2px 14px);pointer-events:none}
 .ncov i{position:absolute;display:block}
-.ncov .ncb{right:-18px;top:-22px;width:150px;height:150px;opacity:.28;transform:rotate(-10deg)}
-.ncov .ncs{left:18px;top:16px;width:30px;height:30px;padding:7px;border-radius:12px;background:rgba(255,255,255,.18)}
+.ncov .ncb{right:var(--bx,-18px);top:var(--by,-22px);bottom:-30px;width:130px;height:130px;opacity:.28;transform:rotate(var(--rot,-10deg))}
+.ncov .ncs{left:16px;top:14px;width:28px;height:28px;padding:6px;border-radius:10px;background:rgba(255,255,255,.18)}
 .ncov svg{display:block;width:100%;height:100%}
 .ncov i{line-height:0}
 .nmed{letter-spacing:0;font-stretch:normal}
@@ -1139,14 +1139,14 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 .nmed em{font-style:normal;opacity:.85;font-weight:600}
 #feed .news{--np:26px;padding:var(--np)!important;overflow:hidden}
 #feed .news>.ncov{flex:none;margin:calc(-1*var(--np)) calc(-1*var(--np)) 18px;transition:transform .6s var(--spring)}
-@media(hover:hover){#feed .news:hover>.ncov .ncb{transform:rotate(-4deg) scale(1.06);transition:transform .6s var(--spring)}}
-@media(min-width:900px){#feed .news:first-child>.ncov{flex:1 1 auto;height:auto;min-height:220px}#feed .news:first-child>.ncov .ncb{width:260px;height:260px;right:-30px;top:-40px}}
+@media(hover:hover){#feed .news:hover>.ncov .ncb{transform:rotate(var(--rot,-10deg)) scale(1.1);transition:transform .6s var(--spring)}}
+@media(min-width:900px){#feed .news:first-child>.ncov{flex:1 1 auto;height:auto;min-height:150px}#feed .news:first-child>.ncov .ncb{width:220px;height:220px}}
 #feed .news{min-height:0!important;justify-content:flex-start!important}
 #une .nmini{--np:20px;padding:var(--np)!important;overflow:hidden}
-#une .nmini>.ncov{margin:calc(-1*var(--np)) calc(-1*var(--np)) 14px;height:104px}
-#une .nmini>.ncov .ncb{width:120px;height:120px}
-.art>.ncov.big{height:clamp(150px,22vw,220px);border-radius:24px;margin:8px 0 18px}
-.art>.ncov.big .ncb{width:240px;height:240px;right:-20px;top:-40px}
+#une .nmini>.ncov{margin:calc(-1*var(--np)) calc(-1*var(--np)) 14px;height:84px}
+#une .nmini>.ncov .ncb{width:110px;height:110px}
+.art>.ncov.big{height:clamp(120px,16vw,170px);border-radius:24px;margin:8px 0 18px}
+.art>.ncov.big .ncb{width:210px;height:210px}
 .art>.ncov.big .ncs{width:38px;height:38px;padding:9px;top:20px;left:20px}
 .art>.ncov.big .nmed{margin:0 0 18px 20px;font-size:13px}
 @media(max-width:600px){
@@ -2019,8 +2019,11 @@ const NCOV={'Campagne':['#5141f0','#8a3ce0','M3 11v2a1 1 0 0 0 1 1h2l5 4V6l-5 4H
  "Pouvoir d'achat":['#e3a21a','#5141f0','M18 7a7 7 0 1 0 0 10M4 10h10M4 14h10'],
  'Immigration':['#3a6fd8','#8a3ce0','M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18']};
 const NCOV0=['#5141f0','#8a3ce0','M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4'];
-const cover=(n,cls='')=>{const [c1,c2,d]=NCOV[n.g]||NCOV0,ic=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
-  return `<div class="ncov ${cls}" style="--c1:${c1};--c2:${c2}" aria-hidden="true"><i class="ncb">${ic}</i><i class="ncs">${ic}</i></div>`};
+/* Chaque actu a sa propre variante (angle du dégradé, motif, place et angle de l'icône), tirée de son id : même couleur par rubrique, mais un fil moins répétitif */
+const nHash=t=>{let h=7;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;return h};
+const NVAR=[['-22px','-26px','-10deg'],['-14px','auto','8deg'],['38%','-34px','-4deg'],['-30px','-8px','14deg'],['56%','auto','-14deg']];
+const cover=(n,cls='')=>{const [c1,c2,d]=NCOV[n.g]||NCOV0,h=nHash(n.id||n.h),[bx,by,rot]=NVAR[h%NVAR.length],ga=100+(h>>3)%90,pa=-60+(h>>6)%120,ic=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  return `<div class="ncov ${cls}" style="--c1:${c1};--c2:${c2};--ga:${ga}deg;--pa:${pa}deg;--bx:${bx};--by:${by};--rot:${rot}" aria-hidden="true"><i class="ncb">${ic}</i><i class="ncs">${ic}</i></div>`};
 const card=n=>{const age=(today-ld(n.d))/864e5;return `<article class="card news">${cover(n)}<time datetime="${n.d}">${fmt(n.d)}<small>${ld(n.d).getFullYear()}</small></time><div><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><h3>${n.id?`<a href="#actu-${n.id}">${n.h}</a>`:n.h}</h3><p>${glo(n.t)}</p>${n.w?`<p class="why"><b>Pourquoi c'est important.</b> ${glo(n.w)}</p>`:''}${n.pk?`<p class="src">${pm(n.pk,1)}</p>`:''}<p class="src">${n.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div></article>`};
 const mini=n=>{const age=(today-ld(n.d))/864e5;return `<a class="card nmini" href="#actu-${n.id}">${cover(n)}<span class="meta"><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><time datetime="${n.d}">${fmt(n.d)}</time></span><b>${n.h} →</b>${n.pk?`<span class="src">${pm(n.pk,1)}</span>`:''}</a>`};
 $('#une').innerHTML=[...NEWS].filter(n=>n.id).sort((a,b)=>ld(b.d)-ld(a.d)).slice(0,3).map(mini).join('')+'<a class="btn ghost" href="#actus" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Toutes les actus</a>';
