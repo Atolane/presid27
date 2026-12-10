@@ -197,7 +197,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.flash .win{overflow-x:auto}.flash .rail{animation:none}}
 </style>
 <section class="view" id="v-brief" aria-label="Brief">
-  <div class="flash" id="flash" role="region" aria-label="Les infos importantes du moment"><span class="lab"><i aria-hidden="true"></i>Flash</span><div class="win"><div class="rail" id="rail"></div></div></div>
+  
   <style>
   .inst{display:none;align-items:center;gap:12px;margin-bottom:14px;padding:12px 14px;border-radius:20px;background:var(--ink);color:var(--bg)}
   .inst.on{display:flex}
@@ -209,17 +209,16 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
   .guide .ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--soft);vertical-align:middle;margin:0 2px}
   </style>
   <div class="inst" id="inst" role="region" aria-label="Installer l'appli"><img src="icon-192.png" alt=""><span style="flex:1"><b>Installe l'appli</b><small id="insttxt">Sur ton écran d'accueil, gratuit.</small></span><button class="btn" id="instbtn">Installer</button><button class="x2" id="instx" aria-label="Masquer">×</button></div>
-  <button class="storyrow" id="storyopen" aria-label="Voir la story du jour"><span class="ring" id="ring"><span>Story</span></span><span><b>Story du jour</b><small id="storysub">Le point présidentielle en 30 secondes</small></span></button>
-  <div class="hero">
-    <div class="lcol">
-    <div class="count">
+  
+  <div class="count hero3">
       <small>Avant le 1er tour de la présidentielle</small>
       <div class="big" id="jbig">J-…</div>
       <p>1er tour le <b>dim. 18 avril 2027</b><br>2nd tour le <b>dim. 2 mai</b></p>
       <small class="tk">Ouverture des bureaux de vote dans</small><div class="tick" aria-label="Temps restant avant l'ouverture des bureaux de vote"><span><b id="td">–</b>jours</span><span><b id="th">–</b>heures</span><span><b id="tm">–</b>min</span><span><b id="ts">–</b>sec</span></div>
+      <button class="storyrow" id="storyopen" aria-label="Voir la story du jour"><span class="ring" id="ring"><span>Story</span></span><span><b>Story du jour</b><small id="storysub">Le point présidentielle en 30 secondes</small></span></button>
     </div>
+  <div class="flash" id="flash" role="region" aria-label="Les infos importantes du moment"><span class="lab"><i aria-hidden="true"></i>Flash</span><div class="win"><div class="rail" id="rail"></div></div></div>
     <div class="tldr" id="tldr"></div>
-    </div>
     <div class="card hemi">
       <h3>Qui mène dans les sondages ?</h3>
       <div class="src">Chaque bulle est un candidat, rangé de la gauche (à gauche) à la droite (à droite). Touche une bulle pour ouvrir sa fiche.</div>
@@ -233,7 +232,6 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
       <div id="hemimeta"></div>
       <a href="#echiquier" style="display:inline-block;font-weight:700;font-size:14px;padding:10px 0;margin:-6px 0 0">Comprendre l'échiquier gauche-droite →</a>
     </div>
-  </div>
 
   <div class="sec two">
     <div>
@@ -291,6 +289,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 @media(max-width:520px){.kv{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="v-candidats" aria-label="Candidats">
+  <nav class="rsw" aria-label="Candidats et positions"><a href="#candidats" aria-current="page">Candidats</a><a href="#positions">Positions</a></nav>
   <h2>Qui se présente ?</h2>
   <p class="lede">Les candidatures déclarées au 8 décembre 2026, plus celles en suspens. Touche une carte pour la fiche complète. Ordre : sondages d'abord, puis ordre alphabétique.</p>
   <div id="candmeta"></div>
@@ -336,6 +335,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:700;color:var(--mute);font-size:13px}.stack td:first-child{padding-inline-start:0;font-size:16px}.stack td:first-child::before{display:none}}
 </style>
 <section class="view" id="v-positions" aria-label="Positions">
+  <nav class="rsw" aria-label="Candidats et positions"><a href="#candidats">Candidats</a><a href="#positions" aria-current="page">Positions</a></nav>
   <h2>Qui pense quoi ?</h2>
   <div class="seg" id="seg" role="tablist" aria-label="Sous-rubriques de Positions">
     <button role="tab" data-s="echiquier">Échiquier</button><button role="tab" data-s="pourtoi">Pour toi</button><button role="tab" data-s="themes">Thèmes</button><button role="tab" data-s="duel">Duel</button>
@@ -472,6 +472,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 @media(max-width:560px){.rows .r,.axis{grid-template-columns:104px minmax(0,1fr) 76px;gap:8px}.rows .r span{font-size:14px}}
 </style>
 <section class="view" id="v-sondages" aria-label="Sondages">
+  <nav class="rsw" aria-label="Actus et sondages"><a href="#actus">Actus</a><a href="#sondages" aria-current="page">Sondages</a></nav>
   <h2>Ce que disent les sondages</h2>
   <p class="lede">Un sondage, c'est une photo à un instant T, pas une prédiction. D'abord l'essentiel en 4 lignes, puis le détail.</p>
   <div class="card psum">
@@ -712,8 +713,105 @@ h3{font-weight:700;letter-spacing:-.015em}
 .tabbar .cta span{background:var(--grad);box-shadow:0 10px 22px -8px rgba(107,91,250,.85),inset 0 1px 0 rgba(255,255,255,.25)}
 .tabbar .cta[aria-current=page] span{background:linear-gradient(135deg,#d4195f,#ff5c8f);box-shadow:0 10px 22px -8px rgba(212,25,95,.85),inset 0 1px 0 rgba(255,255,255,.25)}
 a{color:var(--blue2)}
+/* ===================== STRUCTURE V3 (déc. 2026) =====================
+   5 rubriques (Candidats + Positions, Actus + Sondages regroupés avec des sous-onglets .rsw),
+   barre latérale à gauche sur ordinateur (≥1024 px, même élément #nav que le dock), grand bandeau J-xx en ouverture,
+   listes épurées façon appli (panneau en verre, lignes séparées par un filet). */
+/* Sous-onglets de rubrique */
+.rsw{display:inline-flex;gap:4px;padding:4px;margin:0 0 clamp(22px,3vw,36px);border-radius:999px;background:var(--glass);border:1px solid var(--edge)}
+.rsw a{display:inline-flex;align-items:center;min-height:40px;padding:8px 20px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:700;font-size:15px}
+.rsw a[aria-current=page]{background:var(--ink);color:var(--bg)}
+@media(hover:hover){.rsw a:not([aria-current]):hover{color:var(--ink)}}
+.tabbar .sbhead{display:none}
+@media(max-width:1023px){.tabbar .cta .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* Barre latérale (ordinateur) */
+@media(min-width:1024px){
+ :root{--sbw:248px}
+ body{padding-left:var(--sbw);padding-bottom:40px}
+ .top .logo{display:none}
+ .tabbar{left:0;right:auto;top:0;bottom:0;margin:0;width:var(--sbw);max-width:none;height:100vh;height:100dvh;border-radius:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;padding:22px 14px;border:0;border-right:1px solid var(--edge);background:light-dark(rgba(255,255,255,.62),rgba(10,11,32,.72));box-shadow:none}
+ .tabbar .sbhead{display:flex;align-items:center;gap:11px;padding:4px 12px 26px;font:800 21px/1 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+ .tabbar .sbhead img{width:34px;height:34px;border-radius:10px}
+ .tabbar a{flex-direction:row;justify-content:flex-start;gap:14px;width:auto;height:48px;padding:0 14px;border-radius:14px;font:600 15px/1 Inter,sans-serif;color:var(--mute)}
+ .tabbar a:hover,.tabbar a[aria-current=page]{color:var(--ink)}
+ .tabbar a::after{display:none}
+ .tabbar .pill{border-radius:14px;background:light-dark(rgba(85,68,242,.10),rgba(255,255,255,.08));box-shadow:none}
+ .tabbar .cta{width:auto;margin:0}
+ .tabbar .cta span:not(.lb){width:30px;height:30px;border-radius:10px;box-shadow:0 6px 14px -6px rgba(107,91,250,.8)}
+ .tabbar .cta svg{width:18px;height:18px}
+ .tabbar .cta .lb{display:inline;width:auto;height:auto;background:none;box-shadow:none;border-radius:0;place-items:normal;color:var(--mute)}
+ .tabbar .cta[aria-current=page] .lb,.tabbar .cta:hover .lb{color:var(--ink)}
+ .tabbar .cta .lb,.tabbar .cta[aria-current=page] .lb{background:none!important;box-shadow:none!important}
+ .tabbar .cta:hover span:not(.lb){transform:none}
+ .tabbar .cta[aria-current=page]{background:light-dark(rgba(212,25,95,.08),rgba(212,25,95,.14))}
+}
+/* Accueil : grand bandeau J-xx */
+.count.hero3{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(10px,1.6vw,18px);min-height:clamp(440px,72vh,760px);padding:clamp(28px,5vw,72px);border-radius:clamp(26px,3vw,36px);margin:0 0 var(--gap)}
+.hero3 .big{font-size:clamp(96px,17vw,240px);line-height:.84}
+.hero3>p{font-size:clamp(17px,1.9vw,24px);line-height:1.35}
+.hero3>small{font-size:clamp(13px,1.2vw,15px)}
+.hero3 .tick{width:100%;max-width:640px;margin-top:4px}
+.hero3 .tick span{padding:12px 6px;font-size:12px}
+.hero3 .tick b{font-size:clamp(24px,3.2vw,38px);margin-bottom:4px}
+.hero3 .storyrow{width:auto;max-width:100%;margin:clamp(10px,2vw,22px) 0 0;padding:12px 22px 12px 12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:999px;color:#fff}
+.hero3 .storyrow small{color:#fff;opacity:1}
+.hero3 .ring{width:54px;height:54px}
+.hero3 .ring span{border-color:transparent;font-size:13px}
+#v-brief .tldr{margin:var(--gap) 0 0}
+@media(min-width:900px){#v-brief .tldr{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#v-brief .hemi{margin-top:var(--gap)}
+@media(min-width:1100px){
+ #v-brief .hemi{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:clamp(28px,3.5vw,56px);align-items:start}
+ #v-brief .hemi>h3,#v-brief .hemi>.src{grid-column:1/-1}
+ #v-brief .hemi>.fig{grid-column:1;grid-row:3/span 4}
+ #v-brief .hemi>.leg{grid-column:2;grid-row:3;margin-top:22px}
+ #v-brief .hemi>#hemiout{grid-column:2;grid-row:4}
+ #v-brief .hemi>#hemimeta{grid-column:2;grid-row:5}
+ #v-brief .hemi>a{grid-column:2;grid-row:6;margin:0!important}
+}
+/* Listes épurées façon appli */
+#cards,#feed,#une,#nextstep,.mini,#gloss,.howto,#agenda{background:var(--glass);border:1px solid var(--edge);border-radius:24px;overflow:hidden}
+#cards{display:flex!important;flex-direction:column;gap:0}
+#cards .cand{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,260px);align-items:center;gap:4px 28px;padding:16px 22px;border:0;border-top:1px solid var(--edge);border-radius:0;background:transparent;box-shadow:none;animation:none}
+#cards .cand:first-child{border-top:0}
+#cards .cand .who{grid-column:1}
+#cards .cand .st{grid-column:1;grid-row:2;padding-left:58px}
+#cards .cand .pl{grid-column:2;grid-row:1/span 2}
+#cards .av{width:44px;height:44px;border-radius:14px;font-size:16px}
+@media(hover:hover){#cards .cand:hover,.mini .cmini:hover{transform:none;background:light-dark(rgba(85,68,242,.05),rgba(255,255,255,.04))}}
+@media(max-width:600px){#cards .cand{grid-template-columns:minmax(0,1fr);padding:14px 18px}#cards .cand .pl{grid-column:1;grid-row:2;padding-left:58px}}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0}
+.mini .cmini{border:0;border-radius:0;background:transparent;box-shadow:none;padding:12px 18px;box-shadow:inset 0 -1px 0 var(--edge),inset -1px 0 0 var(--edge);animation:none}
+@media(max-width:600px){.mini{grid-template-columns:minmax(0,1fr)}.mini .cmini{box-shadow:inset 0 -1px 0 var(--edge)}}
+#cards2 .mh{margin-top:clamp(36px,5vw,56px)}
+#feed,#une{display:flex!important;flex-direction:column;gap:0}
+#feed .news,#une .news{display:grid;grid-template-columns:112px minmax(0,1fr);gap:2px 22px;padding:18px 24px;border:0;border-top:1px solid var(--edge);border-radius:0;background:transparent;box-shadow:none;animation:none}
+#feed .news:first-child,#une .news:first-child{border-top:0}
+#feed .news>time{padding-top:6px}
+#feed .news h3{margin-top:6px}
+#feed .news>div>p:not(.src):not(.why){-webkit-line-clamp:2}
+#une .news{grid-template-columns:minmax(0,1fr);padding:16px 22px}
+#une>*{flex:none!important}
+#une .btn{border-radius:0;border:0;border-top:1px solid var(--edge);background:transparent;box-shadow:none;width:100%;min-height:52px;color:var(--blue2)}
+@media(max-width:600px){#feed .news{grid-template-columns:minmax(0,1fr);padding:16px 18px}#feed .news>time{padding-top:0}#une{overflow:hidden!important;scroll-snap-type:none}}
+#nextstep .card{margin:0!important;border:0;border-top:1px solid var(--edge);border-radius:0;box-shadow:none;animation:none}
+#nextstep .card:first-child{border-top:0}
+#nextstep .card:not(:first-child){background:transparent}
+#nextstep .btn{display:flex!important;width:100%;border-radius:0;border:0;border-top:1px solid var(--edge);background:transparent;box-shadow:none;min-height:52px;color:var(--blue2)}
+#gloss{display:block}
+#gloss details{margin:0;padding:14px 22px;border:0;border-top:1px solid var(--edge);border-radius:0;background:transparent;box-shadow:none;animation:none}
+#gloss details:first-child{border-top:0}
+@media(min-width:601px){#gloss details[open]{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:baseline}#gloss details p{margin:0}}
+.howto{gap:0}
+.howto .card{border:0;border-top:1px solid var(--edge);border-radius:0;background:transparent;box-shadow:none;padding:20px 24px;animation:none}
+.howto .card:first-child{border-top:0}
+#agenda{padding:4px 24px}
+#agenda li{border-top:1px solid var(--edge)}
+#agenda li:first-child{border-top:0}
+@media(max-width:600px){#agenda{padding:2px 16px}}
 </style>
 <section class="view" id="v-actus" aria-label="Actualités">
+  <nav class="rsw" aria-label="Actus et sondages"><a href="#actus" aria-current="page">Actus</a><a href="#sondages">Sondages</a></nav>
   <h2>Les actus qui comptent</h2>
   <p class="lede">Uniquement l'essentiel pour la présidentielle et la vie politique : chaque info a son résumé et son « pourquoi c'est important ». <b class="updl"></b>.</p>
   <div class="chips" id="ntags" role="group" aria-label="Filtrer les actus"></div>
@@ -824,12 +922,11 @@ a{color:var(--blue2)}
 </main>
 
 <nav class="tabbar" id="nav" aria-label="Rubriques">
+  <span class="sbhead" aria-hidden="true"><img src="icon-192.png" alt="">Présid'27</span>
   <span class="pill" id="pill" aria-hidden="true"></span>
   <a href="#brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg><span class="lb">Brief</span></a>
   <a href="#candidats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.6.2 4 1.8 4.5 4.5"/></svg><span class="lb">Candidats</span></a>
-  <a href="#positions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h18M7 7l-4 5 4 5M17 7l4 5-4 5"/></svg><span class="lb">Positions</span></a>
-  <a href="#match" class="cta" aria-label="Match"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" transform="rotate(-8 12 12)"/><path d="M9 12l2 2 4-4"/></svg></span></a>
-  <a href="#sondages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lb">Sondages</span></a>
+  <a href="#match" class="cta" aria-label="Match"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" transform="rotate(-8 12 12)"/><path d="M9 12l2 2 4-4"/></svg></span><span class="lb">Match</span></a>
   <a href="#actus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h10M7 17h6"/></svg><span class="lb">Actus</span></a>
   <a href="#voter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 13h16v7H4z"/><path d="M8 13V5h8v8"/><path d="M10 9h4"/></svg><span class="lb">Voter</span></a>
 </nav>
@@ -1685,7 +1782,7 @@ const route=()=>{
   const prevI=ALLV.findIndex(v=>$('#v-'+v).classList.contains('on')),newI=ALLV.indexOf(vis);
   document.documentElement.dataset.dir=prevI<0||prevI===newI?'':(newI>prevI?'r':'l');
   ALLV.forEach(v=>$('#v-'+v).classList.toggle('on',v===vis));
-  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const navH={positions:'candidats',sondages:'actus'}[h]||h;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navH)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#ptitle').textContent=TITLES[h]; document.title=aid&&NB[aid]?NB[aid].h+" · Présid'27":meth?"Notre méthode · Présid'27":faq?"Questions fréquentes sur la présidentielle 2027 · Présid'27":vis==='brief'?HOME_TITLE:TITLES[h]+" · Présid'27";
   movePill(); countUp($('#v-'+vis));
   if(cid)openC(cid);else $('#modal').classList.remove('on');
@@ -1694,7 +1791,8 @@ const route=()=>{
   if(h==='brief'&&!stay){hemiAnim=true;drawHemi()}
   if(!stay)window.scrollTo({top:0});
 };
-function movePill(){const a=document.querySelector('#nav a[aria-current=page]'),p=$('#pill');if(!a||a.classList.contains('cta')){p.style.opacity=0;return}p.style.opacity=1;p.style.left=a.offsetLeft+'px';p.style.width=a.offsetWidth+'px'}
+function movePill(){const a=document.querySelector('#nav a[aria-current=page]'),p=$('#pill');if(!a||a.classList.contains('cta')){p.style.opacity=0;return}p.style.opacity=1;p.style.left=a.offsetLeft+'px';p.style.width=a.offsetWidth+'px';if(SIDE()){p.style.top=a.offsetTop+'px';p.style.height=a.offsetHeight+'px';p.style.bottom='auto'}else{p.style.top=p.style.height=p.style.bottom=''}}
+const SIDE=()=>matchMedia('(min-width:1024px)').matches;
 window.addEventListener('resize',movePill);
 $('#nav').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(navigator.vibrate)try{navigator.vibrate(6)}catch(x){}if(a.getAttribute('href')==='#'+(location.hash.slice(1)||'brief')){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}});
 {const top=$('.top');addEventListener('scroll',()=>top.classList.toggle('sc',scrollY>8),{passive:true})}
