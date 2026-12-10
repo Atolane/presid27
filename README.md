@@ -88,6 +88,7 @@ Ne jamais charger une police depuis Google Fonts ou un autre site : ça envoie l
 
 ## Moteurs de recherche
 
+- Titre de la page d'accueil (onglet et Google) : « Présidentielle 2027 : candidats, sondages, programmes | Présid'27 », description de 154 caractères ; garder la page d'accueil avec ce titre (`HOME_TITLE`), les autres rubriques ont leur propre titre.
 - `robots.txt` autorise l'indexation et indique `sitemap.xml`, qui liste l'unique page (https://presid27.fr/). Les rubriques (#candidats, #sondages…) ne sont pas des pages séparées pour les moteurs. Ne pas supprimer ces deux fichiers.
 - Le site est déclaré dans Google Search Console et Bing Webmaster Tools par l'éditeur (vérification par un enregistrement TXT dans les DNS chez IONOS, à ne pas supprimer).
 
@@ -119,6 +120,7 @@ Tout est dans `index.html`, dans le bloc `DONNÉES (à mettre à jour)` en haut 
 - **Page Sondages, dans l'ordre** : « L'essentiel » (4 lignes écrites **automatiquement** à partir de `AGG`, `AGG_C` et `DUELS` : rien à rédiger à la main), « 3 mots pour tout comprendre » (moyenne, fourchette, marge d'erreur), la moyenne des agrégateurs, le détail du dernier grand sondage (`POLL_DEF`), les duels de second tour, l'humeur du pays. `AGG` : [site, date, % du 1er candidat de `AGG_C`, % du 2e, % du 3e, adresse] ; `AGG_C` liste les 3 candidats des colonnes (à changer si le trio de tête change). `DUELS` : [candidat A, % A, candidat B, % B, clé `POLLS`] ; les duels sont regroupés par enquête, et chaque clé doit exister dans `POLLS`. Garder le même candidat à gauche pour qu'on puisse comparer les lignes. Le TLDR doit reprendre les mêmes chiffres que les agrégateurs.
 - `Q` : les affirmations du quiz Match et la position de chaque candidat (`1` d'accord, `-1` contre, absent = pas de position publique)
 - `TICKER` : le bandeau « Flash » qui défile en haut du Brief (4 à 6 titres courts : rubrique, titre, lien)
+- `FAQ` : la page « Questions fréquentes » (#faq, lien depuis Voter et le bas des pages) : [groupe, [[question, réponse en HTML], …]]. Réponses courtes et neutres avec un lien officiel (service-public.gouv.fr, info.gouv.fr…). **Si une date ou une règle change** (dates de l'élection, date limite d'inscription, parrainages, liste officielle des candidats), mettre à jour la FAQ en même temps que `AGENDA` et la carte « Voter 101 ». Le site génère aussi automatiquement, à partir de `FAQ`, les données structurées FAQPage lues par Google.
 - `STORY` : la story du jour (date `d` et 4 à 6 écrans `slides`, jamais plus de 6 : le soir, un nouvel écran remplace l'écran d'actu le moins important s'il y en a déjà 6 : `k` sur-titre, `h` titre, `t` texte, `bg` couleur, `n` id de l'actu de `NEWS` dont parle l'écran : le bouton « Voir plus » ouvre sa page ; sinon `go` lien vers une rubrique)
 - `PROFILS` : « Ce que ça change pour toi », les mesures de chaque candidat par profil (lycéen, étudiant, jeune actif ; la retraite reprend le thème Retraites)
 
