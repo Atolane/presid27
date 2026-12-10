@@ -1126,6 +1126,17 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
 .srch input{width:100%;min-height:50px;padding:12px 18px 12px 46px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:500 16px Inter,sans-serif}
 .srch input:focus{outline:2px solid var(--blue2);outline-offset:2px}
 .faq .srch{margin-top:20px}
+/* Carrousels : défilement sur mobile (annule l'ancien blocage) ; flèches sur ordinateur */
+.t-une #une,.t-next #nextstep{overflow-x:auto!important;scroll-snap-type:x mandatory!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.t-une #une.drag,.t-next #nextstep.drag,#tldr.drag{scroll-snap-type:none!important;cursor:grabbing;user-select:none}
+.t-une #une,.t-next #nextstep,#v-brief .t-tldr{cursor:grab}
+.cnav{display:flex;gap:8px;margin-left:auto}
+.cnav[hidden]{display:none}
+.cbtn{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid var(--edge);background:var(--glass);color:var(--ink);cursor:pointer;transition:transform .45s var(--spring),opacity .2s,background-color .2s}
+.cbtn svg{width:18px;height:18px}
+.cbtn:hover:not(:disabled){background:var(--soft)}.cbtn:active:not(:disabled){transform:scale(.86)}
+.cbtn:disabled{opacity:.35;cursor:default}
+@media(pointer:coarse){.cnav{display:none}}
 /* Vignettes des actus (V5) */
 .ncov{position:relative;overflow:hidden;display:flex;align-items:flex-end;height:96px;background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.2),transparent 55%),linear-gradient(var(--ga,135deg),var(--c1),var(--c2));color:#fff}
 .ncov::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(var(--pa,-35deg),rgba(255,255,255,.06) 0 2px,transparent 2px 14px);pointer-events:none}
@@ -2268,6 +2279,21 @@ srch($('#gloss'),()=>document.querySelectorAll('#gloss details'),'Chercher un mo
 srch($('#faqlist'),()=>document.querySelectorAll('#faqlist details'),'Chercher une question…','Chercher dans la FAQ',()=>document.querySelectorAll('#faqlist h2.fg').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==='DETAILS'){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!any}));
 /* Changement de rubrique : on referme les tiroirs ouverts */
 addEventListener('hashchange',()=>document.querySelectorAll('dialog.drawer[open]').forEach(d=>d.close()));
+/* Carrousels (À la une, Prochaine étape, chiffres clés) : défilement au doigt sur mobile ; sur ordinateur, flèches et glisser à la souris */
+{const arrows=(sc,host)=>{if(!sc||!host)return;const w=document.createElement('div');w.className='cnav';
+  w.innerHTML='<button type="button" class="cbtn" data-d="-1" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="cbtn" data-d="1" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>';
+  host.appendChild(w);
+  const st=()=>{const max=sc.scrollWidth-sc.clientWidth;w.hidden=max<4;w.children[0].disabled=sc.scrollLeft<4;w.children[1].disabled=sc.scrollLeft>max-4};
+  w.addEventListener('click',e=>{const b=e.target.closest('.cbtn');if(!b)return;const it=sc.firstElementChild,step=it?it.getBoundingClientRect().width+12:sc.clientWidth*.8;sc.scrollBy({left:step*b.dataset.d,behavior:RMO()?'auto':'smooth'})});
+  sc.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);new MutationObserver(st).observe(sc,{childList:true});setTimeout(st,300);st()};
+ const drag=sc=>{if(!sc)return;let x0=null,l0=0,moved=false;
+  sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;x0=e.clientX;l0=sc.scrollLeft;moved=false});
+  addEventListener('pointermove',e=>{if(x0===null)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){moved=true;sc.classList.add('drag')}if(moved){sc.scrollLeft=l0-dx;e.preventDefault()}});
+  addEventListener('pointerup',()=>{if(x0===null)return;x0=null;setTimeout(()=>sc.classList.remove('drag'),0)});
+  sc.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+  sc.addEventListener('dragstart',e=>e.preventDefault())};
+ arrows($('#une'),document.querySelector('.t-une .hrow'));arrows($('#nextstep'),document.querySelector('.t-next .hrow'));
+ [$('#une'),$('#nextstep'),$('#tldr')].forEach(drag)}
 /* 10. Match : jauge du classement en direct (3 premiers) */
 {const L=$('#live');if(L){const up=()=>{const s=scores().slice(0,3);L.innerHTML=s.map(r=>{const c=by(r.id);return `<span class="lv">${av(c,30)}<i><em style="width:${r.pc}%;background:${col(c)}"></em></i><b>${r.pc} %</b></span>`}).join('');L.classList.toggle('on',s.length>0)};new MutationObserver(up).observe($('#rows'),{childList:true,subtree:true});up()}}
 }
