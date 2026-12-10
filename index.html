@@ -809,6 +809,51 @@ a{color:var(--blue2)}
 #agenda li{border-top:1px solid var(--edge)}
 #agenda li:first-child{border-top:0}
 @media(max-width:600px){#agenda{padding:2px 16px}}
+/* ===================== MOUVEMENT & APPLI (déc. 2026) =====================
+   Transitions douces entre les vues (View Transitions quand le navigateur sait faire), apparitions au défilement (.rv),
+   micro-interactions au survol et au toucher, dock avec les noms des rubriques sur téléphone. Aucune nouvelle couleur. */
+*{-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Apparition au défilement : seulement les éléments situés sous l'écran au moment où la vue s'affiche */
+.rv{opacity:0;transform:translateY(22px) scale(.985);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rvd,0ms)}
+.rv.rv-in{opacity:1;transform:none}
+/* Transitions entre les vues */
+.top{view-transition-name:appbar}.tabbar{view-transition-name:dock}
+::view-transition-old(root){animation:.2s cubic-bezier(.4,0,1,1) both vtOut}
+::view-transition-new(root){animation:.38s cubic-bezier(.2,.8,.2,1) both vtIn}
+@keyframes vtOut{to{opacity:0;transform:translateY(-8px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(14px)}}
+.vt .view.on{animation:none}
+/* Micro-interactions */
+.btn,.chip,.rsw a,.seg button,.mode,.storyrow,.cand,.cmini,.news,.card,.tabbar a,.flash a,#gloss details,.howto .card,.fam .who2 a{transition:transform .28s cubic-bezier(.2,.8,.2,1),background-color .25s,box-shadow .3s,border-color .3s,color .2s,opacity .2s}
+.btn:active,.chip:active,.rsw a:active,.seg button:active,.mode:active,.fam .who2 a:active{transform:scale(.95)}
+.cand:active,.cmini:active,.news:active,.storyrow:active,.tldr .card:active{transform:scale(.985)}
+@media(hover:hover){
+ .btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(107,91,250,.85)}
+ .btn.ghost:hover{box-shadow:none;background:var(--soft)}
+ .tldr .card:hover,.pgrid .card:hover,.fams .card:hover,.stats>*:hover,.lex dl>div:hover{transform:translateY(-4px);border-color:light-dark(rgba(85,68,242,.25),rgba(178,168,255,.25))}
+ .storyrow:hover{transform:translateY(-2px)}
+ .fam .who2 a:hover{transform:translateY(-1px)}
+ .mode:hover{transform:rotate(-12deg)}
+ #cards .cand:hover .av,.mini .cmini:hover .av{transform:scale(1.06)}
+ .av{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+ #feed .news:hover h3 a,#une .news:hover h3 a{color:var(--blue2)}
+}
+.qc{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+/* Dock sur téléphone : icône + nom, plus intuitif */
+@media(max-width:600px){
+ .tabbar{padding:6px;gap:2px}
+ .tabbar a:not(.cta){width:62px;height:54px;flex-direction:column;gap:4px;border-radius:20px}
+ .tabbar a:not(.cta) .lb{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font:600 10.5px/1 Inter,sans-serif;letter-spacing:.01em}
+ .tabbar a::after{display:none}
+ .tabbar .pill{top:6px;bottom:6px;border-radius:20px}
+ .tabbar a svg{width:21px;height:21px}
+ .tabbar .cta{width:56px;margin-inline:4px}.tabbar .cta span:not(.lb){width:48px;height:48px}
+}
+@media(max-width:360px){.tabbar a:not(.cta){width:56px}.tabbar .cta{width:52px}.tabbar .cta span:not(.lb){width:44px;height:44px}}
+/* Petit écran en hauteur : dock compact (icônes seules, noms lus par les lecteurs d'écran) */
+@media(max-width:600px) and (max-height:700px){.tabbar{padding:5px}.tabbar a:not(.cta){height:44px;width:46px}.tabbar a:not(.cta) .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.tabbar .pill{top:5px;bottom:5px}.tabbar .cta span:not(.lb){width:44px;height:44px}#v-match h2{font-size:24px}#v-match .lede{margin-bottom:8px}}
 </style>
 <section class="view" id="v-actus" aria-label="Actualités">
   <nav class="rsw" aria-label="Actus et sondages"><a href="#actus" aria-current="page">Actus</a><a href="#sondages">Sondages</a></nav>
@@ -1817,7 +1862,16 @@ const gcCount=()=>{try{
   if(navigator.webdriver)q.set('b','153');
   const i=new Image();i.referrerPolicy='no-referrer-when-downgrade';i.src=GC+'?'+q;
 }catch(e){}};
-window.addEventListener('hashchange',()=>{route();gcCount()});route();gcCount();
+/* Transitions douces entre les vues + apparitions au défilement */
+const RMO=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rvIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-in');rvIO.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.06}):null;
+const RVSEL='.card,.sec>h2,.sec>.lede,.mh,.tldr>*,#cards .cand,.mini .cmini,#feed .news,#une .news,#gloss details,#agenda li,.howto .card,.rows .r,.psum li,.faq details,.dlab,.split,.stats>*,.lex dl>div';
+const reveal=()=>{if(!rvIO||RMO())return;const v=document.querySelector('.view.on');if(!v)return;let n=0;v.querySelectorAll(RVSEL).forEach(el=>{if(el.classList.contains('rv')||el.closest('.rv:not(.rv-in)'))return;const r=el.getBoundingClientRect();if(!r.height||r.top<innerHeight*.92)return;el.classList.add('rv');el.style.setProperty('--rvd',(n++%4)*60+'ms');rvIO.observe(el)})};
+{let t=null;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(reveal,60)}).observe($('main'),{childList:true,subtree:true})}
+const go=()=>{route();gcCount();requestAnimationFrame(reveal)};
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);const overlay=h.startsWith('candidat-')||(MOB()&&h.startsWith('actu-'))||$('#modal').classList.contains('on')||$('#amodal').classList.contains('on');
+  if(document.startViewTransition&&!RMO()&&!overlay){document.documentElement.classList.add('vt');const t=document.startViewTransition(go);t.finished.finally(()=>document.documentElement.classList.remove('vt'))}else go()});
+route();gcCount();requestAnimationFrame(reveal);
 /* Message d'accueil, affiché une seule fois (première visite) */
 if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.userAgent)){store.set('p27hello','1');setTimeout(()=>{
   $('#sheet').innerHTML=`<div class="hello"><div class="hh"><img src="icon-192.png" alt=""><div><h2 id="mtitle">Bienvenue sur Présid'27</h2><span>La présidentielle 2027, simplement.</span></div></div><ul><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>À quoi ça sert</b>L'essentiel de la campagne en 30 secondes par jour : actus, sondages expliqués, propositions des candidats et ce qu'elles changent pour toi. Le Match te dit de qui tu es proche.</div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><div><b>Neutre, promis</b>Même traitement pour tous les candidats, aucun parti derrière. Chaque info renvoie à sa source. <a href="#methode" id="hmeth">Notre méthode</a></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5v.01"/></svg></span><div><b>Une erreur ?</b>Une info fausse, une source pas fiable, un oubli : viens me voir, je corrige.</div></li></ul><button class="btn" id="hok">C'est parti</button><p class="hf">Sans pub · sans compte · sans cookie</p></div>`;
