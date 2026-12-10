@@ -197,7 +197,6 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.flash .win{overflow-x:auto}.flash .rail{animation:none}}
 </style>
 <section class="view" id="v-brief" aria-label="Brief">
-  
   <style>
   .inst{display:none;align-items:center;gap:12px;margin-bottom:14px;padding:12px 14px;border-radius:20px;background:var(--ink);color:var(--bg)}
   .inst.on{display:flex}
@@ -209,17 +208,23 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
   .guide .ico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--soft);vertical-align:middle;margin:0 2px}
   </style>
   <div class="inst" id="inst" role="region" aria-label="Installer l'appli"><img src="icon-192.png" alt=""><span style="flex:1"><b>Installe l'appli</b><small id="insttxt">Sur ton écran d'accueil, gratuit.</small></span><button class="btn" id="instbtn">Installer</button><button class="x2" id="instx" aria-label="Masquer">×</button></div>
-  
-  <div class="count hero3">
+  <div class="bento bh">
+    <div class="flash t-flash" id="flash" role="region" aria-label="Les infos importantes du moment"><span class="lab"><i aria-hidden="true"></i>Flash</span><div class="win"><div class="rail" id="rail"></div></div></div>
+    <a class="tile t-match" href="#match" aria-label="Faire le Match : de qui es-tu le plus proche ?">
+      <span class="tm-k">Match</span>
+      <h2>Match : de qui es-tu le plus proche ?</h2>
+      <p>50 affirmations, 14 thèmes, environ 5 minutes.</p>
+      <span class="tm-btn">Faire le Match <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <div class="count tile t-count">
       <small>Avant le 1er tour de la présidentielle</small>
       <div class="big" id="jbig">J-…</div>
       <p>1er tour le <b>dim. 18 avril 2027</b><br>2nd tour le <b>dim. 2 mai</b></p>
       <small class="tk">Ouverture des bureaux de vote dans</small><div class="tick" aria-label="Temps restant avant l'ouverture des bureaux de vote"><span><b id="td">–</b>jours</span><span><b id="th">–</b>heures</span><span><b id="tm">–</b>min</span><span><b id="ts">–</b>sec</span></div>
-      <button class="storyrow" id="storyopen" aria-label="Voir la story du jour"><span class="ring" id="ring"><span>Story</span></span><span><b>Story du jour</b><small id="storysub">Le point présidentielle en 30 secondes</small></span></button>
     </div>
-  <div class="flash" id="flash" role="region" aria-label="Les infos importantes du moment"><span class="lab"><i aria-hidden="true"></i>Flash</span><div class="win"><div class="rail" id="rail"></div></div></div>
-    <div class="tldr" id="tldr"></div>
-    <div class="card hemi">
+    <button class="storyrow tile t-story" id="storyopen" aria-label="Voir la story du jour"><span class="ring" id="ring"><span>Story</span></span><span><b>Story du jour</b><small id="storysub">Le point présidentielle en 30 secondes</small></span></button>
+    <div class="tldr t-tldr" id="tldr"></div>
+    <div class="card hemi t-hemi">
       <h3>Qui mène dans les sondages ?</h3>
       <div class="src">Chaque bulle est un candidat, rangé de la gauche (à gauche) à la droite (à droite). Touche une bulle pour ouvrir sa fiche.</div>
       <div class="leg">
@@ -232,14 +237,12 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
       <div id="hemimeta"></div>
       <a href="#echiquier" style="display:inline-block;font-weight:700;font-size:14px;padding:10px 0;margin:-6px 0 0">Comprendre l'échiquier gauche-droite →</a>
     </div>
-
-  <div class="sec two">
-    <div>
+    <div class="tile t-une">
       <h2>À la une</h2>
       <p class="lede">Les trois dernières infos majeures. Tout le fil est dans Actus.</p>
       <div class="feed" id="une"></div>
     </div>
-    <div>
+    <div class="tile t-next">
       <h2>Prochaine étape</h2>
       <p class="lede">La suite du calendrier est dans Voter.</p>
       <div id="nextstep"></div>
@@ -473,35 +476,36 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 </style>
 <section class="view" id="v-sondages" aria-label="Sondages">
   <nav class="rsw" aria-label="Actus et sondages"><a href="#actus">Actus</a><a href="#sondages" aria-current="page">Sondages</a></nav>
-  <h2>Ce que disent les sondages</h2>
-  <p class="lede">Un sondage, c'est une photo à un instant T, pas une prédiction. D'abord l'essentiel en 4 lignes, puis le détail.</p>
-  <div class="card psum">
+  <div class="bhead"><h2>Ce que disent les sondages</h2>
+  <p class="lede">Un sondage, c'est une photo à un instant T, pas une prédiction. D'abord l'essentiel en 4 lignes, puis le détail.</p></div>
+  <div class="bento bs">
+    <div class="card psum t-psum">
     <h3>L'essentiel</h3>
     <ol id="psum"></ol>
   </div>
-  <details class="card mfold lex" open>
-    <summary><h3>3 mots pour tout comprendre</h3></summary>
-    <dl>
-      <div><dt>Moyenne</dt><dd>Des sites (les « agrégateurs ») combinent tous les sondages récents pour donner un seul chiffre par candidat. C'est le chiffre le plus simple à retenir.</dd></div>
-      <div><dt>Fourchette</dt><dd>Un même sondage teste plusieurs listes de candidats (par exemple avec ou sans tel candidat au centre). Le score change selon la liste : on montre le plus bas et le plus haut.</dd></div>
-      <div><dt>Marge d'erreur</dt><dd>On interroge quelques milliers de personnes, pas tout le pays. Le vrai score peut donc être de 1 à 3 points au-dessus ou en dessous.</dd></div>
-    </dl>
-  </details>
-  <details class="card mfold sec" open><summary><h3>La moyenne des sondages</h3></summary><p class="src">Chiffre calculé par chacun de ces sites à partir de tous les sondages publiés ces dernières semaines. Les 3 sites n'utilisent pas exactement les mêmes sondages ni la même méthode, d'où de petites différences.</p><table class="stack" id="agg"></table><div class="pmbox"><p>Une moyenne n'est pas un sondage : elle combine plusieurs enquêtes qui ont chacune leur marge d'erreur, d'environ ±1 à ±3 points. La méthode de chaque agrégateur est détaillée sur son site.</p></div></details>
-  <div class="card sec">
+    <button class="tile tdrw t-lex" type="button" data-open="dlg-lex" aria-haspopup="dialog"><b>3 mots pour tout comprendre</b><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="tile tdrw t-moy" type="button" data-open="dlg-moy" aria-haspopup="dialog"><b>La moyenne des sondages</b><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <button class="tile tdrw t-hum" type="button" data-open="dlg-hum" aria-haspopup="dialog"><b>L'humeur du pays</b><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="card t-det">
     <h3>1er tour : le détail du dernier grand sondage</h3>
     <p class="src" id="pdet"></p>
     <div class="rows" id="polls"></div>
     <div class="axis"><span></span><div><span>0 %</span><span>10</span><span>20</span><span>30</span><span>40 %</span></div><span></span></div>
     <div id="pm1"></div>
   </div>
-  <div class="card sec"><h3>Second tour : les duels testés</h3><p class="src">Si le second tour opposait ces deux candidats. Les résultats changent selon l'institut : compare les lignes.</p><div id="duels"></div><div id="pm2"></div></div>
-  <details class="sec mfold" open>
-    <summary><h2>L'humeur du pays</h2></summary>
+    <div class="card t-duel"><h3>Second tour : les duels testés</h3><p class="src">Si le second tour opposait ces deux candidats. Les résultats changent selon l'institut : compare les lignes.</p><div id="duels"></div><div id="pm2"></div></div>
+  </div>
+  <dialog class="drawer" id="dlg-lex" aria-labelledby="dlg-lex-t"><div class="dh"><h2 id="dlg-lex-t">3 mots pour tout comprendre</h2><button class="dx" type="button" data-close aria-label="Fermer">×</button></div><div class="db"><div class="lex"><dl>
+      <div><dt>Moyenne</dt><dd>Des sites (les « agrégateurs ») combinent tous les sondages récents pour donner un seul chiffre par candidat. C'est le chiffre le plus simple à retenir.</dd></div>
+      <div><dt>Fourchette</dt><dd>Un même sondage teste plusieurs listes de candidats (par exemple avec ou sans tel candidat au centre). Le score change selon la liste : on montre le plus bas et le plus haut.</dd></div>
+      <div><dt>Marge d'erreur</dt><dd>On interroge quelques milliers de personnes, pas tout le pays. Le vrai score peut donc être de 1 à 3 points au-dessus ou en dessous.</dd></div>
+    </dl></div></div></dialog>
+  <dialog class="drawer" id="dlg-moy" aria-labelledby="dlg-moy-t"><div class="dh"><h2 id="dlg-moy-t">La moyenne des sondages</h2><button class="dx" type="button" data-close aria-label="Fermer">×</button></div><div class="db"><p class="src">Chiffre calculé par chacun de ces sites à partir de tous les sondages publiés ces dernières semaines. Les 3 sites n'utilisent pas exactement les mêmes sondages ni la même méthode, d'où de petites différences.</p><table class="stack" id="agg"></table><div class="pmbox"><p>Une moyenne n'est pas un sondage : elle combine plusieurs enquêtes qui ont chacune leur marge d'erreur, d'environ ±1 à ±3 points. La méthode de chaque agrégateur est détaillée sur son site.</p></div></div></dialog>
+  <dialog class="drawer" id="dlg-hum" aria-labelledby="dlg-hum-t"><div class="dh"><h2 id="dlg-hum-t">L'humeur du pays</h2><button class="dx" type="button" data-close aria-label="Fermer">×</button></div><div class="db">
     <p class="lede">Même enquête Ipsos/CEVIPOF : ce qui pèsera dans le vote.</p>
     <div class="stats" id="mood"></div>
     <div id="pm3"></div>
-  </details>
+  </div></dialog>
 </section>
 
 <!-- ===================== ACTUS ===================== -->
@@ -854,6 +858,123 @@ html{scroll-behavior:smooth}
 @media(max-width:360px){.tabbar a:not(.cta){width:56px}.tabbar .cta{width:52px}.tabbar .cta span:not(.lb){width:44px;height:44px}}
 /* Petit écran en hauteur : dock compact (icônes seules, noms lus par les lecteurs d'écran) */
 @media(max-width:600px) and (max-height:700px){.tabbar{padding:5px}.tabbar a:not(.cta){height:44px;width:46px}.tabbar a:not(.cta) .lb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.tabbar .pill{top:5px;bottom:5px}.tabbar .cta span:not(.lb){width:44px;height:44px}#v-match h2{font-size:24px}#v-match .lede{margin-bottom:8px}}
+/* ===================== ARCHITECTURE V4 « BENTO » (déc. 2026) =====================
+   Grilles Bento de tuiles de tailles variées, Match en action principale, tiroirs (<dialog class="drawer">) pour le secondaire,
+   barre d'onglets pleine largeur en bas sur mobile (Match surélevé au centre), rail fin d'icônes à gauche sur ordinateur.
+   Mêmes couleurs que le thème « sombre premium ». */
+.tile{display:block;position:relative;border-radius:28px;padding:var(--pad);background-color:var(--glass);border:1px solid var(--edge);color:inherit;text-decoration:none;text-align:left;font:inherit;overflow:hidden}
+button.tile{cursor:pointer;width:100%}
+.bento{display:grid;gap:var(--gap)}
+.bento>*{min-width:0;margin:0!important}
+.bhead{margin-bottom:clamp(20px,3vw,32px)}.bhead .lede{margin-bottom:0}
+/* ---------- Accueil ---------- */
+.bh{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"flash flash flash flash" "match match count count" "match match story story" "tldr tldr tldr tldr" "hemi hemi hemi hemi" "une une next next"}
+.t-flash{grid-area:flash}.t-match{grid-area:match}.t-count{grid-area:count}.t-story{grid-area:story}.t-tldr{grid-area:tldr}.t-hemi{grid-area:hemi}.t-une{grid-area:une}.t-next{grid-area:next}
+.t-match{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:clamp(300px,34vw,460px);padding:clamp(26px,3.4vw,44px);background:var(--grad);border:0;color:#fff;box-shadow:0 30px 70px -34px rgba(107,91,250,.9)}
+.t-match::before{content:"";position:absolute;right:-12%;top:-18%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,95,162,.55),rgba(212,25,95,0) 70%);pointer-events:none}
+.t-match::after{content:"";position:absolute;right:8%;top:12%;width:30%;aspect-ratio:.72;border-radius:22px;border:2px solid rgba(255,255,255,.35);transform:rotate(10deg);pointer-events:none}
+.t-match>*{position:relative}
+.t-match .tm-k{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16)}
+.t-match h2{font-size:clamp(30px,3.6vw,52px);max-width:14ch;color:#fff}
+.t-match p{margin:0;font-size:clamp(15px,1.3vw,18px);max-width:34ch}
+.t-match .tm-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:12px 22px;border-radius:999px;background:#fff;color:#4a39e6;font-weight:800;font-size:16px;transition:transform .3s cubic-bezier(.2,.8,.2,1),gap .3s}
+.t-match .tm-btn svg{width:18px;height:18px}
+@media(hover:hover){.t-match:hover{transform:translateY(-4px) scale(1.005)}.t-match:hover .tm-btn{gap:16px}}
+.t-match:active{transform:scale(.985)}
+.count.t-count{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:center;padding:var(--pad);background:var(--glass);color:var(--ink);box-shadow:none;border:1px solid var(--edge);min-height:0}
+.count.t-count::after{opacity:.35}
+.t-count .big{font-size:clamp(64px,7.5vw,112px);background:none}
+.t-count p{font-size:clamp(15px,1.3vw,17px)}
+.t-count small{opacity:1;color:var(--mute)}
+.t-count .tick span{background:var(--soft)}
+.t-count .tick b{font-size:clamp(20px,2vw,28px)}
+.storyrow.t-story{display:flex;align-items:center;gap:16px;width:100%;margin:0;padding:18px 22px}
+.t-tldr{grid-template-columns:repeat(4,minmax(0,1fr))}
+.t-hemi{border-radius:28px}
+.t-une h2,.t-next h2,.t-agenda h2,.t-v101 h2{font-size:clamp(24px,2.4vw,32px)}
+.t-une .lede,.t-next .lede,.t-agenda .lede,.t-v101 .lede{font-size:15px;margin:8px 0 18px}
+.t-une #une,.t-next #nextstep{border-radius:20px}
+.t-next .card:first-child{background:var(--grad)!important;border:0}
+@media(max-width:1023px){.bh{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"flash flash" "count count" "match match" "story story" "tldr tldr" "hemi hemi" "une une" "next next"}.t-tldr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.t-match{min-height:300px}.count.t-count{grid-template-columns:minmax(0,1fr)}.t-tldr{display:flex}}
+/* ---------- Sondages ---------- */
+.bs{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"psum psum lex" "psum psum moy" "psum psum hum" "det det duel"}
+.t-psum{grid-area:psum}.t-lex{grid-area:lex}.t-moy{grid-area:moy}.t-hum{grid-area:hum}.t-det{grid-area:det}.t-duel{grid-area:duel}
+@media(max-width:1023px){.bs{grid-template-columns:minmax(0,1fr);grid-template-areas:"psum" "lex" "moy" "hum" "det" "duel"}}
+/* Tuiles qui ouvrent un tiroir ou une page */
+.tdrw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding:20px 24px}
+.tdrw b{font-size:clamp(17px,1.5vw,20px);font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.tdrw .tsub{display:block;margin-top:6px;font-size:14px;color:var(--mute);line-height:1.45}
+.tdrw .tarr{flex:none;width:22px;height:22px;color:var(--blue2);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.tdrw:hover{transform:translateY(-3px);border-color:light-dark(rgba(85,68,242,.25),rgba(178,168,255,.25))}.tdrw:hover .tarr{transform:translateX(4px)}}
+.tdrw:active{transform:scale(.98)}
+/* ---------- Voter ---------- */
+.bv{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense}
+.t-agenda{grid-column:span 2;grid-row:span 4}
+.t-v101{grid-column:span 2;padding:6px 4px 0}
+.bv .howto{display:contents}
+.bv .howto .card{grid-column:span 1;border:1px solid var(--edge);border-radius:28px;background-color:var(--glass);padding:var(--pad)}
+.t-dico{grid-column:span 2}
+.t-faq,.t-meth{grid-column:span 1}
+.t-agenda #agenda{background:transparent;border:0;padding:0;border-radius:0}
+@media(max-width:1023px){.bv{grid-template-columns:repeat(2,minmax(0,1fr))}.t-agenda,.t-v101,.t-dico{grid-column:span 2}.t-agenda{grid-row:auto}.bv .howto .card{grid-column:span 2}}
+/* ---------- Actus : actu vedette + grille ---------- */
+@media(min-width:900px){
+ #feed{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);background:transparent;border:0;border-radius:0;overflow:visible}
+ #feed .news{display:flex;flex-direction:column;gap:6px;padding:22px 24px;border:1px solid var(--edge);border-radius:24px;background-color:var(--glass)}
+ #feed .news:first-child{grid-column:span 2;padding:clamp(26px,3vw,40px);background:light-dark(rgba(85,68,242,.07),rgba(178,168,255,.08))}
+ #feed .news:first-child h3{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.02em}
+ #feed .news:first-child>div>p:not(.src):not(.why){-webkit-line-clamp:4;font-size:16.5px}
+ #feed .news>time{padding-top:0}
+}
+@media(min-width:1280px){#feed{grid-template-columns:repeat(3,minmax(0,1fr))}#feed .news:first-child{grid-column:span 2;grid-row:span 2;justify-content:flex-end}}
+/* ---------- Tiroirs ---------- */
+dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(560px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;padding:0;border:0;border-left:1px solid var(--edge);background:light-dark(#ffffff,#0e1029);color:var(--ink);overflow:hidden;display:none;flex-direction:column}
+dialog.drawer[open]{display:flex;animation:drIn .42s cubic-bezier(.2,.8,.2,1)}
+dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadeIn .3s ease}
+@keyframes drIn{from{transform:translateX(40px);opacity:0}}
+@keyframes fadeIn{from{opacity:0}}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px 14px}
+.drawer .dh h2{font-size:clamp(24px,3vw,32px)}
+.drawer .dx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+.drawer .db{flex:1;overflow:auto;padding:0 24px 32px;overscroll-behavior:contain}
+.drawer .db>.lede{margin-top:0}
+.drawer #gloss{border-radius:20px}
+.drawer .lex dl{grid-template-columns:minmax(0,1fr);margin-top:4px}
+.drawer .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){
+ dialog.drawer{inset:auto 0 0 0;width:100vw;height:auto;max-height:88dvh;border-left:0;border-top:1px solid var(--edge);border-radius:28px 28px 0 0}
+ dialog.drawer[open]{animation:drUp .42s cubic-bezier(.2,.8,.2,1)}
+ @keyframes drUp{from{transform:translateY(60px);opacity:0}}
+ .drawer .dh::before{content:"";position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--edge)}
+ .drawer .db{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}
+/* ---------- Navigation : barre d'onglets pleine largeur (mobile, tablette) ---------- */
+@media(max-width:1023px){
+ .tabbar{left:0;right:0;bottom:0;margin:0;width:100%;max-width:none;justify-content:space-around;align-items:flex-end;gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;border:0;border-top:1px solid var(--edge);background:light-dark(rgba(255,255,255,.82),rgba(12,13,36,.82));box-shadow:0 -12px 40px -24px rgba(5,6,25,.6)}
+ .tabbar a:not(.cta){flex:1 1 0;width:auto;max-width:96px;height:56px;flex-direction:column;gap:4px;border-radius:18px;color:var(--mute)}
+ .tabbar a:not(.cta) .lb{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font:600 11px/1 Inter,sans-serif}
+ .tabbar a[aria-current=page]{color:var(--ink)}
+ .tabbar a::after{display:none}
+ .tabbar .pill{top:6px;bottom:auto;height:56px;border-radius:18px;background:light-dark(rgba(85,68,242,.10),rgba(255,255,255,.08))}
+ .tabbar .cta{flex:0 0 auto;width:76px;height:auto;flex-direction:column;gap:5px;margin:0}
+ .tabbar .cta span:not(.lb){width:58px;height:58px;margin-top:-26px;border:4px solid var(--bg)}
+ .tabbar .cta .lb{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip-path:none!important;font:700 11px/1 Inter,sans-serif;color:var(--ink);background:none!important;box-shadow:none!important;display:block;border-radius:0}
+}
+@media(max-width:1023px) and (max-height:700px){.tabbar a:not(.cta){height:46px}.tabbar a:not(.cta) .lb{position:static;width:auto;height:auto;clip-path:none;font-size:10px}.tabbar .cta .lb{display:none!important}.tabbar .cta span:not(.lb){width:50px;height:50px;margin-top:-18px}.tabbar .pill{height:46px}}
+/* ---------- Navigation : rail fin à gauche (ordinateur) ---------- */
+@media(min-width:1024px){
+ :root{--sbw:96px}
+ .tabbar{width:var(--sbw);padding:20px 10px;align-items:stretch;gap:6px}
+ .tabbar .sbhead{order:-2;justify-content:center;padding:0 0 22px;font-size:0;gap:0}
+ .tabbar .sbhead img{width:40px;height:40px;border-radius:12px}
+ .tabbar a{flex-direction:column;justify-content:center;gap:6px;height:66px;padding:0 4px;border-radius:18px;font:600 11.5px/1.1 Inter,sans-serif;text-align:center}
+ .tabbar a svg{width:22px;height:22px}
+ .tabbar .pill{border-radius:18px}
+ .tabbar .cta{order:-1;height:80px;margin:0 0 10px}
+ .tabbar .cta span:not(.lb){width:46px;height:46px;border-radius:16px}
+ .tabbar .cta svg{width:22px;height:22px}
+}
 </style>
 <section class="view" id="v-actus" aria-label="Actualités">
   <nav class="rsw" aria-label="Actus et sondages"><a href="#actus" aria-current="page">Actus</a><a href="#sondages">Sondages</a></nav>
@@ -936,32 +1057,25 @@ html{scroll-behavior:smooth}
 
 <!-- ===================== VOTER ===================== -->
 <section class="view" id="v-voter" aria-label="Voter">
-  <h2 style="margin-bottom:6px">Voter, mode d'emploi</h2>
-  <p class="lede">L'agenda complet, comment voter et les mots de la campagne.</p>
-  <div class="two">
-    <div>
-      <h2>Agenda</h2>
+  <div class="bhead"><h2 style="margin-bottom:6px">Voter, mode d'emploi</h2>
+  <p class="lede">L'agenda complet, comment voter et les mots de la campagne.</p></div>
+  <div class="bento bv">
+    <div class="tile t-agenda"><h2>Agenda</h2>
       <p class="lede">Les prochaines échéances qui comptent, de la politique en général jusqu'au second tour.</p>
       <ul class="tl" id="agenda"></ul>
     </div>
-    <div>
-      <h2>Voter 101</h2>
-      <p class="lede">Le minimum pour ne pas rater ta première (ou deuxième) présidentielle.</p>
-      <div class="howto">
-        <div class="card"><h3>S'inscrire sur les listes</h3>À 18 ans tu es en principe inscrit d'office si tu as fait ton recensement. Sinon : en ligne, en mairie ou par courrier, jusqu'au <b>vendredi 12 mars 2027</b> (même date partout depuis juillet 2026). Vérifie ta situation sur <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/N47">service-public.gouv.fr</a>.</div>
+    <div class="t-v101"><h2>Voter 101</h2>
+      <p class="lede">Le minimum pour ne pas rater ta première (ou deuxième) présidentielle.</p></div>
+    <div class="howto"><div class="card"><h3>S'inscrire sur les listes</h3>À 18 ans tu es en principe inscrit d'office si tu as fait ton recensement. Sinon : en ligne, en mairie ou par courrier, jusqu'au <b>vendredi 12 mars 2027</b> (même date partout depuis juillet 2026). Vérifie ta situation sur <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/N47">service-public.gouv.fr</a>.</div>
         <div class="card"><h3>Absent le jour J ?</h3>Fais une procuration sur <a href="https://www.maprocuration.gouv.fr">maprocuration.gouv.fr</a>, puis valide-la au commissariat ou à la gendarmerie. Le mandataire peut voter dans une autre commune que la tienne.</div>
         <div class="card"><h3>Encore une question ?</h3>Qui peut voter, quoi apporter, 18 ans entre les deux tours, vote blanc, résultats… <a href="#faq">Toutes les réponses dans la FAQ</a>.</div>
-        <div class="card"><h3>Les 500 parrainages</h3>Pour être sur le bulletin, chaque candidat doit réunir 500 signatures d'élus d'au moins 30 départements ou collectivités, envoyées au Conseil constitutionnel avant le <b>12 mars 2027 à 18 h</b>.</div>
-      </div>
-    </div>
+        <div class="card"><h3>Les 500 parrainages</h3>Pour être sur le bulletin, chaque candidat doit réunir 500 signatures d'élus d'au moins 30 départements ou collectivités, envoyées au Conseil constitutionnel avant le <b>12 mars 2027 à 18 h</b>.</div></div>
+    <button class="tile tdrw t-dico" type="button" data-open="dlg-dico" aria-haspopup="dialog"><span><b>Le dico de la campagne</b><span class="tsub">Les mots que tu vas entendre partout d'ici avril.</span></span><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <a class="tile tdrw t-faq" href="#faq"><b>Questions fréquentes</b><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="tile tdrw t-meth" href="#methode"><b>Notre méthode</b><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-
-  <div class="sec">
-    <h2>Le dico de la campagne</h2>
-    <p class="lede">Les mots que tu vas entendre partout d'ici avril.</p>
-    <div class="gloss" id="gloss"></div>
-    <p class="src" style="margin-top:24px">Présid'27 ne collecte aucune donnée personnelle : juste un comptage anonyme des visites, sans cookie. <a href="#faq">Questions fréquentes</a> · <a href="#methode">Notre méthode</a> · <a href="https://tally.so/r/8NKV75?page=/" target="_blank" rel="noopener">Signaler un problème</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
-  </div>
+  <p class="src" style="margin-top:24px">Présid'27 ne collecte aucune donnée personnelle : juste un comptage anonyme des visites, sans cookie. <a href="#faq">Questions fréquentes</a> · <a href="#methode">Notre méthode</a> · <a href="https://tally.so/r/8NKV75?page=/" target="_blank" rel="noopener">Signaler un problème</a> · <button class="lnk" data-privacy>Confidentialité et mentions</button></p>
+  <dialog class="drawer" id="dlg-dico" aria-labelledby="dlg-dico-t"><div class="dh"><h2 id="dlg-dico-t">Le dico de la campagne</h2><button class="dx" type="button" data-close aria-label="Fermer">×</button></div><div class="db"><div class="gloss" id="gloss"></div></div></dialog>
 </section>
 
 </main>
@@ -1862,6 +1976,10 @@ const gcCount=()=>{try{
   if(navigator.webdriver)q.set('b','153');
   const i=new Image();i.referrerPolicy='no-referrer-when-downgrade';i.src=GC+'?'+q;
 }catch(e){}};
+/* Tiroirs (dialog) : bouton [data-open] -> ouvre, [data-close] ou clic sur le fond -> ferme */
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){const d=document.getElementById(o.dataset.open);if(d&&!d.open){d.showModal();d.querySelector('.db').scrollTop=0}return}
+  const c=e.target.closest('[data-close]');if(c){c.closest('dialog').close();return}
+  if(e.target.matches('dialog.drawer[open]')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
 /* Transitions douces entre les vues + apparitions au défilement */
 const RMO=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rvIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rv-in');rvIO.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px',threshold:.06}):null;
