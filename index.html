@@ -364,7 +364,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
   <div class="sub" data-sub="duel">
   <div>
     <p class="lede">Deux candidats face à face, sur tous les thèmes.</p>
-    <div class="bar"><select class="sel" id="d1" aria-label="Candidat 1"></select><select class="sel" id="d2" aria-label="Candidat 2"></select></div>
+    <div class="bar vsbar"><select class="sel" id="d1" aria-label="Candidat 1"></select><span class="vs" aria-hidden="true">VS</span><select class="sel" id="d2" aria-label="Candidat 2"></select></div>
     <table class="stack" id="dtab"></table>
   </div>
   </div>
@@ -434,7 +434,8 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
   <h2>Match : de qui es-tu le plus proche ?</h2>
   <p class="lede">50 affirmations, 14 thèmes, environ 5 minutes. Tes réponses sont comparées aux <b id="mainn">8</b> principaux candidats. Glisse à droite si t'es d'accord, à gauche sinon, et touche <b>i</b> si c'est pas clair. Tu peux t'arrêter quand tu veux. <a href="#methode">Comment c'est calculé</a></p>
   <div class="mwrap">
-    <div>
+    <div class="mleft">
+      <div class="live" id="live" aria-label="Classement en direct" aria-live="polite"></div>
       <div class="deck" id="deck"></div>
       <div class="mb"><button class="btn no" id="bno">Pas d'accord</button><button class="btn skip" id="bskip">Je passe</button><button class="btn" id="byes">D'accord</button></div>
       <div class="prog"><i id="prog" style="width:0"></i></div>
@@ -975,6 +976,158 @@ dialog.drawer::backdrop{background:rgba(5,6,25,.5);-webkit-backdrop-filter:blur(
  .tabbar .cta span:not(.lb){width:46px;height:46px;border-radius:16px}
  .tabbar .cta svg{width:22px;height:22px}
 }
+/* ===================== V5 « APPLI » (déc. 2026) =====================
+   Système commun : bouton (i) qui ouvre un tiroir, ligne légale courte des sondages (.pmini) toujours visible,
+   effets ressort, dock flottant à icônes animées. Puis une section par page. Mêmes couleurs. */
+:root{--spring:cubic-bezier(.34,1.56,.64,1)}
+.hrow{display:flex;align-items:center;gap:12px}
+.hrow>h1,.hrow>h2,.hrow>h3{margin:0;min-width:0}
+#cards .cand .who span{line-height:1.35}
+.ib{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:34px;height:34px;padding:0;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--blue2);font:700 13px/1 Inter,sans-serif;cursor:pointer;transition:transform .45s var(--spring),background-color .2s}
+.ib .ii{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:light-dark(rgba(85,68,242,.12),rgba(178,168,255,.16));font:800 12px/1 Georgia,serif;font-style:italic}
+.ib.ibt{width:auto;padding:0 14px 0 8px}
+.ib:hover{background:var(--soft)}.ib:active{transform:scale(.88)}
+.pmini{margin:12px 0 0;font-size:11.5px;line-height:1.5;color:var(--mute)}
+.pmini a{color:var(--mute)}
+.pmini .ib{width:auto;height:26px;padding:0 10px 0 4px;margin-left:6px;vertical-align:middle;font-size:11.5px}.pmini .ib::after{content:"Fiche"}.pmini .ib .ii{width:18px;height:18px;font-size:11px}
+/* Ressorts */
+.tile,.card,.btn,.chip,.ib,.cand,.cmini,.news,.storyrow,.rsw a,.seg button,.tabbar a,.flip{transition:transform .5s var(--spring),background-color .25s,box-shadow .3s,border-color .3s,color .2s,opacity .25s}
+.btn:active,.chip:active,.rsw a:active,.seg button:active{transform:scale(.92)}
+.tile:active,.cand:active,.cmini:active,.news:active,.storyrow:active,.flip:active,.step summary:active{transform:scale(.96)}
+#hemi a circle{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--spring),opacity .3s}
+#hemi a:hover circle,#hemi a:focus-visible circle{transform:scale(1.14)}
+#hemi a{transition:opacity .35s ease}
+#hemi a.dim{opacity:.13}
+/* ---------- Navigation flottante (mobile, tablette) ---------- */
+@keyframes navpop{0%{transform:scale(.7) translateY(4px)}60%{transform:scale(1.18) translateY(-3px)}100%{transform:scale(1.08) translateY(-1px)}}
+@media(max-width:1023px){
+ .tabbar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;border-radius:30px;border:1px solid var(--edge);padding:6px;box-shadow:0 18px 44px -18px rgba(5,6,25,.75)}
+ .tabbar a[aria-current=page] svg{animation:navpop .55s var(--spring) both}
+ .tabbar a:not(.cta)[aria-current=page]::after{content:"";display:block;position:absolute;top:7px;right:calc(50% - 17px);width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px light-dark(#fff,#0c0d24)}
+ .tabbar .cta span:not(.lb){margin-top:-24px;border-color:transparent;box-shadow:0 12px 26px -10px rgba(107,91,250,.95)}
+}
+@media(min-width:1024px){.tabbar{border-right:0;background:light-dark(rgba(255,255,255,.4),rgba(10,11,32,.4))}.tabbar a[aria-current=page] svg{animation:navpop .55s var(--spring) both}}
+/* ---------- Brief ---------- */
+.bh{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"flash flash flash flash" "story count count count" "match match match match" "tldr tldr tldr tldr" "hemi hemi hemi hemi" "une une une une" "next next next next"}
+@media(max-width:1023px){.bh{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"flash flash" "story count" "match match" "tldr tldr" "hemi hemi" "une une" "next next"}}
+.storyrow.t-story{flex-direction:column;justify-content:center;gap:8px;padding:14px 8px;text-align:center;background:transparent;border:0;align-items:center}
+.t-story .ring{width:76px;height:76px}
+.t-story .ring span{font-size:12px}
+.t-story>span:last-child b{font-size:13px}
+.t-story small{display:block;font-size:11px;line-height:1.3;max-width:110px;margin:2px auto 0}
+.count.t-count{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px 18px;align-self:center;padding:14px 16px 14px 24px;border-radius:999px;min-height:0;background:var(--glass);border:1px solid var(--edge);animation:pillglow 4s ease-in-out infinite}
+@keyframes pillglow{0%,100%{box-shadow:0 0 0 0 rgba(107,91,250,0)}50%{box-shadow:0 0 0 6px rgba(107,91,250,.12)}}
+.count.t-count::after{display:none}
+.t-count .big{font-size:clamp(30px,3.4vw,40px);line-height:1;letter-spacing:-.04em}
+.t-count .tick{flex:1;min-width:0;max-width:440px;margin:0;gap:6px}
+.t-count .tick span{padding:6px 4px;border-radius:14px;font-size:11px}
+.t-count .tick b{font-size:clamp(17px,1.8vw,22px);margin:0}
+@media(max-width:600px){.count.t-count{border-radius:26px;padding:12px 14px;gap:10px}.t-count .tick{flex-basis:100%;max-width:none;order:3}.t-count .ib{margin-left:auto}}
+.t-match{min-height:clamp(320px,38vw,480px);justify-content:center;align-items:flex-start}
+.t-match h2{font-size:clamp(34px,4.4vw,64px);max-width:12ch}
+.t-match .tm-btn{position:relative;min-height:56px;padding:14px 28px;font-size:17px;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+.t-match::after{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:rotate(10deg) translateY(0)}50%{transform:rotate(14deg) translateY(-10px)}}
+@media(hover:hover){.t-match:hover{transform:translateY(-4px) scale(1.01)}}
+/* Chiffres clés : carrousel de widgets retournables */
+#v-brief .t-tldr{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:none;margin:0}
+#v-brief .t-tldr::-webkit-scrollbar{display:none}
+.flip{flex:0 0 clamp(200px,22vw,250px);height:190px;scroll-snap-align:start;position:relative;padding:0!important;perspective:900px;cursor:pointer;background:transparent!important;border:0!important;box-shadow:none!important}
+.flip>.fc-f,.flip>.fc-b{position:absolute;inset:0;border-radius:24px;padding:20px;background-color:var(--glass);border:1px solid var(--edge);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s var(--spring)}
+.flip>.fc-f{display:flex;flex-direction:column;justify-content:space-between}
+.flip>.fc-f b{font:800 clamp(32px,3.4vw,42px)/1 Inter,sans-serif;letter-spacing:-.04em;color:var(--blue2);padding-right:22px}
+.flip>.fc-f span{font-weight:600;font-size:15px;color:var(--ink)}
+.flip>.fc-f .fh{position:absolute;top:16px;right:16px;font-style:normal;font-size:16px;color:var(--mute)}
+.flip>.fc-b{transform:rotateY(180deg);overflow:auto;font-size:14px;line-height:1.45;background:light-dark(rgba(85,68,242,.08),#151840)}
+.flip>.fc-b b{display:block;font:800 22px/1 Inter,sans-serif;color:var(--blue2);margin-bottom:6px}
+.flip.flipped>.fc-f{transform:rotateY(-180deg)}.flip.flipped>.fc-b{transform:rotateY(0)}
+/* Qui mène : épuré */
+.t-hemi{display:block!important}
+.t-hemi .hrow{justify-content:space-between}
+.hflt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px 0 4px}.hflt::-webkit-scrollbar{display:none}
+.hflt .chip{flex:none;min-height:36px;padding:6px 16px}
+.hflt .chip[aria-pressed=true]{background:var(--grad);color:#fff}
+/* À la une, Prochaine étape : cartes horizontales */
+.t-une #une,.t-next #nextstep{display:flex!important;flex-direction:row;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;background:transparent;border:0;border-radius:0;padding:2px 2px 8px;scrollbar-width:none}
+.t-une #une::-webkit-scrollbar,.t-next #nextstep::-webkit-scrollbar{display:none}
+.t-une #une>*,.t-next #nextstep>*{flex:0 0 clamp(240px,30%,320px)!important;scroll-snap-align:start;border:1px solid var(--edge)!important;border-radius:22px!important;background-color:var(--glass)}
+.t-une #une .news{grid-template-columns:minmax(0,1fr)!important;padding:18px 20px}
+.t-une #une .btn,.t-next #nextstep .btn{display:flex!important;align-items:center;justify-content:center;min-height:100px;color:var(--blue2);font-weight:700}
+.t-next #nextstep .card{padding:18px 20px}
+.t-next #nextstep .card:first-child{background:var(--grad)!important}
+.t-une,.t-next{padding:var(--pad) 0 var(--pad) var(--pad)}
+.t-une .hrow,.t-next .hrow{padding-right:var(--pad);margin-bottom:16px}
+/* ---------- Candidats : grille de cartes ---------- */
+#cards{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--gap);background:transparent;border:0;border-radius:0;overflow:visible}
+#cards .cand{display:flex!important;flex-direction:column;align-items:flex-start;gap:12px;padding:20px;border:1px solid var(--edge)!important;border-radius:26px!important;background-color:var(--glass)!important}
+#cards .cand .who{display:flex;align-items:center;gap:12px}
+#cards .cand .av{width:52px;height:52px;border-radius:18px;font-size:18px}
+#cards .cand .st{display:none}
+.fb{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:light-dark(rgba(13,14,36,.05),rgba(255,255,255,.06));color:var(--ink)}
+.fb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fc)}
+#cards .cand .pl{width:100%;flex-direction:column;align-items:flex-start;gap:8px;padding:0!important;margin-top:auto;font:800 clamp(24px,2.4vw,30px)/1 Inter,sans-serif;letter-spacing:-.03em}
+#cards .cand .pl i{width:100%;flex:none;height:8px}
+@media(max-width:600px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cards .cand{padding:16px}#cards .cand .who{flex-direction:column;align-items:flex-start;gap:8px}#cards .cand .pl{font-size:22px}}
+.mini{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important;gap:10px!important;background:transparent!important;border:0!important;overflow:visible!important}
+.mini .cmini{border:1px solid var(--edge)!important;border-radius:20px!important;background-color:var(--glass)!important;box-shadow:none!important}
+@media(max-width:600px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* ---------- Positions : sélecteur en pilules + Versus ---------- */
+.seg{display:flex;gap:8px;padding:0;background:transparent!important;border:0!important;overflow-x:auto;scrollbar-width:none;border-radius:0}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;min-height:42px;padding:0 20px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);color:var(--mute)}
+.seg button[aria-selected=true]{background:var(--grad);color:#fff;border-color:transparent}
+.vsbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin:8px 0 20px}
+.vsbar .vs{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--grad);color:#fff;font:900 18px/1 Inter,sans-serif;letter-spacing:-.02em;animation:vspop 2.6s var(--spring) infinite}
+@keyframes vspop{0%,80%,100%{transform:scale(1)}88%{transform:scale(1.15)}}
+.vsbar .sel{min-height:56px;border-radius:20px;font-weight:700;text-align:center}
+#dtab tbody tr{transition:background-color .2s}
+/* ---------- Match : progression en haut, jauge en direct ---------- */
+.mleft{display:flex;flex-direction:column}
+.mleft .prog{order:-2;margin:0 0 12px;height:8px;border-radius:999px}
+.mleft .live{order:-1}
+.mleft #prog{transition:width .6s var(--spring)}
+.live{display:none;gap:8px;margin:0 0 12px}
+.live.on{display:flex}
+.live .lv{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);animation:rise .5s var(--spring) both}
+.live .lv .av{flex:none;border-radius:50%;font-size:11px}
+.live .lv i{flex:1;height:6px;border-radius:9px;background:var(--soft);overflow:hidden}.live .lv i em{display:block;height:100%;border-radius:9px;transition:width .6s var(--spring)}
+.live .lv b{font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.live .lv i{display:none}}
+/* ---------- Actus : cartes épurées ---------- */
+#feed .news>div>p:not(.src):not(.why){display:none!important}
+#feed .news{min-height:150px;justify-content:space-between}
+#feed .news h3 a::after{content:" →";color:var(--blue2)}
+@media(min-width:900px){#feed .news:first-child{min-height:300px}}
+/* ---------- Sondages : 3 cartes côte à côte ---------- */
+.bs{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"lex moy hum" "psum psum psum" "det det duel"}
+@media(max-width:1023px){.bs{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"lex moy hum" "psum psum psum" "det det det" "duel duel duel"}}
+@media(max-width:600px){.bs .tdrw{flex-direction:column;align-items:flex-start;min-height:118px;padding:16px}.bs .tdrw b{font-size:15px}}
+.bs .tdrw{min-height:120px;align-items:flex-end}
+/* ---------- Voter : parcours et accordéons ---------- */
+.bv .howto{counter-reset:none}
+.step{padding:0!important}
+.step summary{list-style:none;display:flex;align-items:center;gap:14px;padding:20px 22px;cursor:pointer}
+.step summary::-webkit-details-marker{display:none}
+.step summary h3{margin:0;font-size:17px;flex:1}
+.step summary::after,.macc summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--blue2);border-bottom:2px solid var(--blue2);transform:rotate(45deg);margin-top:-4px;transition:transform .35s var(--spring)}
+.step[open] summary::after,.macc[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.sn{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--grad);color:#fff;font:800 15px/1 Inter,sans-serif}
+.step .sb{padding:0 22px 20px 72px;line-height:1.6;animation:rise .4s var(--spring) both}
+.bv .howto .card.step{border-radius:26px}
+.macc{padding:0!important}
+.macc summary{list-style:none;display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer}
+.macc summary::-webkit-details-marker{display:none}
+.macc summary h2{flex:1;margin:0!important;font-size:18px}
+.macc>div{padding:0 24px 20px;animation:rise .4s var(--spring) both}
+/* Recherche instantanée */
+.srch{position:relative;margin:0 0 16px}
+.srch svg{position:absolute;left:16px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--mute);pointer-events:none}
+.srch input{width:100%;min-height:50px;padding:12px 18px 12px 46px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:500 16px Inter,sans-serif}
+.srch input:focus{outline:2px solid var(--blue2);outline-offset:2px}
+.faq .srch{margin-top:20px}
+.t-une #une>.rv,.t-next #nextstep>.rv,#v-brief .t-tldr>.rv{opacity:1!important;transform:none!important;animation:none!important}
+.t-next #nextstep>*{margin:0!important}
 </style>
 <section class="view" id="v-actus" aria-label="Actualités">
   <nav class="rsw" aria-label="Actus et sondages"><a href="#actus" aria-current="page">Actus</a><a href="#sondages">Sondages</a></nav>
@@ -1522,7 +1675,8 @@ if(BLACKOUT){
 }
 /* Mention légale d'un sondage repris : institut, commanditaire, dates, échantillon, marge d'erreur */
 const pm=(k,short)=>{const P=POLLS[k];if(!P)return '';return short?`${P.i}, marge ±${P.me.match(/[\d,]+/g).slice(0,2).join(' à ')} pts`:`<b>${P.i}</b> pour ${P.c}, ${P.d}, ${P.n}. Marge d'erreur : ${P.me}${P.calc?' (calcul par référence à la méthode aléatoire)':''}. <a href="${P.u}" target="_blank" rel="noopener">Détails</a>`};
-const pmBox=(ks,extra='')=>`<div class="pmbox"><b>Fiche technique</b>${ks.map(k=>`<p>${pm(k)}</p>`).join('')}${extra}<p>Tout sondage est affecté d'une marge d'erreur. Chacun peut consulter la notice de chaque sondage sur le site de la <a href="https://www.commission-des-sondages.fr/notices/" target="_blank" rel="noopener">Commission des sondages</a>.</p></div>`;
+const pmMini=ks=>`<p class="pmini">${ks.filter(k=>POLLS[k]).map(k=>{const P=POLLS[k];return `<b>${P.i}</b> pour ${P.c} · ${P.d} · ${P.n} · marge ±${P.me.match(/[\d,]+/g).slice(0,2).join(' à ±')} pt`}).join(' — ')} · <a href="https://www.commission-des-sondages.fr/notices/" target="_blank" rel="noopener">notice</a></p>`;
+const pmBox=(ks,extra='')=>pmMini(ks)+`<div class="pmbox"><b>Fiche technique</b>${ks.map(k=>`<p>${pm(k)}</p>`).join('')}${extra}<p>Tout sondage est affecté d'une marge d'erreur. Chacun peut consulter la notice de chaque sondage sur le site de la <a href="https://www.commission-des-sondages.fr/notices/" target="_blank" rel="noopener">Commission des sondages</a>.</p></div>`;
 const by = id=>C.find(c=>c.id===id);
 const col = c=>BLOCS[c.b][1];
 const sn = c=>c.sn||c.n.split(' ').pop();
@@ -1633,7 +1787,7 @@ const renderCards=()=>{
   const all=sorted.filter(c=>(blocF==='all'||c.b===blocF)&&(!q||(c.n+' '+c.p).toLowerCase().includes(q)));
   const list=BLACKOUT?all:all.filter(c=>c.poll),rest=BLACKOUT?[]:all.filter(c=>!c.poll);
   $('#cards2').innerHTML=rest.length?`<h3 class="mh">${list.length?'Autres candidats déclarés':'Candidats déclarés'} <small>non testés dans les sondages · ordre alphabétique</small></h3><div class="mini">${rest.map(c=>`<button class="card cmini" data-id="${c.id}">${av(c,36)}<span><b>${c.n}</b><span>${c.p}</span></span></button>`).join('')}</div>`:'';
-  $('#cards').innerHTML=list.length?list.map(c=>`<button class="card cand" data-id="${c.id}"><div class="who">${av(c)}<div><b>${c.n}</b><span>${c.p}</span></div></div><div class="st">${c.st}</div><div class="pl"><i>${c.poll?`<em style="width:${Math.min(100,c.poll[1]/40*100)}%;background:${col(c)}"></em>`:''}</i>${pollTxt(c)}</div></button>`).join(''):'<p class="lede">Aucun candidat ne correspond. Essaie un autre nom.</p>';
+  $('#cards').innerHTML=list.length?list.map(c=>`<button class="card cand" data-id="${c.id}"><div class="who">${av(c)}<div><b>${c.n}</b><span>${c.p}</span></div></div><span class="fb" style="--fc:${col(c)}">${BLOCS[c.b][0]}</span><div class="st">${c.st}</div><div class="pl"><i>${c.poll?`<em style="width:${Math.min(100,c.poll[1]/40*100)}%;background:${col(c)}"></em>`:''}</i>${pollTxt(c)}</div></button>`).join(''):'<p class="lede">Aucun candidat ne correspond. Essaie un autre nom.</p>';
   if(!list.length&&rest.length)$('#cards').innerHTML='';
 };
 renderBlocs();renderCards();
@@ -1999,6 +2153,55 @@ if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.u
 let sx=null,sy=0;
 document.addEventListener('touchstart',e=>{if($('#modal').classList.contains('on')||$('#amodal').classList.contains('on')||$('#sv').classList.contains('on')||e.target.closest('.chips,.deck,.scroll,table,input,select,textarea,.tabbar,#hemi,.flash')){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.6)return;if($('#v-article').classList.contains('on')){if(dx>0)location.hash='actus';return}if($('#v-methode').classList.contains('on')){if(dx>0)location.hash='voter';return}const cur=VIEWS.findIndex(v=>$('#v-'+v).classList.contains('on'));const nx=cur+(dx<0?1:-1);if(nx>=0&&nx<VIEWS.length)location.hash=VIEWS[nx]},{passive:true});
+/* ===================== V5 « APPLI » : bouton (i) + tiroirs, widgets, filtres, parcours, recherche ===================== */
+{
+let IN=0;
+const mkDrawer=(title,sec)=>{const id='inf'+(++IN),d=document.createElement('dialog');d.className='drawer';d.id=id;d.setAttribute('aria-labelledby',id+'-t');d.innerHTML='<div class="dh"><h2 id="'+id+'-t"></h2><button class="dx" type="button" data-close aria-label="Fermer">×</button></div><div class="db"></div>';d.querySelector('h2').textContent=title;(sec||document.body).appendChild(d);return d};
+const info=(host,nodes,title,txt)=>{nodes=nodes.filter(Boolean);if(!host||!nodes.length)return null;const d=mkDrawer(title,host.closest('section'));nodes.forEach(n=>d.querySelector('.db').appendChild(n));
+  const b=document.createElement('button');b.type='button';b.className='ib'+(txt?' ibt':'');b.dataset.open=d.id;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Plus d’infos : '+title);b.innerHTML='<span class="ii" aria-hidden="true">i</span>'+(txt||'');host.appendChild(b);return b};
+const hrow=h=>{if(h.parentNode.classList.contains('hrow'))return h.parentNode;const w=document.createElement('div');w.className='hrow';h.parentNode.insertBefore(w,h);w.appendChild(h);return w};
+/* 1. Intros : titre + paragraphe explicatif -> titre + (i) */
+document.querySelectorAll('main h2, main .sub>h3').forEach(h=>{if(h.closest('dialog,.t-match,.blk,summary'))return;const n=h.nextElementSibling;if(!(n&&n.classList.contains('lede')))return;info(hrow(h),[n],h.textContent.trim())});
+document.querySelectorAll('.art.meth>h1').forEach(h=>{const n=h.nextElementSibling;if(n&&n.classList.contains('body'))info(hrow(h),[n],h.textContent.trim())});
+/* 2. Fiches techniques : la ligne légale courte reste visible, la fiche complète passe dans un tiroir */
+document.querySelectorAll('main .pmbox').forEach(pb=>{if(pb.closest('dialog'))return;const m=pb.previousElementSibling;if(m&&m.classList.contains('pmini'))info(m,[pb],'Fiche technique')});
+/* 3. Brief : pilule du compte à rebours */
+{const k=document.querySelector('.t-count');if(k){const sm=k.querySelector(':scope>small:not(.tk)');info(k,[sm,k.querySelector(':scope>p'),k.querySelector(':scope>.tk')],sm?sm.textContent.trim():'Compte à rebours')}}
+/* 4. Brief : « Qui mène » épuré, filtres en pilules, explications dans (i) Infos */
+{const hm=document.querySelector('.t-hemi');if(hm&&$('#hemi')){const h3=hm.querySelector('h3'),row=hrow(h3);
+  info(row,[hm.querySelector(':scope>.src'),hm.querySelector(':scope>.leg'),$('#hemiout'),$('#hemimeta'),hm.querySelector(':scope>a[href="#echiquier"]')],h3.textContent.trim(),'Infos');
+  const F=[['tous','Tous'],['top3','Top 3'],['g','Gauche'],['c','Centre'],['d','Droite']],FB={g:['eg','g'],c:['c'],d:['d','ed']};let hf='tous';
+  const bar=document.createElement('div');bar.className='hflt';bar.setAttribute('role','group');bar.setAttribute('aria-label','Filtrer le graphique');bar.innerHTML=F.map(([k,l])=>`<button type="button" class="chip" data-hf="${k}" aria-pressed="${k==='tous'}">${l}</button>`).join('');row.after(bar);
+  const mini=document.createElement('div');mini.innerHTML=pmMini([POLL_DEF,...new Set(C.filter(c=>c.pk&&c.poll).map(c=>c.pk))]);$('#hemi').after(mini.firstElementChild);
+  const apply=()=>{const svg=$('#hemi svg');if(!svg)return;const mid=c=>(c.poll[0]+c.poll[1])/2,top=C.filter(c=>c.poll).sort((a,b)=>mid(b)-mid(a)).slice(0,3).map(c=>c.id);
+    svg.querySelectorAll('a[href^="#candidat-"]').forEach(a=>{const c=by(a.getAttribute('href').slice(10));const on=!c||hf==='tous'||(hf==='top3'?top.includes(c.id):FB[hf].includes(c.b));a.classList.toggle('dim',!on)})};
+  bar.addEventListener('click',e=>{const b=e.target.closest('[data-hf]');if(!b)return;hf=b.dataset.hf;bar.querySelectorAll('[data-hf]').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
+  new MutationObserver(apply).observe($('#hemi'),{childList:true});apply()}}
+/* 5. Brief : chiffres clés en mini-widgets retournables */
+document.querySelectorAll('#tldr>.card').forEach(cd=>{const b=cd.querySelector('b'),num=b?b.textContent:'',t=cd.textContent.slice(num.length).trim();
+  const back=document.createElement('div');back.className='fc-b';while(cd.firstChild)back.appendChild(cd.firstChild);
+  const front=document.createElement('div');front.className='fc-f';front.innerHTML='<b></b><span></span><i class="fh" aria-hidden="true">↻</i>';front.querySelector('b').textContent=num;front.querySelector('span').textContent=t.split(/\s+/).slice(0,4).join(' ')+'…';
+  cd.append(front,back);cd.classList.add('flip');cd.tabIndex=0;cd.setAttribute('role','button');cd.setAttribute('aria-pressed','false');
+  const tg=()=>{cd.classList.toggle('flipped');cd.setAttribute('aria-pressed',String(cd.classList.contains('flipped')))};
+  cd.addEventListener('click',e=>{if(!e.target.closest('a'))tg()});cd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});
+/* 6. Sondages : explications des cartes dans (i) */
+{const det=document.querySelector('.t-det');if(det&&$('#pdet'))info(hrow(det.querySelector('h3')),[$('#pdet')],det.querySelector('h3').textContent.trim());
+ const du=document.querySelector('.t-duel');if(du){const s=du.querySelector(':scope>.src');if(s)info(hrow(du.querySelector('h3')),[s],du.querySelector('h3').textContent.trim())}}
+/* 7. Voter 101 : parcours en étapes dépliables */
+document.querySelectorAll('.howto>.card').forEach((cd,i)=>{const h=cd.querySelector('h3');if(!h)return;const d=document.createElement('details');d.className='card step';const s=document.createElement('summary');s.innerHTML='<span class="sn" aria-hidden="true">'+(i+1)+'</span>';h.remove();s.appendChild(h);const body=document.createElement('div');body.className='sb';while(cd.firstChild)body.appendChild(cd.firstChild);d.append(s,body);cd.replaceWith(d)});
+/* 8. Méthode : sections en accordéon */
+document.querySelectorAll('.art.meth:not(.faq)>.mcard:not(.hl)').forEach(cd=>{const h=cd.querySelector('h2');if(!h)return;const d=document.createElement('details');d.className='mcard macc';const s=document.createElement('summary');h.remove();s.appendChild(h);const body=document.createElement('div');while(cd.firstChild)body.appendChild(cd.firstChild);d.append(s,body);cd.replaceWith(d)});
+/* 9. Recherche instantanée : dico et FAQ */
+const srch=(before,items,ph,label,groups)=>{if(!before)return;const w=document.createElement('div');w.className='srch';w.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search">';const inp=w.querySelector('input');inp.placeholder=ph;inp.setAttribute('aria-label',label);before.before(w);
+  const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+  inp.addEventListener('input',()=>{const q=norm(inp.value.trim());items().forEach(el=>{const hit=!q||norm(el.textContent).includes(q);el.hidden=!hit;if(q&&hit&&el.tagName==='DETAILS'&&!PHONE())el.open=true});if(groups)groups()})};
+srch($('#gloss'),()=>document.querySelectorAll('#gloss details'),'Chercher un mot…','Chercher dans le dico');
+srch($('#faqlist'),()=>document.querySelectorAll('#faqlist details'),'Chercher une question…','Chercher dans la FAQ',()=>document.querySelectorAll('#faqlist h2.fg').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==='DETAILS'){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!any}));
+/* Changement de rubrique : on referme les tiroirs ouverts */
+addEventListener('hashchange',()=>document.querySelectorAll('dialog.drawer[open]').forEach(d=>d.close()));
+/* 10. Match : jauge du classement en direct (3 premiers) */
+{const L=$('#live');if(L){const up=()=>{const s=scores().slice(0,3);L.innerHTML=s.map(r=>{const c=by(r.id);return `<span class="lv">${av(c,30)}<i><em style="width:${r.pc}%;background:${col(c)}"></em></i><b>${r.pc} %</b></span>`}).join('');L.classList.toggle('on',s.length>0)};new MutationObserver(up).observe($('#rows'),{childList:true,subtree:true});up()}}
+}
 }
 </script>
 </body>
