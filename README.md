@@ -66,6 +66,7 @@ Tous les textes respectent le contraste WCAG AA (4,5:1, ou 3:1 pour les gros tit
 - `outils/affichage.py` : affichage de 320 à 1920 px (débordements, textes coupés, petits boutons).
 - Les deux s'utilisent avec un serveur local lancé dans le dossier du dépôt : `python3 -m http.server 8765`. La vérification du dimanche les lance ; corriger dans `index.html` ce qu'ils signalent.
 - `node outils/pages.js` : fabrique les pages fixes des candidats (`candidats/index.html` et `candidats/<id>/index.html`) et `sitemap.xml` à partir du bloc DONNÉES. **À lancer après chaque mise à jour des données, juste avant le commit**, et commiter ce qu'il produit. Ne jamais modifier ces pages à la main (elles sont effacées et refaites à chaque fois).
+- **Vérification du dimanche, une semaine sur deux** : semaine ISO paire (`date +%V`) = candidats, classement, programmes, liens Découvrir, Match et profils ; semaine impaire = actus, story, bandeau, sondages, agenda et liens des sources. Les vérifications techniques et l'équilibre se font chaque semaine. Le site de référence est presid27.fr : les mises à jour automatiques ne republient plus de copie ailleurs.
 - `node outils/neutralite.js` (ou `node outils/neutralite.js 14` pour 14 jours) : combien d'actus, d'écrans de story et de titres du bandeau citent chaque candidat et chaque famille sur 30 jours. Indicateur de présence, pas de ton. La vérification du dimanche le lance et commente le résultat.
 - `outils/donnees.js` : lit le bloc DONNÉES d'index.html pour les deux outils ci-dessus (pas besoin de navigateur).
 
