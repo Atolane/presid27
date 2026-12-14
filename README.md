@@ -145,4 +145,4 @@ Tout est dans `index.html`, dans le bloc `DONNÉES (à mettre à jour)` en haut 
 
 Pas de build, pas de dépendance : on modifie, on commit, c'est en ligne.
 
-*Données arrêtées au 13 décembre 2026.*
+*Données arrêtées au 14 décembre 2026.*
