@@ -30,17 +30,17 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='44' fill='%232b35ff'/%3E%3Cg transform='rotate(-7 80 56)'%3E%3Crect x='44' y='16' width='72' height='72' rx='18' fill='%23ff4d63'/%3E%3Cpath fill='%23fff' d='M78.096 48.238Q78.096 50.21 77.11 51.808Q76.124 53.406 74.628 54.629999999999995Q73.132 55.854 70.51400000000001 57.622Q69.052 58.574 68.134 59.254H78.36800000000001V65.0H58.988V63.368Q58.988 61.566 59.821 60.155Q60.654 58.744 62.252 57.316Q63.884 55.888 66.944 53.44Q69.392 51.501999999999995 70.378 50.482Q71.364 49.462 71.364 48.476Q71.364 47.422 70.63300000000001 46.708Q69.902 45.994 68.44 45.994Q66.91 45.994 66.026 46.878Q65.142 47.762 65.142 49.19V49.87H59.09Q59.056000000000004 49.598 59.056000000000004 49.122Q59.056000000000004 45.45 61.623000000000005 43.325Q64.19 41.2 69.086 41.2Q71.84 41.2 73.863 42.067Q75.886 42.934 76.991 44.532Q78.096 46.129999999999995 78.096 48.238Z M92.92 62.994V65.0H85.372Q85.372 60.376 87.36099999999999 55.905Q89.35 51.434 92.75 47.456H81.53V41.608H101.25V44.702Q97.374 49.495999999999995 95.14699999999999 53.882Q92.92 58.268 92.92 62.994Z'/%3E%3C/g%3E%3Crect x='24' y='80' width='112' height='60' rx='24' fill='%23fff7f0'/%3E%3Crect x='40' y='74' width='80' height='13' rx='6.5' fill='%230e1033'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/dm-sans.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="fonts/bebas-neue.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/montserrat.woff" as="font" type="font/woff" crossorigin>
 <style>
-/* Polices hébergées avec l'appli (aucune connexion à Google). Bebas Neue (titres) et DM Sans (texte), licence SIL OFL 1.1 : voir fonts/. */
-@font-face{font-family:Bebas;font-style:normal;font-weight:100 1000;font-display:swap;size-adjust:112%;src:url(fonts/bebas-neue.woff) format("woff")}
+/* Polices hébergées avec l'appli (aucune connexion à Google). Montserrat (titres et grands chiffres) et DM Sans (texte), licence SIL OFL 1.1 : voir fonts/. */
+@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;size-adjust:94%;src:url(fonts/montserrat.woff) format("woff")}
 @font-face{font-family:DMSans;font-style:normal;font-weight:100 1000;font-display:swap;size-adjust:104%;src:url(fonts/dm-sans.woff) format("woff")}
 </style>
 <style>
 /* VOICE: énergique, clair, neutre — un média d'info pour les 16-30 ans, jamais partisan.
    IDEA: le bulletin de vote et l'hémicycle — chaque écran se lit comme une affiche électorale officielle.
    PICTURE: compte à rebours géant + hémicycle des candidats dimensionné par les sondages.
-   COLOUR and TYPE: bleu électrique dominant, blanc papier, rouge Marianne en accent ; Bebas Neue pour les titres + DM Sans pour le texte.
+   COLOUR and TYPE: bleu électrique dominant, blanc papier, rouge Marianne en accent ; Montserrat pour les titres + DM Sans pour le texte.
    LAYOUT: une vue par onglet, nav du bas sur mobile, cartes en grille fluide, contenu max 1180px. */
 /* Pas de zoom au double appui (le zoom à deux doigts reste possible) */
 *{touch-action:manipulation}
@@ -49,7 +49,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;overflow-x:clip}main{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 DMSans,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-h1,h2,h3{font-family:Bebas,DMSans,system-ui,sans-serif;font-stretch:118%;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:Montserrat,DMSans,system-ui,sans-serif;font-stretch:118%;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(28px,4.4vw,44px);font-weight:900}h3{font-size:19px;font-weight:800}
 a{color:var(--blue2)}button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -95,7 +95,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 <style>
 .top{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:62px}
-.logo{display:flex;align-items:center;gap:10px;font:900 21px/1 Bebas,sans-serif;font-stretch:120%;text-decoration:none;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font:900 21px/1 Montserrat,sans-serif;font-stretch:120%;text-decoration:none;color:var(--ink)}
 .logo svg{width:32px;height:32px;flex:none}.top .jtop{flex:none}@media(max-width:480px){.logo .lt{display:none}.top .wrap{gap:12px}}
 .ptitle{display:flex;flex-direction:column;gap:4px;min-width:0;padding-left:12px;border-left:1px solid var(--line)}.ptitle b{font:800 15px/1 DMSans;color:var(--ink)}.ptitle small{font:600 12px/1.1 DMSans;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptitle small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;margin-right:5px;vertical-align:1px}
 .mode{flex:none;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.mode:active{transform:scale(.88)}.mode svg{width:20px;height:20px}.mode:focus-visible{outline:2px solid var(--blue);outline-offset:2px}@media(max-width:360px){.mode{width:34px;height:34px}}
@@ -132,22 +132,22 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 .count{background:var(--blue);color:#fff;border-radius:24px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;position:relative;overflow:hidden}
 .count::after{content:"";position:absolute;right:-46px;top:-46px;width:120px;height:120px;border-radius:50%;background:var(--red);opacity:.9;animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translate(-10px,10px) scale(1.06)}}
 .count small{grid-column:1/-1;font-weight:700;opacity:.85;position:relative;z-index:1;font-size:13px}
-.big{font:900 clamp(48px,7vw,68px)/.9 Bebas,sans-serif;font-stretch:122%;letter-spacing:-.03em;position:relative;z-index:1}
+.big{font:900 clamp(48px,7vw,68px)/.9 Montserrat,sans-serif;font-stretch:122%;letter-spacing:-.03em;position:relative;z-index:1}
 .count p{margin:0;position:relative;z-index:1;font-weight:600;font-size:14px;line-height:1.35}
 .tick{grid-column:1/-1;display:flex;gap:6px;margin-top:8px;position:relative;z-index:1}
 .tick span{flex:1;background:rgba(255,255,255,.14);border-radius:12px;padding:7px 4px;text-align:center;font-size:11px;font-weight:600;opacity:.95}
-.tick b{display:block;font:900 20px/1 Bebas,sans-serif;font-stretch:110%;font-variant-numeric:tabular-nums}
+.tick b{display:block;font:900 20px/1 Montserrat,sans-serif;font-stretch:110%;font-variant-numeric:tabular-nums}
 .hemi{padding:14px 14px 8px}.hemi .fig{position:relative;width:100%;height:clamp(250px,34vw,380px)}@media(max-width:519px){.hemi .fig{height:clamp(200px,calc(36vw + 84px),280px)}}.hemi .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .fx{display:block;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:14px;line-height:1.5}.fx b:first-child{display:block;margin-bottom:4px}
 .hemi h3{font-size:20px}.leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;font-weight:600}.leg span{display:inline-flex;align-items:center;gap:6px}.leg svg{width:34px;height:18px;flex:none}.hemiout{margin:4px 0 6px;font-size:15px;padding:10px 12px;border-radius:12px;background:var(--soft)}
 .lcol{display:flex;flex-direction:column;gap:14px}.tk{margin-top:6px}
 .tldr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tldr .card b{display:block;font:900 28px/1 Bebas,sans-serif;font-stretch:115%;margin-bottom:6px;color:var(--blue2)}
+.tldr .card b{display:block;font:900 28px/1 Montserrat,sans-serif;font-stretch:115%;margin-bottom:6px;color:var(--blue2)}
 .tldr .card{font-size:15px}
 .sec{margin-top:36px}.sec>h2{margin-bottom:6px}
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
 .tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.tl time{font:800 15px/1.2 Bebas,sans-serif;font-stretch:110%;white-space:nowrap}
+.tl time{font:800 15px/1.2 Montserrat,sans-serif;font-stretch:110%;white-space:nowrap}
 .tl li.past{opacity:.85}.tl li.past .k{color:var(--ink)}.tl li.next time{color:var(--redt)}
 .tl .k{font-size:12px;font-weight:700;color:var(--mute)}
 .howto{display:grid;gap:12px}.howto .card h3{margin-bottom:6px}
@@ -387,7 +387,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 .qc .qx p{margin:0;font-size:15px;line-height:1.5}
 .qc .qxc{float:right;width:32px;height:32px;border-radius:50%;border:0;background:#eceeff;color:#0e1033;font-size:18px;cursor:pointer;margin:-4px -4px 0 6px}
 #seeres{width:100%;margin-top:12px;justify-content:center}
-.qc .stamp{position:absolute;top:22px;right:22px;font:900 18px/1 Bebas;padding:8px 12px;border:3px solid #fff;border-radius:10px;opacity:0;transform:rotate(8deg)}
+.qc .stamp{position:absolute;top:22px;right:22px;font:900 18px/1 Montserrat;padding:8px 12px;border:3px solid #fff;border-radius:10px;opacity:0;transform:rotate(8deg)}
 .mb{display:flex;gap:10px;margin-top:18px}.mb .btn{flex:1}
 .mb .no{background:var(--red)}.mb .skip{background:var(--soft);color:var(--ink)}
 .prog{height:6px;border-radius:6px;background:var(--soft);margin-top:14px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
@@ -464,7 +464,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 .dlab{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-weight:700;font-size:15px}.dlab span{display:flex;align-items:center;gap:6px;white-space:nowrap}@media(max-width:360px){.dlab{font-size:14px}.rows .r b{font-size:14px}.rows .r,.axis{grid-template-columns:100px minmax(0,1fr) 72px}}.dlab i{width:9px;height:9px;border-radius:50%;flex:none}.dlab b{font-variant-numeric:tabular-nums}
 .dlab+.split{height:16px;border-radius:9px;margin-top:6px;gap:2px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.stats b{display:block;font:900 clamp(32px,4vw,44px)/1 Bebas,sans-serif;font-stretch:115%;color:var(--blue2)}
+.stats b{display:block;font:900 clamp(32px,4vw,44px)/1 Montserrat,sans-serif;font-stretch:115%;color:var(--blue2)}
 .stats p{margin:6px 0 0;font-size:14px}
 @media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.rows .r,.axis{grid-template-columns:104px minmax(0,1fr) 76px;gap:8px}.rows .r span{font-size:14px}}
@@ -506,11 +506,11 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 <!-- ===================== ACTUS ===================== -->
 <style>
 .feed{display:grid;gap:14px;margin-top:12px}
-.nmini{display:block;text-decoration:none;color:inherit;padding:16px 18px}.nmini .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin-bottom:8px}.nmini b{display:block;font:800 19px/1.25 Bebas,sans-serif;font-stretch:105%}.nmini .src{display:block;margin-top:8px}
+.nmini{display:block;text-decoration:none;color:inherit;padding:16px 18px}.nmini .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:13px;margin-bottom:8px}.nmini b{display:block;font:800 19px/1.25 Montserrat,sans-serif;font-stretch:105%}.nmini .src{display:block;margin-top:8px}
 .glo{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline dotted var(--blue2) 2px;text-underline-offset:3px;cursor:help;min-height:auto}
 #glopop{position:fixed;left:12px;right:12px;bottom:90px;max-width:520px;margin:0 auto;z-index:70;background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 48px 16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.3);font-size:15px;line-height:1.45}#glopop b{display:block;font-size:16px;margin-bottom:4px}#glopop button{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:inherit;font-size:22px;cursor:pointer}
 .news{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px}
-.news time{font:900 22px/1 Bebas,sans-serif;font-stretch:115%}
+.news time{font:900 22px/1 Montserrat,sans-serif;font-stretch:115%}
 .news time small{display:block;font:600 12px DMSans;color:var(--mute);margin-top:4px}
 .news h3{font-size:20px;margin:6px 0}
 .news p{margin:6px 0}.news .why{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px}
@@ -535,7 +535,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 .blk{border:2px solid var(--blue);margin:14px 0}.blk b{font-size:18px;display:block}.blk p{margin:8px 0 12px}
 .art .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--blue2);text-decoration:none;padding:8px 0;min-height:44px}
 .art .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:14px;margin-top:6px}
-.art h1{font:900 clamp(28px,6.4vw,46px)/1.08 Bebas,sans-serif;font-stretch:110%;margin:12px 0 16px;letter-spacing:-.01em}
+.art h1{font:900 clamp(28px,6.4vw,46px)/1.08 Montserrat,sans-serif;font-stretch:110%;margin:12px 0 16px;letter-spacing:-.01em}
 .art .body{font-size:18px;line-height:1.6;margin:0 0 18px}
 .art .why{background:var(--soft);border-radius:18px;padding:16px 18px;margin:0 0 18px;font-size:16px;line-height:1.55}
 .art .why b{display:block;color:var(--blue2);margin-bottom:4px}
@@ -655,7 +655,7 @@ h2{letter-spacing:-.01em}h3{line-height:1.2}
  .tldr>*{flex:0 0 78%;scroll-snap-align:start}
 }
 /* ===================== THÈME « SOMBRE PREMIUM » (déc. 2026) =====================
-   Nuit profonde, accents indigo-violet et rose, cartes en verre dépoli, halos lumineux, titres en Bebas Neue.
+   Nuit profonde, accents indigo-violet et rose, cartes en verre dépoli, halos lumineux, titres en Montserrat.
    Sombre par défaut (bouton jour/nuit conservé). Les couleurs des familles politiques (BLOCS) ne changent pas. */
 :root{
  --bg:light-dark(#f4f4fb,#07081a);--ink:light-dark(#0d0e24,#f4f5ff);--mute:light-dark(#545877,#a9adcf);
@@ -670,10 +670,10 @@ body::before{content:"";position:fixed;inset:-10vh -10vw;z-index:-1;pointer-even
  radial-gradient(42% 38% at 12% 4%,var(--glow1),transparent 70%),
  radial-gradient(36% 32% at 92% 18%,var(--glow2),transparent 70%),
  radial-gradient(40% 36% at 70% 96%,var(--glow3),transparent 70%)}
-/* Typographie : Bebas Neue pour les titres et les grands chiffres, DM Sans pour le texte */
-h1,h2,h3,.big,.tick b,.stats b,.tldr .card b,.tl time,.ring span,.axis2 .nums span{font-family:Bebas,system-ui,-apple-system,sans-serif;font-stretch:100%;letter-spacing:.01em}
+/* Typographie : Montserrat pour les titres et les grands chiffres, DM Sans pour le texte */
+h1,h2,h3,.big,.tick b,.stats b,.tldr .card b,.tl time,.ring span,.axis2 .nums span{font-family:Montserrat,system-ui,-apple-system,sans-serif;font-stretch:100%;letter-spacing:-.02em}
 .qc .s,.av,.fam .fh i{font-family:DMSans,system-ui,-apple-system,sans-serif;font-stretch:100%}
-h1,h2{font-weight:800;letter-spacing:.01em}
+h1,h2{font-weight:800;letter-spacing:-.025em}
 h2{font-size:clamp(32px,5vw,56px);line-height:1.02}
 h3{font-weight:700;letter-spacing:-.015em}
 .big{font-weight:900;letter-spacing:-.05em}
@@ -1230,8 +1230,8 @@ main .sub>.hrow{margin-bottom:16px}
 @media(max-width:600px){.step summary{padding:16px 18px;gap:12px}.step .sb{padding:0 18px 18px}.vlinks .tdrw b{text-wrap:balance}.vlinks{gap:8px}.vlinks .tdrw{min-height:92px;padding:14px;flex-direction:column;align-items:flex-start;justify-content:space-between}.vlinks .tdrw b{font-size:14px;line-height:1.25}.vlinks .tdrw>span{display:block;line-height:1.25}}
 .t-une #une>.rv,.t-next #nextstep>.rv,#v-brief .t-tldr>.rv{opacity:1!important;transform:none!important;animation:none!important}
 .t-next #nextstep>*{margin:0!important}
-/* Bebas Neue : titres et grands chiffres, approche normale (pas d'espacement serré) */
-h1,h2,h3,.big,.t-count .big,.tick b,.stats b,.tldr .card b,.flip>.fc-f b,.tl time,.ring span,.art h1,.news time,#feed .news:first-child h3{font-family:Bebas,system-ui,sans-serif;letter-spacing:.01em;font-stretch:100%}
+/* Montserrat : titres et grands chiffres, gras et légèrement serré */
+h1,h2,h3,.big,.t-count .big,.tick b,.stats b,.tldr .card b,.flip>.fc-f b,.tl time,.ring span,.art h1,.news time,#feed .news:first-child h3{font-family:Montserrat,system-ui,sans-serif;letter-spacing:-.02em;font-stretch:100%}
 .tdrw b{max-width:100%;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 @media(max-width:600px){.tdrw{padding:14px!important}.tdrw b{font-size:15px}}
 </style>
@@ -2248,7 +2248,7 @@ const cover=(n,cls='')=>{const [c1,c2,d]=NCOV[n.g]||NCOV0,h=nHash(n.id||n.h),[bx
 const card=n=>{const age=(today-ld(n.d))/864e5;return `<article class="card news">${cover(n)}<time datetime="${n.d}">${fmt(n.d)}<small>${ld(n.d).getFullYear()}</small></time><div><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><h3>${n.id?`<a href="#actu-${n.id}">${n.h}</a>`:n.h}</h3><p>${glo(n.t)}</p>${n.w?`<p class="why"><b>Pourquoi c'est important.</b> ${glo(n.w)}</p>`:''}${n.pk?`<p class="src">${pm(n.pk,1)}</p>`:''}<p class="src">${n.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div></article>`};
 const mini=n=>{const age=(today-ld(n.d))/864e5;return `<a class="card nmini" href="#actu-${n.id}">${cover(n)}<span class="meta"><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><time datetime="${n.d}">${fmt(n.d)}</time></span><b>${n.h} →</b>${n.pk?`<span class="src">${pm(n.pk,1)}</span>`:''}</a>`};
 $('#une').innerHTML=[...NEWS].filter(n=>n.id).sort((a,b)=>ld(b.d)-ld(a.d)).slice(0,3).map(mini).join('')+'<a class="btn ghost" href="#actus" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Toutes les actus</a>';
-{const nx=AGENDA.filter(a=>ld(a[0])>=today).slice(0,3);$('#nextstep').innerHTML=nx.map((a,i)=>`<div class="card" style="margin-bottom:12px${i===0?';background:var(--blue);color:#fff;border-color:var(--blue)':''}"><div style="font:900 ${i===0?34:22}px/1 Bebas,sans-serif;font-stretch:115%">${a[1]}</div><p style="margin:8px 0 0">${a[2]}</p></div>`).join('')+'<a class="btn ghost" href="#voter" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Tout l\'agenda</a>'}
+{const nx=AGENDA.filter(a=>ld(a[0])>=today).slice(0,3);$('#nextstep').innerHTML=nx.map((a,i)=>`<div class="card" style="margin-bottom:12px${i===0?';background:var(--blue);color:#fff;border-color:var(--blue)':''}"><div style="font:900 ${i===0?34:22}px/1 Montserrat,sans-serif;font-stretch:115%">${a[1]}</div><p style="margin:8px 0 0">${a[2]}</p></div>`).join('')+'<a class="btn ghost" href="#voter" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Tout l\'agenda</a>'}
 renderNews();
 const renderArt=(id,el=$('#v-article'))=>{const n=NB[id];
   if(!n&&window.HIDDEN_NEWS&&HIDDEN_NEWS.has(id)){el.innerHTML='<div class="art"><a class="back" href="#actus">← Toutes les actus</a><h1>Actu masquée</h1>'+blackMsg()+'</div>';return}
@@ -2348,7 +2348,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-privacy]'))ret
   <p>Comme tout hébergeur, GitHub reçoit l'adresse IP des visiteurs pour afficher le site et le protéger ; La Prez 27 n'y a pas accès. Les polices de caractères sont hébergées avec l'appli : aucune connexion à Google.</p>
   <h3>Sources, sondages et neutralité</h3>
   <p>Chaque information renvoie à sa source ; les résumés sont rédigés par La Prez 27. Les sondages repris sont accompagnés de leur fiche technique (institut, commanditaire, dates, échantillon, marge d'erreur) ; les notices complètes sont publiées par la <a href="https://www.commission-des-sondages.fr/notices/" target="_blank" rel="noopener">Commission des sondages</a>. Conformément à la loi, aucun sondage n'est affiché la veille et le jour de chaque tour, et aucun résultat n'est publié avant la fermeture du dernier bureau de vote. Le classement gauche-droite et le quiz Match sont indicatifs.</p>
-  <p class="src">Polices Bebas Neue et DM Sans, sous licence SIL Open Font License 1.1.</p>`;
+  <p class="src">Polices Montserrat et DM Sans, sous licence SIL Open Font License 1.1.</p>`;
   $('#modal').classList.add('on');$('#mx').onclick=()=>$('#modal').classList.remove('on');
   $('#wipe').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('p27')&&k!=='p27nocount').forEach(k=>localStorage.removeItem(k))}catch(x){}toast('Données effacées');setTimeout(()=>location.reload(),700)};
   const gcUI=()=>{const off=store.get('p27nocount',false);$('#gcstate').innerHTML=off?'<b>Tes visites ne sont pas comptées</b> sur cet appareil.':'Tu peux refuser d\'être compté : ce choix est gardé dans ton navigateur.';$('#gcopt').textContent=off?'Accepter d\'être compté':'Ne pas être compté'};gcUI();

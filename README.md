@@ -83,8 +83,8 @@ Ne jamais charger une police depuis Google Fonts ou un autre site : ça envoie l
 1. Prendre une police sous licence libre (OFL), en version `.woff2` ou `.woff`.
 2. La réduire aux caractères latins (par exemple avec `pyftsubset` de fontTools) et la placer dans `fonts/`, avec son fichier de licence.
 3. Mettre à jour les règles `@font-face` et les `<link rel="preload">` en haut de `index.html`.
-4. Ajouter les nouveaux fichiers à la liste `CORE` de `sw.js` et changer le nom du `CACHE` (par exemple `laprez27-v4`) pour que l'appli installée se mette à jour.
-Polices actuelles : **Bebas Neue** (titres et grands chiffres, Dharma Type) et **DM Sans** (texte, police variable), toutes deux sous licence SIL OFL 1.1, réduites aux caractères latins, au format `.woff`.
+4. Ajouter les nouveaux fichiers à la liste `CORE` de `sw.js` et changer le nom du `CACHE` (par exemple `laprez27-v5`) pour que l'appli installée se mette à jour.
+Polices actuelles : **Montserrat** (titres et grands chiffres, police variable) et **DM Sans** (texte, police variable), toutes deux sous licence SIL OFL 1.1, réduites aux caractères latins, au format `.woff`.
 
 5. Tester via un serveur local (`python3 -m http.server`), pas en `file://` : vérifier que les polices s'affichent et qu'aucune requête ne part vers un autre site.
 

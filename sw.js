@@ -1,7 +1,7 @@
 /* La Prez 27 : service worker minimal.
    Réseau d'abord (pour toujours avoir la mise à jour du jour), copie locale en secours hors connexion. */
-const CACHE = 'laprez27-v3';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './fonts/dm-sans.woff', './fonts/bebas-neue.woff'];
+const CACHE = 'laprez27-v4';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './fonts/dm-sans.woff', './fonts/montserrat.woff'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
