@@ -1945,7 +1945,7 @@ $('#tldr').innerHTML=TLDR.map(([b,t,k])=>`<div class="card"><b data-cu="${k==='d
  /* Bandeau flash : défile tout seul et se glisse aussi à la main (doigt, souris, pavé tactile). Trois copies : on reste dans celle du milieu pour pouvoir glisser dans les deux sens sans fin. */
  const rail=$('#rail'),win=rail.parentNode,fl=$('#flash');rail.innerHTML=hid+items+hid;
  const SPD=40,PAUSE=3000,rmq=matchMedia('(prefers-reduced-motion: reduce)');let L=0,loop=false,pos=0,last=0,hover=false,touch=false,focus=false,seen=true,until=0;
- const measure=()=>{const oL=L;L=rail.scrollWidth/3;loop=L>win.clientWidth+4;pos=!loop?Math.min(pos,win.scrollWidth-win.clientWidth):oL?L+((pos-oL)%oL+oL)%oL*(L/oL):L;win.scrollLeft=pos};
+ const measure=()=>{if(!win.clientWidth)return;const oL=L;L=rail.scrollWidth/3;loop=L>win.clientWidth+4;pos=!loop?Math.min(pos,win.scrollWidth-win.clientWidth):oL?L+((pos-oL)%oL+oL)%oL*(L/oL):L;win.scrollLeft=pos};
  const wrap=()=>{if(!loop)return;if(pos>=2*L)pos-=L;else if(pos<L)pos+=L;else return;win.scrollLeft=pos};
  const tick=t=>{const dt=last?Math.min(t-last,50)/1000:0;last=t;
   if(loop&&seen&&!hover&&!touch&&!focus&&!win.classList.contains('drag')&&Date.now()>until&&!rmq.matches&&!document.hidden){pos+=SPD*dt;wrap();win.scrollLeft=pos}
@@ -1961,8 +1961,8 @@ $('#tldr').innerHTML=TLDR.map(([b,t,k])=>`<div class="card"><b data-cu="${k==='d
   addEventListener('pointerup',()=>{if(x0===null)return;x0=null;until=Date.now()+PAUSE;setTimeout(()=>win.classList.remove('drag'),0)});
   win.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
   win.addEventListener('dragstart',e=>e.preventDefault())}
- if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(fl);
- requestAnimationFrame(()=>{measure();requestAnimationFrame(tick)});addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);}
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen&&Math.abs(rail.scrollWidth/3-L)>1)measure()}).observe(fl);
+ requestAnimationFrame(()=>{measure();requestAnimationFrame(tick)});addEventListener('resize',measure);addEventListener('hashchange',()=>setTimeout(()=>{if(win.clientWidth&&Math.abs(rail.scrollWidth/3-L)>1)measure()},60));if(document.fonts)document.fonts.ready.then(measure);}
 const nextI = AGENDA.findIndex(a=>ld(a[0])>=today);
 const agN=nextI<0?AGENDA.length:nextI;
 $('#agenda').innerHTML=AGENDA.map((a,i)=>`<li class="${ld(a[0])<today?'past':''}${i===nextI?' next':''}${(i<agN-1||i>agN+5)?' fold':''}"><time>${a[1]}</time><div>${a[2]}<div class="k">${a[3]}${i===nextI?' · prochaine étape':''}</div></div></li>`).join('');
