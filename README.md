@@ -1,4 +1,4 @@
-# Présid'27 🗳️
+# La Prez 27 (anciennement La Prez 27) 🗳️
 
 👉 **[presid27.fr](https://presid27.fr)**
 
@@ -94,7 +94,7 @@ Ne jamais charger une police depuis Google Fonts ou un autre site : ça envoie l
 
 ## Moteurs de recherche
 
-- Titre de la page d'accueil (onglet et Google) : « Présidentielle 2027 : candidats, sondages, programmes | Présid'27 », description de 149 caractères (« La présidentielle 2027 expliquée simplement, en 30 secondes… ») ; garder la page d'accueil avec ce titre (`HOME_TITLE`), les autres rubriques ont leur propre titre.
+- Titre de la page d'accueil (onglet et Google) : « Présidentielle 2027 : candidats, sondages, programmes | La Prez 27 », description de 149 caractères (« La présidentielle 2027 expliquée simplement, en 30 secondes… ») ; garder la page d'accueil avec ce titre (`HOME_TITLE`), les autres rubriques ont leur propre titre.
 - `robots.txt` autorise l'indexation et indique `sitemap.xml`. Les rubriques (#candidats, #sondages…) ne sont pas des pages séparées pour les moteurs : c'est pourquoi chaque candidat a aussi une **page fixe** (https://presid27.fr/candidats/<id>/, plus la liste https://presid27.fr/candidats/), avec son titre et sa description pour Google, fabriquée par `node outils/pages.js` (voir Outils), qui refait aussi `sitemap.xml`. Ces pages reprennent la fiche (statut, bio, classement, propositions, programme, sources) mais **jamais de chiffre de sondage** : les phrases qui en parlent sont retirées, pour rester conforme la veille et le jour du vote ; elles renvoient vers l'appli. Elles ont la même mesure d'audience GoatCounter que l'appli. Ne pas supprimer `robots.txt` ni `sitemap.xml`.
 - Le site est déclaré dans Google Search Console et Bing Webmaster Tools par l'éditeur (vérification par un enregistrement TXT dans les DNS chez IONOS, à ne pas supprimer).
 
@@ -108,7 +108,7 @@ Ne jamais charger une police depuis Google Fonts ou un autre site : ça envoie l
 
 ## Installer l'appli sur son téléphone
 
-Pas de store : Présid'27 est une appli web installable (PWA).
+Pas de store : La Prez 27 est une appli web installable (PWA).
 - **Android / Chrome** : bouton « Installer » sur la page d'accueil de l'appli (ou menu ⋮ → « Installer l'application »).
 - **iPhone** : bouton « Installer » qui montre la marche à suivre (Partager → « Sur l'écran d'accueil »).
 - Depuis Insta, Snap ou TikTok : ouvrir d'abord le lien dans Safari ou Chrome.

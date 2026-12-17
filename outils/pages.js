@@ -45,7 +45,7 @@ const page=({title,desc,url,body,ld})=>`<!DOCTYPE html>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Présid'27"><meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website"><meta property="og:site_name" content="La Prez 27"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07081a">
@@ -54,11 +54,11 @@ const page=({title,desc,url,body,ld})=>`<!DOCTYPE html>
 <style>${CSS}</style>
 </head>
 <body>
-<a class="top" href="/"><img src="/icon-192.png" alt="">Présid'27</a>
+<a class="top" href="/"><img src="/icon-192.png" alt="">La Prez 27</a>
 <main>
 ${body}
 </main>
-<footer><p>Présid'27 · appli d'info indépendante et non partisane sur la présidentielle 2027. Données à jour le ${updTxt}, chaque info renvoie à sa source. Page fabriquée à partir des mêmes données que l'appli. <a href="/#methode">Notre méthode</a> · <a href="/#faq">Questions fréquentes</a> · <a href="/candidats/">Tous les candidats</a></p></footer>
+<footer><p>La Prez 27 · appli d'info indépendante et non partisane sur la présidentielle 2027. Données à jour le ${updTxt}, chaque info renvoie à sa source. Page fabriquée à partir des mêmes données que l'appli. <a href="/#methode">Notre méthode</a> · <a href="/#faq">Questions fréquentes</a> · <a href="/candidats/">Tous les candidats</a></p></footer>
 ${GCJS}
 </body>
 </html>
@@ -74,7 +74,7 @@ for(const c of D.C){
   const prog=D.PROGRAMMES[c.id],disc=D.DECOUVRIR[c.id];
   const discU=Array.isArray(disc)?disc[1]:disc?'https://fr.wikipedia.org/wiki/'+encodeURIComponent(disc):null,discS=Array.isArray(disc)?disc[0]:'Wikipédia';
   const bio=noPoll(c.bio),prev=noPoll(c.prev);
-  const title=`${c.n} : programme et propositions pour la présidentielle 2027 | Présid'27`;
+  const title=`${c.n} : programme et propositions pour la présidentielle 2027 | La Prez 27`;
   let desc='';for(let k=Math.min(3,th.length);k>=0;k--){desc=`${c.n} (${c.p}) et la présidentielle 2027 : sa candidature, ses propositions${k?' ('+th.slice(0,k).map(([,l])=>l).join(', ')+'…)':''} et ses sources. Neutre et sourcé.`;if(desc.length<=160)break}
   const body=`<p class="crumb"><a href="/">Accueil</a> › <a href="/candidats/">Candidats 2027</a> › ${esc(c.n)}</p>
 <div class="who"><span class="av" style="background:${col}" aria-hidden="true">${esc(ini(c.n))}</span><div><h1>${esc(c.n)}</h1></div></div>
@@ -91,7 +91,7 @@ ${discU?`<p><a href="${esc(discU)}" target="_blank" rel="noopener">Découvrir ${
 <p class="note">Ses intentions de vote, avec la fiche technique de chaque sondage (institut, dates, échantillon, marge d'erreur), sont dans <a href="/#sondages">l'appli, rubrique Sondages</a>.</p>
 <p class="src">Sources : ${(c.s||[]).map(src).filter(Boolean).join(' · ')}</p>
 <div class="cta"><a class="btn" href="/#candidat-${c.id}">Voir sa fiche dans l'appli</a><a class="btn g" href="/#match">Faire le Match</a>${D.MAIN.includes(c.id)?`<a class="btn g" href="/#duel">Le comparer</a>`:''}</div>`;
-  const ld={'@context':'https://schema.org','@type':'ProfilePage',url,name:title,inLanguage:'fr-FR',dateModified:D.UPDATED,isPartOf:{'@type':'WebSite',name:"Présid'27",url:SITE+'/'},mainEntity:{'@type':'Person',name:c.n,...(c.p&&!/^sans parti/i.test(c.p)?{affiliation:{'@type':'Organization',name:c.p}}:{}),...(discU?{sameAs:[discU]}:{})}};
+  const ld={'@context':'https://schema.org','@type':'ProfilePage',url,name:title,inLanguage:'fr-FR',dateModified:D.UPDATED,isPartOf:{'@type':'WebSite',name:"La Prez 27",url:SITE+'/'},mainEntity:{'@type':'Person',name:c.n,...(c.p&&!/^sans parti/i.test(c.p)?{affiliation:{'@type':'Organization',name:c.p}}:{}),...(discU?{sameAs:[discU]}:{})}};
   out(`candidats/${c.id}/index.html`,page({title,desc,url,body,ld}));
 }
 
@@ -99,10 +99,10 @@ ${discU?`<p><a href="${esc(discU)}" target="_blank" rel="noopener">Découvrir ${
 const groups=Object.entries(D.BLOCS).map(([b,[l,col]])=>[l,col,D.C.filter(c=>c.b===b)]).filter(g=>g[2].length);
 const listBody=`<p class="crumb"><a href="/">Accueil</a> › Candidats 2027</p>
 <h1>Les candidats à la présidentielle 2027</h1>
-<p>Les ${D.C.length} personnes suivies par Présid'27, rangées par famille politique selon la grille officielle des nuances du ministère de l'Intérieur. Seules celles qui réuniront 500 parrainages seront sur le bulletin du 1er tour, le 18 avril 2027.</p>
+<p>Les ${D.C.length} personnes suivies par La Prez 27, rangées par famille politique selon la grille officielle des nuances du ministère de l'Intérieur. Seules celles qui réuniront 500 parrainages seront sur le bulletin du 1er tour, le 18 avril 2027.</p>
 ${groups.map(([l,col,cs])=>`<h2>${esc(l)}</h2><ul class="list">${cs.map(c=>`<li><a href="/candidats/${c.id}/"><span class="av" style="background:${col}" aria-hidden="true">${esc(ini(c.n))}</span><span><b>${esc(c.n)}</b><small>${esc(c.p)}</small></span></a></li>`).join('')}</ul>`).join('\n')}
 <div class="cta"><a class="btn" href="/#candidats">Ouvrir l'appli</a><a class="btn g" href="/#match">Faire le Match</a></div>`;
-out('candidats/index.html',page({title:"Candidats à la présidentielle 2027 : la liste complète | Présid'27",desc:`Les ${D.C.length} candidats déclarés à la présidentielle 2027, par famille politique : parti, statut, propositions et programme de chacun. Neutre et sourcé.`,url:SITE+'/candidats/',body:listBody,ld:{'@context':'https://schema.org','@type':'CollectionPage',name:'Candidats à la présidentielle 2027',url:SITE+'/candidats/',inLanguage:'fr-FR',dateModified:D.UPDATED}}));
+out('candidats/index.html',page({title:"Candidats à la présidentielle 2027 : la liste complète | La Prez 27",desc:`Les ${D.C.length} candidats déclarés à la présidentielle 2027, par famille politique : parti, statut, propositions et programme de chacun. Neutre et sourcé.`,url:SITE+'/candidats/',body:listBody,ld:{'@context':'https://schema.org','@type':'CollectionPage',name:'Candidats à la présidentielle 2027',url:SITE+'/candidats/',inLanguage:'fr-FR',dateModified:D.UPDATED}}));
 
 /* Plan du site pour les moteurs de recherche */
 const day=D.UPDATED.slice(0,10);
