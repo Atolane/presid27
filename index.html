@@ -1944,7 +1944,7 @@ $('#tldr').innerHTML=TLDR.map(([b,t,k])=>`<div class="card"><b data-cu="${k==='d
 {const items=TICKER.map(([k,t,go,pk])=>`<a href="${go}"><b>${k}</b>${t}${pk?` <small>(${pm(pk,1)})</small>`:''}</a>`).join('');const hid=items.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ');
  /* Bandeau flash : défile tout seul et se glisse aussi à la main (doigt, souris, pavé tactile). Trois copies : on reste dans celle du milieu pour pouvoir glisser dans les deux sens sans fin. */
  const rail=$('#rail'),win=rail.parentNode,fl=$('#flash');rail.innerHTML=hid+items+hid;
- const SPD=40,PAUSE=3000,rmq=matchMedia('(prefers-reduced-motion: reduce)');let L=0,loop=false,pos=0,last=0,hover=false,touch=false,focus=false,seen=true,until=0;
+ const SPD=55,PAUSE=3000,rmq=matchMedia('(prefers-reduced-motion: reduce)');let L=0,loop=false,pos=0,last=0,hover=false,touch=false,focus=false,seen=true,until=0;
  const measure=()=>{if(!win.clientWidth)return;const oL=L;L=rail.scrollWidth/3;loop=L>win.clientWidth+4;pos=!loop?Math.min(pos,win.scrollWidth-win.clientWidth):oL?L+((pos-oL)%oL+oL)%oL*(L/oL):L;win.scrollLeft=pos};
  const wrap=()=>{if(!loop)return;if(pos>=2*L)pos-=L;else if(pos<L)pos+=L;else return;win.scrollLeft=pos};
  const tick=t=>{const dt=last?Math.min(t-last,50)/1000:0;last=t;
