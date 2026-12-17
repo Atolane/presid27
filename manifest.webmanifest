@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Présid'27 · Présidentielle 2027",
-  "short_name": "Présid'27",
+  "name": "La Prez 27 · Présidentielle 2027",
+  "short_name": "La Prez 27",
   "description": "Candidats, positions, sondages, actus, story du jour et quiz Match pour suivre la présidentielle française 2027.",
   "start_url": "./#brief",
   "scope": "./",
