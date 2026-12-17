@@ -5,7 +5,7 @@
    conformes la veille et le jour du vote, et renvoient vers l'appli pour les sondages et leur fiche technique. */
 const fs=require('fs'),path=require('path');
 const D=require('./donnees')();
-const ROOT=path.join(__dirname,'..'),SITE='https://presid27.fr';
+const ROOT=path.join(__dirname,'..'),SITE='https://laprez27.fr';
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const noPoll=t=>String(t||'').split(/(?<=[.!?])\s+/).filter(x=>!D.POLLRX.test(x)).join(' ');
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
@@ -34,7 +34,7 @@ ul.th{list-style:none;padding:0;margin:0}ul.th li{background:var(--card);border:
 footer{max-width:760px;margin:0 auto;padding:0 20px 40px;font-size:14px;color:var(--mute)}footer a{color:var(--mute)}
 :focus-visible{outline:3px solid #d4195f;outline-offset:2px}`;
 
-const GCJS=`<script>(function(){try{if(!/(^|\\.)presid27\\.fr$/.test(location.hostname)||navigator.webdriver||JSON.parse(localStorage.getItem('p27nocount')||'false'))return;var q=new URLSearchParams({p:location.pathname,t:document.title,s:[screen.width,screen.height,devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2)});if(document.referrer&&document.referrer.indexOf(location.hostname)<0)q.set('r',document.referrer);var i=new Image();i.referrerPolicy='no-referrer-when-downgrade';i.src='https://presid27.goatcounter.com/count?'+q}catch(e){}})()</script>`;
+const GCJS=`<script>(function(){try{if(!/(^|\\.)laprez27\\.fr$/.test(location.hostname)||navigator.webdriver||JSON.parse(localStorage.getItem('p27nocount')||'false'))return;var q=new URLSearchParams({p:location.pathname,t:document.title,s:[screen.width,screen.height,devicePixelRatio||1].join(','),rnd:Math.random().toString(36).slice(2)});if(document.referrer&&document.referrer.indexOf(location.hostname)<0)q.set('r',document.referrer);var i=new Image();i.referrerPolicy='no-referrer-when-downgrade';i.src='https://presid27.goatcounter.com/count?'+q}catch(e){}})()</script>`;
 
 const page=({title,desc,url,body,ld})=>`<!DOCTYPE html>
 <html lang="fr">

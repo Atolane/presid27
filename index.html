@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Présidentielle 2027 : candidats, sondages, programmes | La Prez 27</title>
-<link rel="canonical" href="https://presid27.fr/">
+<link rel="canonical" href="https://laprez27.fr/">
 <meta name="description" content="La présidentielle 2027 expliquée simplement, en 30 secondes : candidats, sondages, programmes, actus du jour et quiz Match. Neutre, sourcé, sans pub.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="La Prez 27">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:url" content="https://presid27.fr/">
+<meta property="og:url" content="https://laprez27.fr/">
 <meta property="og:title" content="La Prez 27 · La présidentielle 2027 en 30 secondes">
 <meta property="og:description" content="Candidats, sondages, programmes, actus du jour et quiz Match pour voir de qui tu es proche. Neutre, sourcé, gratuit et sans pub.">
-<meta property="og:image" content="https://presid27.fr/og.png">
+<meta property="og:image" content="https://laprez27.fr/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La Prez 27 : la présidentielle 2027 en 30 secondes">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="La Prez 27 · La présidentielle 2027 en 30 secondes">
 <meta name="twitter:description" content="Candidats, sondages, programmes, actus du jour et quiz Match. Neutre, sourcé, sans pub.">
-<meta name="twitter:image" content="https://presid27.fr/og.png">
+<meta name="twitter:image" content="https://laprez27.fr/og.png">
 <meta name="theme-color" content="#07081a">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"La Prez 27","alternateName":["LaPrez27","Présid'27"],"url":"https://presid27.fr/","inLanguage":"fr-FR","description":"Suivre la présidentielle 2027 : candidats, sondages, programmes, actus du jour et quiz. Projet indépendant et non partisan."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"La Prez 27","alternateName":["LaPrez27","Présid'27"],"url":"https://laprez27.fr/","inLanguage":"fr-FR","description":"Suivre la présidentielle 2027 : candidats, sondages, programmes, actus du jour et quiz. Projet indépendant et non partisan."}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2174,7 +2174,7 @@ $('#share').onclick=async()=>{
     x.fillStyle='#fff';x.font='800 76px DMSans, sans-serif';x.textAlign='right';x.fillText(r.pc+' %',W-100,y+120);x.textAlign='left'});
     x.fillStyle='#fff';x.font='700 44px DMSans, sans-serif';x.fillText('Et toi ? Fais ton Match sur',80,1630);
   x.fillStyle=grad(80,1670,560,1770);x.beginPath();x.roundRect(80,1668,440,96,48);x.fill();
-  x.fillStyle='#fff';x.font='800 52px DMSans, sans-serif';x.fillText('presid27.fr',118,1734);
+  x.fillStyle='#fff';x.font='800 52px DMSans, sans-serif';x.fillText('laprez27.fr',118,1734);
   x.fillStyle='#a9adcf';x.font='500 28px DMSans, sans-serif';x.fillText('Outil ludique et indicatif, pas une consigne de vote.',80,1830);
   const url=cv.toDataURL('image/png');
   const txt="Mon Match La Prez 27 : "+top.map((r,i)=>(i+1)+'. '+by(r.id).n+' ('+Math.round(r.v*100)+' %)').join(', ')+'. Et toi ?';
@@ -2402,10 +2402,10 @@ if(BLACKOUT){
   if(!TICKER.length&&$('#flash'))$('#flash').style.display='none';
 }
 /* Mesure d'audience GoatCounter (presid27.goatcounter.com) : sans cookie ni script externe, une simple requête par page vue.
-   Seulement sur presid27.fr ; jamais en local, dans l'aperçu ni si le visiteur a refusé (« Ne pas être compté »). */
+   Seulement sur laprez27.fr ; jamais en local, dans l'aperçu ni si le visiteur a refusé (« Ne pas être compté »). */
 const GC='https://presid27.goatcounter.com/count';let gcLast=null,gcBase=null,gcFirst=true;
 const gcCount=()=>{try{
-  if(!/(^|\.)presid27\.fr$/.test(location.hostname)||store.get('p27nocount',false)||navigator.webdriver)return;
+  if(!/(^|\.)laprez27\.fr$/.test(location.hostname)||store.get('p27nocount',false)||navigator.webdriver)return;
   const p='/'+(location.hash.slice(1)||'brief');if(p===gcLast)return;gcLast=p;
   const fiche=p.startsWith('/candidat-')||(MOB()&&p.startsWith('/actu-'));if(!fiche){if(p===gcBase)return;gcBase=p}
   const fc=fiche&&by(p.slice(10)),t=fc?fc.n+" · La Prez 27":document.title;
@@ -2445,7 +2445,7 @@ const ICS_EV=[['20270312',"Dernier jour pour s'inscrire sur les listes électora
   ['20270502',"Présidentielle : 2nd tour","Pense à ta pièce d'identité. Absent ? Fais une procuration sur maprocuration.gouv.fr.",'-P1D']];
 const icsDL=()=>{const e=t=>t.replace(/\\/g,'\\\\').replace(/[,;]/g,m=>'\\'+m),nx=d=>{const x=new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6)+1));return x.toISOString().slice(0,10).replace(/-/g,'')},st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   const L=['BEGIN:VCALENDAR','VERSION:2.0',"PRODID:-//La Prez 27//Présidentielle 2027//FR",'CALSCALE:GREGORIAN','METHOD:PUBLISH',
-    ...ICS_EV.flatMap(([d,t,desc,al],i)=>['BEGIN:VEVENT',`UID:presid27-${d}-${i}@presid27.fr`,'DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+nx(d),'SUMMARY:'+e(t),'DESCRIPTION:'+e(desc+" La Prez 27 : presid27.fr"),'URL:https://presid27.fr/#voter','TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(t),'TRIGGER:'+al,'END:VALARM','END:VEVENT']),'END:VCALENDAR'];
+    ...ICS_EV.flatMap(([d,t,desc,al],i)=>['BEGIN:VEVENT',`UID:presid27-${d}-${i}@laprez27.fr`,'DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+nx(d),'SUMMARY:'+e(t),'DESCRIPTION:'+e(desc+" La Prez 27 : laprez27.fr"),'URL:https://laprez27.fr/#voter','TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(t),'TRIGGER:'+al,'END:VALARM','END:VEVENT']),'END:VCALENDAR'];
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));a.download='presidentielle-2027.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Ouvre le fichier pour ajouter les 3 dates à ton agenda')};
 const calBtn=()=>{const b=document.createElement('button');b.type='button';b.className='btn ghost calbtn';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Ajouter les dates clés à mon agenda';b.onclick=icsDL;return b};
 {const h=document.querySelector('.bv .howto');if(h)h.after(calBtn())}

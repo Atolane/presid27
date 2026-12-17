@@ -1,6 +1,6 @@
 # La Prez 27 (anciennement La Prez 27) 🗳️
 
-👉 **[presid27.fr](https://presid27.fr)**
+👉 **[laprez27.fr](https://laprez27.fr)** (l'ancienne adresse presid27.fr redirige vers la même page, via le dépôt `presid27-redirection`)
 
 Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18 avril, second tour le 2 mai 2027), pensée pour les 16-30 ans : rapide, mobile d'abord, une rubrique par page avec une barre d'onglets en bas, mode jour/nuit (automatique, ou au choix avec le bouton en haut à droite), zéro pub, zéro tracking.
 
@@ -66,7 +66,7 @@ Tous les textes respectent le contraste WCAG AA (4,5:1, ou 3:1 pour les gros tit
 - `outils/affichage.py` : affichage de 320 à 1920 px (débordements, textes coupés, petits boutons).
 - Les deux s'utilisent avec un serveur local lancé dans le dossier du dépôt : `python3 -m http.server 8765`. La vérification du dimanche les lance ; corriger dans `index.html` ce qu'ils signalent.
 - `node outils/pages.js` : fabrique les pages fixes des candidats (`candidats/index.html` et `candidats/<id>/index.html`) et `sitemap.xml` à partir du bloc DONNÉES. **À lancer après chaque mise à jour des données, juste avant le commit**, et commiter ce qu'il produit. Ne jamais modifier ces pages à la main (elles sont effacées et refaites à chaque fois).
-- **Vérification du dimanche, une semaine sur deux** : semaine ISO paire (`date +%V`) = candidats, classement, programmes, liens Découvrir, Match et profils ; semaine impaire = actus, story, bandeau, sondages, agenda et liens des sources. Les vérifications techniques et l'équilibre se font chaque semaine. Le site de référence est presid27.fr : les mises à jour automatiques ne republient plus de copie ailleurs.
+- **Vérification du dimanche, une semaine sur deux** : semaine ISO paire (`date +%V`) = candidats, classement, programmes, liens Découvrir, Match et profils ; semaine impaire = actus, story, bandeau, sondages, agenda et liens des sources. Les vérifications techniques et l'équilibre se font chaque semaine. Le site de référence est laprez27.fr : les mises à jour automatiques ne republient plus de copie ailleurs.
 - `node outils/neutralite.js` (ou `node outils/neutralite.js 14` pour 14 jours) : combien d'actus, d'écrans de story et de titres du bandeau citent chaque candidat et chaque famille sur 30 jours. Indicateur de présence, pas de ton. La vérification du dimanche le lance et commente le résultat.
 - `outils/donnees.js` : lit le bloc DONNÉES d'index.html pour les deux outils ci-dessus (pas besoin de navigateur).
 
@@ -92,12 +92,12 @@ Polices actuelles : **Bebas Neue** (titres et grands chiffres, Dharma Type) et *
 
 1. *Settings* → *Pages* → *Source* : `Deploy from a branch`
 2. Branche `main`, dossier `/ (root)` → *Save*
-3. L'appli est en ligne en une minute environ. Ici, elle est servie sur le domaine **presid27.fr** (fichier `CNAME`, DNS chez IONOS : 4 enregistrements A et AAAA vers GitHub Pages, CNAME `www` vers `atolane.github.io`).
+3. L'appli est en ligne en une minute environ. Ici, elle est servie sur le domaine **laprez27.fr** (fichier `CNAME`, DNS chez IONOS : 4 enregistrements A et AAAA vers GitHub Pages, CNAME `www` vers `atolane.github.io`).
 
 ## Moteurs de recherche
 
 - Titre de la page d'accueil (onglet et Google) : « Présidentielle 2027 : candidats, sondages, programmes | La Prez 27 », description de 149 caractères (« La présidentielle 2027 expliquée simplement, en 30 secondes… ») ; garder la page d'accueil avec ce titre (`HOME_TITLE`), les autres rubriques ont leur propre titre.
-- `robots.txt` autorise l'indexation et indique `sitemap.xml`. Les rubriques (#candidats, #sondages…) ne sont pas des pages séparées pour les moteurs : c'est pourquoi chaque candidat a aussi une **page fixe** (https://presid27.fr/candidats/<id>/, plus la liste https://presid27.fr/candidats/), avec son titre et sa description pour Google, fabriquée par `node outils/pages.js` (voir Outils), qui refait aussi `sitemap.xml`. Ces pages reprennent la fiche (statut, bio, classement, propositions, programme, sources) mais **jamais de chiffre de sondage** : les phrases qui en parlent sont retirées, pour rester conforme la veille et le jour du vote ; elles renvoient vers l'appli. Elles ont la même mesure d'audience GoatCounter que l'appli. Ne pas supprimer `robots.txt` ni `sitemap.xml`.
+- `robots.txt` autorise l'indexation et indique `sitemap.xml`. Les rubriques (#candidats, #sondages…) ne sont pas des pages séparées pour les moteurs : c'est pourquoi chaque candidat a aussi une **page fixe** (https://laprez27.fr/candidats/<id>/, plus la liste https://laprez27.fr/candidats/), avec son titre et sa description pour Google, fabriquée par `node outils/pages.js` (voir Outils), qui refait aussi `sitemap.xml`. Ces pages reprennent la fiche (statut, bio, classement, propositions, programme, sources) mais **jamais de chiffre de sondage** : les phrases qui en parlent sont retirées, pour rester conforme la veille et le jour du vote ; elles renvoient vers l'appli. Elles ont la même mesure d'audience GoatCounter que l'appli. Ne pas supprimer `robots.txt` ni `sitemap.xml`.
 - Le site est déclaré dans Google Search Console et Bing Webmaster Tools par l'éditeur (vérification par un enregistrement TXT dans les DNS chez IONOS, à ne pas supprimer).
 
 ## Partager, agenda, soirées électorales, équilibre, corrections
