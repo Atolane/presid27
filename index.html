@@ -1257,6 +1257,61 @@ body::before{background:
 [data-more=lr]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 /* Téléphone à l'horizontale : en-tête qui défile avec la page et barre de navigation plus fine, pour garder de la place au contenu */
 @media (orientation:landscape) and (max-height:500px) and (max-width:1023px){header.top{position:relative}.tabbar .lb{display:none}.tabbar{transform:scale(.82);transform-origin:50% 100%}}
+/* ===================== V6 « VIVANT » (déc. 2026) : mise en page audacieuse + animations =====================
+   Aucune couleur ni aucun texte nouveau : uniquement mise en page, échelle et mouvement. Tout mouvement s'arrête si l'appareil demande moins d'animations. */
+:root{--v6e:cubic-bezier(.2,.9,.1,1);--v6s:cubic-bezier(.34,1.56,.64,1)}
+/* Titres de rubrique massifs, fort contraste d'échelle */
+.view>.hrow h2,.view>.bhead .hrow h2,#v-positions>h2,#v-match>.hrow h2,#v-methode .hrow h2,#v-faq .hrow h2,#v-resultats .hrow h2{font-size:clamp(40px,8.4vw,98px)!important;line-height:.92!important;letter-spacing:-.05em!important;font-weight:900!important;text-wrap:balance}
+.view>.hrow,.view>.bhead .hrow{align-items:flex-end!important;margin-bottom:clamp(18px,2.6vw,34px)!important}
+#v-positions>h2{margin-bottom:clamp(18px,2.6vw,30px)}
+.v6w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .02em .1em;margin:0 -.02em -.1em}
+.v6w>span{display:inline-block}
+.v6go .v6w>span{animation:v6up .8s var(--v6e) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes v6up{from{transform:translateY(108%) rotate(4deg)}to{transform:none}}
+/* Cartes nettes : plus d'ombre floue générique, relief tactile au survol */
+.card,.tile,#cards .cand,.mini .cmini,.tdrw,.step,.macc,.faq details{box-shadow:none!important}
+@media(hover:hover) and (pointer:fine){
+ .tile,.card.news,.mini .cmini,.tdrw,.step,.card.fam{transition:transform .35s var(--v6e),box-shadow .35s var(--v6e),background-color .25s}
+ .tile:hover,.card.news:hover,.mini .cmini:hover,.tdrw:hover,.card.fam:hover{transform:translateY(-4px)!important;box-shadow:0 8px 0 -2px light-dark(rgba(43,53,255,.16),rgba(14,16,51,.7))!important}
+ .t-match:hover{box-shadow:0 10px 0 -2px rgba(14,16,51,.22)!important}
+}
+.btn,.tm-btn,.chip,.rsw a,.seg button,.tabbar a,.tdrw,.ib{transition:translate .3s var(--v6s),transform .2s var(--v6e),background-color .2s,color .2s;translate:var(--mx,0) var(--my,0)}
+.btn:active,.tm-btn:active,.chip:active,.seg button:active,.rsw a:active{transform:scale(.94)!important}
+/* Brief : bento asymétrique sur ordinateur (Match en grand, J- en colonne) */
+@media(min-width:1024px){
+ .bh{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-template-areas:"flash flash flash flash flash flash flash flash flash flash flash flash" "match match match match match match match match count count count count" "match match match match match match match match story story story story" "tldr tldr tldr tldr tldr tldr tldr tldr tldr tldr tldr tldr" "hemi hemi hemi hemi hemi hemi hemi hemi hemi hemi hemi hemi" "une une une une une une une une une une une une" "next next next next next next next next next next next next"!important}
+ .t-count{flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;gap:18px!important;padding:26px 28px!important;position:relative}
+ .t-count #jbig{font-size:clamp(64px,7vw,104px)!important;line-height:.85!important;letter-spacing:-.06em!important}
+ .t-count .tick{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:8px}
+ .t-count .ib{position:absolute;top:20px;right:20px}
+ .t-story{flex-direction:row!important;justify-content:flex-start!important;gap:20px!important;padding:22px 26px!important;text-align:left!important}
+ .t-match h2{font-size:clamp(44px,5.2vw,76px)!important;letter-spacing:-.05em!important;line-height:.95!important;max-width:11ch}
+}
+/* Candidats : le premier en grande carte, rythme asymétrique */
+@media(min-width:1024px){
+ #cards{grid-auto-flow:dense}
+ #cards .cand:first-child{grid-column:span 2;grid-row:span 2;padding:30px 32px!important;align-content:space-between}
+ #cards .cand:first-child .av{width:76px!important;height:76px!important;border-radius:22px!important;font-size:28px!important}
+ #cards .cand:first-child .who b,#cards .cand:first-child .who strong{font-size:28px!important;letter-spacing:-.03em}
+ #cards .cand:first-child .pl{font-size:34px!important;letter-spacing:-.04em}
+ #cards .cand:first-child .pl i{height:12px}
+}
+/* Actus : rythme grande / petites */
+@media(min-width:1024px){#feed{grid-auto-flow:dense}#feed .news:nth-child(6n+5){grid-column:span 2}}
+/* Voter : numéros géants, agenda en grands repères */
+.step .sn{width:auto!important;height:auto!important;min-width:1.1em;background:none!important;color:var(--blue2)!important;font:900 clamp(34px,5vw,48px)/1 Montserrat,sans-serif!important;letter-spacing:-.05em;box-shadow:none!important}
+@media(min-width:768px){.tl time{font-size:20px!important;letter-spacing:-.02em}}
+/* Halos du fond qui glissent doucement au défilement */
+@supports (animation-timeline:scroll()){body::before{animation:v6drift linear both;animation-timeline:scroll(root)}}
+@keyframes v6drift{to{transform:translate3d(0,-8vh,0) scale(1.12)}}
+/* Transitions entre rubriques : glissé franc dans le sens de la navigation */
+html[data-dir=fwd]::view-transition-old(root){animation:.22s var(--v6e) both v6outL}
+html[data-dir=fwd]::view-transition-new(root){animation:.42s var(--v6e) both v6inR}
+html[data-dir=back]::view-transition-old(root){animation:.22s var(--v6e) both v6outR}
+html[data-dir=back]::view-transition-new(root){animation:.42s var(--v6e) both v6inL}
+@keyframes v6outL{to{opacity:0;transform:translateX(-36px)}}@keyframes v6outR{to{opacity:0;transform:translateX(36px)}}
+@keyframes v6inR{from{opacity:0;transform:translateX(48px)}}@keyframes v6inL{from{opacity:0;transform:translateX(-48px)}}
+@media (prefers-reduced-motion:reduce){.v6go .v6w>span{animation:none}body::before{animation:none}.btn,.tm-btn,.chip,.rsw a,.seg button,.tabbar a,.tdrw,.ib{translate:none}}
 </style>
 <section class="view" id="v-actus" aria-label="Actualités">
   <nav class="rsw" aria-label="Actus et sondages"><a href="#actus" aria-current="page">Actus</a><a href="#sondages">Sondages</a></nav>
@@ -2568,6 +2623,34 @@ addEventListener('hashchange',()=>document.querySelectorAll('dialog.drawer[open]
    if(!/(auto|scroll)/.test(getComputedStyle(el).overflowX))continue;
    if(!seen.has(el)){seen.add(el);el.addEventListener('scroll',()=>upd(el),{passive:true})}upd(el)}};
  addEventListener('hashchange',()=>setTimeout(scan,350));addEventListener('resize',()=>setTimeout(scan,200));setTimeout(scan,600);if(document.fonts)document.fonts.ready.then(scan)}
+/* ===== V6 « vivant » : titres qui montent mot à mot, boutons magnétiques, chiffres qui défilent, sens des transitions ===== */
+{const rm=()=>RMO();
+ const TSEL='.view>.hrow h2,.view>.bhead .hrow h2,#v-positions>h2,#v-match>.hrow h2,.t-match h2';
+ const split=h=>{if(h.dataset.v6)return;h.dataset.v6='1';let i=0;
+   const walk=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);if(parts.length<1)continue;const f=document.createDocumentFragment();
+     for(const p of parts){if(!p)continue;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));continue}const w=document.createElement('span');w.className='v6w';const inn=document.createElement('span');inn.textContent=p;inn.style.setProperty('--i',i++);w.appendChild(inn);f.appendChild(w)}
+     c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('ib')&&!c.classList.contains('v6w'))walk(c)}};
+   walk(h)};
+ const play=()=>{if(rm())return;const v=document.querySelector('.view.on');if(!v)return;v.querySelectorAll(TSEL).forEach(h=>{split(h);h.classList.remove('v6go');void h.offsetWidth;h.classList.add('v6go')})};
+ addEventListener('hashchange',()=>setTimeout(play,20));setTimeout(play,60);
+ /* sens du glissé entre rubriques : selon l'ordre des onglets */
+ const ORD=['brief','candidats','positions','echiquier','match','actus','sondages','voter','methode','faq','resultats'];
+ let cur=(location.hash.slice(1)||'brief');
+ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const to=a.getAttribute('href').slice(1);const ia=ORD.indexOf(cur.split('-')[0]),ib=ORD.indexOf(to.split('-')[0]);document.documentElement.dataset.dir=(ib>=0&&ia>=0&&ib<ia)?'back':'fwd'},true);
+ addEventListener('hashchange',()=>{cur=location.hash.slice(1)||'brief'});
+ /* boutons magnétiques (souris uniquement) */
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){const MSEL='.btn,.tm-btn,.chip,.rsw a,.seg button,.tdrw,.ib';let el=null;
+  addEventListener('pointermove',e=>{if(rm())return;const t=e.target.closest&&e.target.closest(MSEL);if(el&&el!==t){el.style.removeProperty('--mx');el.style.removeProperty('--my');el=null}if(!t)return;el=t;const r=t.getBoundingClientRect();const k=t.classList.contains('tdrw')?.06:.22;
+   t.style.setProperty('--mx',((e.clientX-r.left-r.width/2)*k).toFixed(1)+'px');t.style.setProperty('--my',((e.clientY-r.top-r.height/2)*k*1.2).toFixed(1)+'px')},{passive:true});
+  document.addEventListener('pointerleave',()=>{if(el){el.style.removeProperty('--mx');el.style.removeProperty('--my');el=null}})}
+ /* chiffres qui défilent jusqu'à leur valeur (le texte d'origine est remis à l'identique à la fin) */
+ if('IntersectionObserver' in window){const done=new WeakSet();
+  const run=b=>{if(done.has(b))return;done.add(b);const orig=b.textContent;if(rm()||!/\d/.test(orig))return;const nums=[...orig.matchAll(/\d+(?:,\d+)?/g)];const t0=performance.now(),D=900;
+   const step=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);let out='',last=0;for(const m of nums){const v=parseFloat(m[0].replace(',','.'));const dec=(m[0].split(',')[1]||'').length;out+=orig.slice(last,m.index)+(v*e).toFixed(dec).replace('.',',');last=m.index+m[0].length}b.textContent=out+orig.slice(last);if(k<1)requestAnimationFrame(step);else b.textContent=orig};requestAnimationFrame(step)};
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){run(x.target);io.unobserve(x.target)}}),{threshold:.6});
+  const scan=()=>document.querySelectorAll('.view.on .tldr .fc-f b,.view.on .stats>* b').forEach(b=>{if(!done.has(b))io.observe(b)});
+  addEventListener('hashchange',()=>setTimeout(scan,300));setTimeout(scan,700)}
+}
 }
 </script>
 </body>
