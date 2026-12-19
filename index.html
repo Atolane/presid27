@@ -427,7 +427,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
 </style>
 <section class="view" id="v-match" aria-label="Match">
   <h2>Match : de qui <span style="white-space:nowrap">es-tu</span> le plus proche ?</h2>
-  <p class="lede">50 affirmations, 14 thèmes, environ 5 minutes. Tes réponses sont comparées aux <b id="mainn">8</b> principaux candidats. Glisse à droite si t'es d'accord, à gauche sinon, et touche <b>i</b> si c'est pas clair. Tu peux t'arrêter quand tu veux. <a href="#methode">Comment c'est calculé</a></p>
+  <p class="lede">50 affirmations, 14 thèmes, environ 5 minutes. Tes réponses sont comparées aux <b id="mainn">8</b> principaux candidats. Glisse à droite si t'es d'accord, à gauche sinon, et touche <b>i</b> si c'est pas clair. Tu peux t'arrêter quand tu veux. <a href="#methode" data-to="m-match">Comment c'est calculé</a></p>
   <div class="mwrap">
     <div class="mleft">
       <div class="live" id="live" aria-label="Classement en direct" aria-live="polite"></div>
@@ -441,7 +441,7 @@ thead th{font-size:14px}td:first-child{font-weight:700;width:150px}
       <p class="src">Il se remplit au fil de tes réponses.</p>
       <div id="rows"></div>
       <div class="acts"><button class="btn" id="share" disabled>Partager en story</button><button class="btn ghost" id="reset">Recommencer</button></div>
-      <p class="warn">Outil ludique et indicatif : il couvre les <span class="mainn">8</span> principaux candidats et 50 sujets. Un candidat n'est comparé que sur les sujets où il a pris position publiquement, et il faut au moins 5 sujets en commun pour être classé, par ordre de pourcentage d'accord. Rien ne remplace la lecture des programmes. Aucune réponse ne quitte ton appareil.</p>
+      <p class="warn"><b>Outil ludique et indicatif</b> : rien ne remplace la lecture des programmes. Aucune réponse ne quitte ton appareil. <a href="#methode" data-to="m-match">Comment le classement est calculé →</a></p>
     </div>
   </div>
 </section>
@@ -1304,6 +1304,27 @@ body::before{background:
 /* Transitions entre rubriques : on remplace d'un coup l'ancienne image par la nouvelle (pas de fondu croisé qui éclaircit l'écran), et c'est la rubrique elle-même qui glisse dans le sens de la navigation */
 ::view-transition-old(root),::view-transition-new(root){animation:none!important;mix-blend-mode:normal!important}
 @media (prefers-reduced-motion:reduce){.v6go .v6w>span{animation:none}.btn,.tm-btn,.chip,.rsw a,.seg button,.tabbar a,.tdrw,.ib{translate:none}}
+/* ===================== V7 « ÉPURÉ » : affichage progressif ===================== */
+details.more{margin-top:14px}
+details.more>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 18px;border-radius:999px;background:var(--soft);color:var(--ink);font:700 15px/1.2 DMSans,sans-serif;cursor:pointer;transition:transform .3s var(--v6e),background-color .2s}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.2px 2.2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--v6e)}
+details.more[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+details.more[open]>summary{margin-bottom:16px}
+details.more>summary:active{transform:scale(.97)}
+#cards2 details.more[open]>summary span::after{content:" · replier"}
+#duels details.more>summary{margin-top:4px}
+#duels details.more[open]>summary{margin-bottom:6px}
+ul.bl{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+ul.bl li{position:relative;padding-left:18px;line-height:1.5}
+ul.bl li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--blue2)}
+p.src.foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;line-height:1.9}
+p.src.foot>.ib{margin-right:8px;height:30px}
+.psmore{display:none;margin-top:12px;font-weight:700;color:var(--blue2)}
+@media(max-width:1023px){.t-psum:not(.open) #psum>li:nth-child(n+3){display:none}.psmore{display:inline-flex}}
+#res .warn a{font-weight:700;color:var(--blue2)}
+.drawer .db>p+p{margin-top:12px}
+.drawer .db a.btn[data-to]{display:flex;width:100%;justify-content:center;text-align:center;margin-top:18px;text-decoration:none;white-space:normal}
 </style>
 <section class="view" id="v-actus" aria-label="Actualités">
   <nav class="rsw" aria-label="Actus et sondages"><a href="#actus" aria-current="page">Actus</a><a href="#sondages">Sondages</a></nav>
@@ -1322,44 +1343,49 @@ body::before{background:
   <p class="body">Comment La Prez 27 choisit, vérifie et présente l'info. L'objectif : que tu puisses te faire ton avis, sans qu'on te le souffle.</p>
 
   <div class="mcard"><h2>Qui est derrière</h2>
-  <p>Un projet personnel, indépendant et gratuit. Aucun lien avec un candidat, un parti ou un média, aucune publicité, aucun financement.</p></div>
+  <p>Un projet <b>personnel, indépendant et gratuit</b>. Aucun lien avec un candidat, un parti ou un média, aucune publicité, aucun financement.</p></div>
 
   <div class="mcard"><h2>Comment on choisit les actus</h2>
-  <ul><li>On ne garde que ce qui compte pour la présidentielle et la vie politique : candidatures et retraits, programmes, sondages, débats, décisions de justice, gouvernement et budget, grands mouvements sociaux.</li>
-  <li>Pas de petites phrases, de rumeurs ni de faits divers.</li>
-  <li>On cherche l'actu de chaque camp séparément, pour qu'aucun ne soit oublié ou surreprésenté.</li>
-  <li>Chaque actu a un résumé écrit par nous, un « pourquoi c'est important » et ses sources.</li></ul></div>
+  <ul><li>On ne garde que <b>ce qui compte</b> pour la présidentielle et la vie politique : candidatures et retraits, programmes, sondages, débats, décisions de justice, gouvernement et budget, grands mouvements sociaux.</li>
+  <li><b>Pas</b> de petites phrases, de rumeurs ni de faits divers.</li>
+  <li>On cherche l'actu de <b>chaque camp séparément</b>, pour qu'aucun ne soit oublié ou surreprésenté.</li>
+  <li>Chaque actu a <b>un résumé</b> écrit par nous, <b>un « pourquoi c'est important »</b> et <b>ses sources</b>.</li></ul></div>
 
   <div class="mcard"><h2>Quelles sources</h2>
-  <ul><li>Des médias reconnus : AFP, presse nationale et régionale, chaînes parlementaires (LCP, Public Sénat), radios et télés publiques.</li>
-  <li>Les instituts de sondage et la Commission des sondages, les sites officiels (gouvernement, service-public.fr) et les sites de campagne pour les programmes.</li>
-  <li>Jamais de réseaux sociaux, de blogs ou de sites anonymes comme seule source. Si une info ne vient que d'une source fragile, on ne la publie pas.</li>
-  <li>Le bouton « Découvrir » de chaque fiche candidat mène à son article Wikipédia en français, la même source pour tous, pour connaître son parcours en détail. Wikipédia sert à aller plus loin, pas à écrire nos fiches : les infos du site viennent toujours des sources citées dessous.</li></ul></div>
+  <ul><li><b>Des médias reconnus</b> : AFP, presse nationale et régionale, chaînes parlementaires (LCP, Public Sénat), radios et télés publiques.</li>
+  <li><b>Les instituts de sondage</b> et la Commission des sondages, les sites officiels (gouvernement, service-public.fr) et les sites de campagne pour les programmes.</li>
+  <li><b>Jamais</b> de réseaux sociaux, de blogs ou de sites anonymes comme seule source. Si une info ne vient que d'une source fragile, on ne la publie pas.</li>
+  <li>Le bouton <b>« Découvrir »</b> de chaque fiche candidat mène à son article <b>Wikipédia</b> en français, la même source pour tous, pour connaître son parcours en détail.</li>
+  <li>Wikipédia sert à aller plus loin, <b>pas à écrire nos fiches</b> : les infos du site viennent toujours des sources citées dessous.</li></ul></div>
 
   <div class="mcard"><h2>Les sondages</h2>
-  <ul><li>On montre les fourchettes de la plus grosse enquête récente, avec sa fiche technique : institut, commanditaire, dates, échantillon, marge d'erreur.</li>
-  <li>Un sondage est une photo à un instant T, pas une prédiction.</li>
-  <li>Comme la loi l'impose, ils disparaissent du site la veille et le jour de chaque tour.</li></ul></div>
+  <ul><li>On montre <b>les fourchettes</b> de la plus grosse enquête récente, avec sa fiche technique : institut, commanditaire, dates, échantillon, marge d'erreur.</li>
+  <li>Un sondage est <b>une photo à un instant T</b>, pas une prédiction.</li>
+  <li>Comme la loi l'impose, ils <b>disparaissent du site la veille et le jour</b> de chaque tour.</li></ul></div>
 
   <div class="mcard"><h2>L'échiquier gauche-droite</h2>
-  <ul><li>Les candidats sont rangés en cinq familles (extrême gauche, gauche, centre, droite, extrême droite) d'après le parti qui les soutient, avec la grille officielle des « nuances politiques » du ministère de l'Intérieur (2026), validée par le Conseil d'État. Ce n'est pas notre avis : c'est le classement de l'État, que certains partis contestent (LFI, RN). Quand un parti n'a pas de nuance, la fiche du candidat dit sur quoi on s'appuie (élection précédente, ce qu'il dit de lui, presse). Les petits candidats qu'aucune source ne situe restent « non classés ».</li>
-  <li>La position sur la ligne est indicative : elle aide à se repérer, elle ne juge personne.</li>
+  <ul><li>Les candidats sont rangés en <b>cinq familles</b> (extrême gauche, gauche, centre, droite, extrême droite) d'après le parti qui les soutient.</li>
+  <li>On suit la <b>grille officielle des « nuances politiques »</b> du ministère de l'Intérieur (2026), validée par le Conseil d'État.</li>
+  <li><b>Ce n'est pas notre avis</b> : c'est le classement de l'État, que certains partis contestent (LFI, RN).</li>
+  <li>Quand un parti n'a pas de nuance, la fiche du candidat dit <b>sur quoi on s'appuie</b> (élection précédente, ce qu'il dit de lui, presse).</li>
+  <li>Les petits candidats qu'aucune source ne situe restent <b>« non classés »</b>.</li>
+  <li>La position sur la ligne est <b>indicative</b> : elle aide à se repérer, elle ne juge personne.</li>
   <li>Les candidats sans étiquette claire sont placés à part.</li></ul></div>
 
   <div class="mcard"><h2>Le Match</h2>
-  <ul><li>50 affirmations sur 14 grands thèmes de la campagne, chacune avec une explication neutre (bouton « i ») pour comprendre le sujet sans être orienté.</li>
-  <li>La position d'un candidat n'est comptée que s'il s'est exprimé publiquement sur le sujet, d'après une source vérifiable. Sinon, le sujet ne compte pas pour lui.</li>
-  <li>Les phrases sont tournées tantôt dans un sens, tantôt dans l'autre : répondre « d'accord » à tout, ou « pas d'accord » à tout, ne place aucun candidat au-dessus de 60 %.</li>
-  <li>Le classement suit simplement ton pourcentage d'accord avec chaque candidat, sur les sujets où il a pris position. À pourcentage égal, celui qui a le plus de sujets en commun avec toi passe devant, et l'égalité est signalée.</li>
-  <li>Il faut au moins 5 sujets en commun pour être classé : en dessous, un score comme 2 sur 2 (100 %) ne voudrait pas dire grand-chose. Les candidats pas encore classés sont listés à part.</li>
-  <li>Certains candidats ont pris position sur moins de sujets que d'autres, souvent parce que leur programme n'est pas encore publié. Leurs positions sont complétées dès qu'une source fiable existe.</li>
-  <li>Les affirmations sont mélangées entre les thèmes, pour que chaque candidat ait des positions réparties tout au long du quiz.</li>
-  <li>Tes réponses restent sur ton téléphone, personne ne les voit.</li></ul></div>
+  <ul><li><b>50 affirmations</b> sur <b>14 grands thèmes</b> de la campagne, chacune avec une explication neutre (bouton « i ») pour comprendre le sujet sans être orienté.</li>
+  <li>La position d'un candidat n'est comptée que s'il s'est <b>exprimé publiquement</b> sur le sujet, d'après une source vérifiable. Sinon, le sujet ne compte pas pour lui.</li>
+  <li>Les phrases sont tournées <b>tantôt dans un sens, tantôt dans l'autre</b> : répondre « d'accord » à tout, ou « pas d'accord » à tout, ne place aucun candidat au-dessus de 60 %.</li>
+  <li>Le classement suit simplement <b>ton pourcentage d'accord</b> avec chaque candidat, sur les sujets où il a pris position. À pourcentage égal, celui qui a le plus de sujets en commun avec toi passe devant, et l'égalité est signalée.</li>
+  <li>Il faut <b>au moins 5 sujets en commun</b> pour être classé : en dessous, un score comme 2 sur 2 (100 %) ne voudrait pas dire grand-chose. Les candidats pas encore classés sont listés à part.</li>
+  <li>Certains candidats ont pris position sur <b>moins de sujets</b> que d'autres, souvent parce que leur programme n'est pas encore publié. Leurs positions sont complétées dès qu'une source fiable existe.</li>
+  <li>Les affirmations sont <b>mélangées</b> entre les thèmes, pour que chaque candidat ait des positions réparties tout au long du quiz.</li>
+  <li>Tes réponses <b>restent sur ton téléphone</b>, personne ne les voit.</li></ul></div>
 
   <div class="mcard"><h2>Les mises à jour</h2>
-  <ul><li>Le site est mis à jour deux fois par jour : tôt le matin (vers 6 h 15) et en fin de soirée (vers 22 h 40).</li>
-  <li>Ces mises à jour sont préparées avec l'aide d'une intelligence artificielle, qui suit ces règles : sources reconnues, neutralité, rien d'inventé. Le site est testé avant chaque publication.</li>
-  <li>Une erreur reste possible : si tu en vois une, signale-la.</li></ul></div>
+  <ul><li>Le site est mis à jour <b>deux fois par jour</b> : tôt le matin (vers 6 h 15) et en fin de soirée (vers 22 h 40).</li>
+  <li>Ces mises à jour sont préparées avec l'aide d'une <b>intelligence artificielle</b>, qui suit ces règles : sources reconnues, neutralité, rien d'inventé. Le site est testé avant chaque publication.</li>
+  <li>Une erreur reste possible : si tu en vois une, <b>signale-la</b>.</li></ul></div>
 
   <div class="mcard"><h2>L'équilibre des actus</h2>
   <div id="neutre"></div></div>
@@ -1407,10 +1433,10 @@ body::before{background:
     <div class="vmain">
     <div class="t-v101"><h2>Voter 101</h2>
       <p class="lede">Le minimum pour ne pas rater ta première (ou deuxième) présidentielle.</p></div>
-    <div class="howto"><div class="card"><h3>S'inscrire sur les listes</h3>À 18 ans tu es en principe inscrit d'office si tu as fait ton recensement. Sinon : en ligne, en mairie ou par courrier, jusqu'au <b>vendredi 12 mars 2027</b> (même date partout depuis juillet 2026). Vérifie ta situation sur <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/N47">service-public.gouv.fr</a>.</div>
-        <div class="card"><h3>Absent le jour J ?</h3>Fais une procuration sur <a href="https://www.maprocuration.gouv.fr">maprocuration.gouv.fr</a>, puis valide-la au commissariat ou à la gendarmerie. Le mandataire peut voter dans une autre commune que la tienne.</div>
-        <div class="card"><h3>Encore une question ?</h3>Qui peut voter, quoi apporter, 18 ans entre les deux tours, vote blanc, résultats… <a href="#faq">Toutes les réponses dans la FAQ</a>.</div>
-        <div class="card"><h3>Les 500 parrainages</h3>Pour être sur le bulletin, chaque candidat doit réunir 500 signatures d'élus d'au moins 30 départements ou collectivités, envoyées au Conseil constitutionnel avant le <b>12 mars 2027 à 18 h</b>.</div></div>
+    <div class="howto"><div class="card"><h3>S'inscrire sur les listes</h3><ul class="bl"><li><b>À 18 ans</b> : tu es en principe inscrit d'office si tu as fait ton recensement.</li><li><b>Sinon</b> : en ligne, en mairie ou par courrier, jusqu'au <b>vendredi 12 mars 2027</b> (même date partout depuis juillet 2026).</li><li><b>Vérifie ta situation</b> sur <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/N47">service-public.gouv.fr</a>.</li></ul></div>
+        <div class="card"><h3>Absent le jour J ?</h3><ul class="bl"><li>Fais une <b>procuration</b> sur <a href="https://www.maprocuration.gouv.fr">maprocuration.gouv.fr</a>.</li><li>Puis <b>valide-la</b> au commissariat ou à la gendarmerie.</li><li>Le mandataire peut voter <b>dans une autre commune</b> que la tienne.</li></ul></div>
+        <div class="card"><h3>Encore une question ?</h3><ul class="bl"><li>Qui peut voter, quoi apporter, 18 ans entre les deux tours, vote blanc, résultats…</li><li><a href="#faq"><b>Toutes les réponses dans la FAQ</b></a>.</li></ul></div>
+        <div class="card"><h3>Les 500 parrainages</h3><ul class="bl"><li>Pour être <b>sur le bulletin</b>, chaque candidat doit réunir <b>500 signatures d'élus</b>…</li><li>… venant d'<b>au moins 30 départements</b> ou collectivités…</li><li>… envoyées au Conseil constitutionnel avant le <b>12 mars 2027 à 18 h</b>.</li></ul></div></div>
      <div class="vlinks">
     <button class="tile tdrw t-dico" type="button" data-open="dlg-dico" aria-haspopup="dialog"><span><b>Le dico de la campagne</b><span class="tsub">Les mots que tu vas entendre partout d'ici avril.</span></span><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     <a class="tile tdrw t-faq" href="#faq"><b>Questions fréquentes</b><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -2119,17 +2145,20 @@ const roHemi=new ResizeObserver(drawHemi); roHemi.observe(hemiEl);
 let blocF=store.get('p27bloc','all');
 const sorted=[...C].sort((a,b)=>mid(b)-mid(a)||sn(a).localeCompare(sn(b),'fr'));
 const renderBlocs=()=>{$('#blocs').innerHTML=[['all','Tous','var(--ink)'],...Object.entries(BLOCS).map(([k,v])=>[k,v[0],v[1]])].map(([k,l,c])=>`<button class="chip" data-b="${k}" aria-pressed="${blocF===k}">${k!=='all'?`<span class="dot" style="background:${c}"></span>`:''}${l}</button>`).join('')};
+let cards2Open=false;
 const renderCards=()=>{
   const q=$('#q').value.trim().toLowerCase();
   const all=sorted.filter(c=>(blocF==='all'||c.b===blocF)&&(!q||(c.n+' '+c.p).toLowerCase().includes(q)));
   const list=BLACKOUT?all:all.filter(c=>c.poll),rest=BLACKOUT?[]:all.filter(c=>!c.poll);
-  $('#cards2').innerHTML=rest.length?`<h3 class="mh">${list.length?'Autres candidats déclarés':'Candidats déclarés'} <small>non testés dans les sondages · ordre alphabétique</small></h3><div class="mini">${rest.map(c=>`<button class="card cmini" data-id="${c.id}">${av(c,36)}<span><b>${c.n}</b><span>${c.p}</span></span></button>`).join('')}</div>`:'';
+  const opn=!list.length||q||blocF!=='all'||cards2Open;
+  $('#cards2').innerHTML=rest.length?`<details class="more"${opn?' open':''}><summary><span>Voir les ${rest.length} autres candidats</span></summary><h3 class="mh">${list.length?'Autres candidats déclarés':'Candidats déclarés'} <small>non testés dans les sondages · ordre alphabétique</small></h3><div class="mini">${rest.map(c=>`<button class="card cmini" data-id="${c.id}">${av(c,36)}<span><b>${c.n}</b><span>${c.p}</span></span></button>`).join('')}</div></details>`:'';
   $('#cards').innerHTML=list.length?list.map(c=>`<button class="card cand" data-id="${c.id}"><div class="who">${av(c)}<div><b>${c.n}</b><span>${c.p}</span></div></div><span class="fb" style="--fc:${col(c)}">${BLOCS[c.b][0]}</span><div class="st">${c.st}</div><div class="pl"><i>${c.poll?`<em style="width:${Math.min(100,c.poll[1]/40*100)}%;background:${col(c)}"></em>`:''}</i>${pollTxt(c)}</div></button>`).join(''):'<p class="lede">Aucun candidat ne correspond. Essaie un autre nom.</p>';
   if(!list.length&&rest.length)$('#cards').innerHTML='';
 };
 renderBlocs();renderCards();
 $('#blocs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;blocF=b.dataset.b;store.set('p27bloc',blocF);renderBlocs();renderCards()});
 $('#q').addEventListener('input',renderCards);
+$('#cards2').addEventListener('toggle',e=>{if(e.target.matches('details.more')&&!$('#q').value.trim()&&blocF==='all')cards2Open=e.target.open},true);
 ['#cards','#cards2'].forEach(k=>$(k).addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)location.hash='candidat-'+b.dataset.id}));
 
 const openC=id=>{
@@ -2290,8 +2319,10 @@ $('#agg').innerHTML=`<thead><tr><th>Agrégateur</th>${AGG_C.map(id=>`<th>${sn(by
  const P=POLLS[POLL_DEF],ex1=pl.find(c=>c.poll[0]!==c.poll[1]&&!c.pk&&pl.indexOf(c)>0)||pl.find(c=>c.poll[0]!==c.poll[1]),oth=C.filter(c=>c.pk&&c.poll&&c.pk!==POLL_DEF);
  $('#pdet').innerHTML=`${P.i}, ${P.d}, ${P.n}. Chaque barre va du score le plus bas au score le plus haut selon ${P.sc?'les '+P.sc+' listes':'les listes'} de candidats testées.${ex1?` Lecture : ${sn(ex1)} obtient de ${pct(ex1.poll[0])} à ${pct(ex1.poll[1])} % selon la liste.`:''}${oth.length?` ${oth.map(sn).join(', ')} : chiffre de l'enquête ${[...new Set(oth.map(c=>POLLS[c.pk].i))].join(', ')}.`:''}`;}
 {const ks=[...new Set(DUELS.map(d=>d[4]||'harris'))];
-$('#duels').innerHTML=ks.map(k=>`<p class="dhead">${POLLS[k]?POLLS[k].i+', '+POLLS[k].d:''}</p>`+DUELS.filter(d=>(d[4]||'harris')===k).map(([a,va,b,vb])=>{const A=by(a),B=by(b);return `<div class="dlab"><span><i style="background:${col(A)}"></i>${sn(A)} <b>${pct(va)} %</b></span><span><b>${pct(vb)} %</b> ${sn(B)}<i style="background:${col(B)}"></i></span></div><div class="split" aria-hidden="true"><div style="width:${va}%;background:${col(A)}"></div><div style="width:${vb}%;background:${col(B)}"></div></div>`}).join('')).join('');
-$('#pm2').innerHTML=pmBox(ks);}
+const grp=k=>`<p class="dhead">${POLLS[k]?POLLS[k].i+', '+POLLS[k].d:''}</p>`+DUELS.filter(d=>(d[4]||'harris')===k).map(([a,va,b,vb])=>{const A=by(a),B=by(b);return `<div class="dlab"><span><i style="background:${col(A)}"></i>${sn(A)} <b>${pct(va)} %</b></span><span><b>${pct(vb)} %</b> ${sn(B)}<i style="background:${col(B)}"></i></span></div><div class="split" aria-hidden="true"><div style="width:${va}%;background:${col(A)}"></div><div style="width:${vb}%;background:${col(B)}"></div></div>`}).join('');
+const k0=ks[0],kr=ks.slice(1);
+$('#duels').innerHTML=grp(k0)+(kr.length?`<details class="more"><summary><span>Voir les ${kr.length} autres sondages</span></summary>${kr.map(grp).join('')}${pmMini(kr)}</details>`:'');
+$('#pm2').innerHTML=pmMini([k0])+pmBox(ks).slice(pmMini(ks).length);}
 $('#pm1').innerHTML=pmBox([POLL_DEF,...new Set(C.filter(c=>c.pk&&c.poll).map(c=>c.pk))]);$('#pm3').innerHTML=pmBox([POLL_DEF]);
 $('#candmeta').innerHTML=`<p class="src">Sondages : ${[POLL_DEF,...new Set(C.filter(c=>c.pk&&c.poll).map(c=>c.pk))].map(k=>pm(k,1)).join(' ; ')}. Tout sondage est affecté d'une marge d'erreur ; fiche technique complète dans Sondages.</p>`;
 $('#mood').innerHTML=MOOD.map(([b,t])=>`<div class="card"><b data-cu="${b}">${b}</b><p>${t}</p></div>`).join('');
@@ -2565,7 +2596,7 @@ document.querySelectorAll('.art.meth>h1').forEach(h=>{const n=h.nextElementSibli
 /* 2. Fiches techniques : la ligne légale courte reste visible, la fiche complète passe dans un tiroir */
 document.querySelectorAll('main .pmbox').forEach(pb=>{if(pb.closest('dialog'))return;const m=pb.previousElementSibling;if(m&&m.classList.contains('pmini'))info(m,[pb],'Fiche technique')});
 /* 3. Brief : pilule du compte à rebours */
-{const k=document.querySelector('.t-count');if(k){const sm=k.querySelector(':scope>small:not(.tk)');const ib=info(k,[sm,k.querySelector(':scope>p'),k.querySelector(':scope>.tk')],sm?sm.textContent.trim():'Compte à rebours');const d=ib&&document.getElementById(ib.dataset.open);if(d)d.querySelector('.db').appendChild(calBtn())}}
+{const k=document.querySelector('.t-count');if(k){const sm=k.querySelector(':scope>small:not(.tk)');const ib=info(k,[sm,k.querySelector(':scope>p'),k.querySelector(':scope>.tk')],sm?sm.textContent.trim():'Compte à rebours');const d=ib&&document.getElementById(ib.dataset.open);if(d){const a=document.createElement('a');a.className='btn ghost';a.href='#voter';a.dataset.to='agenda';a.textContent='Voir l’agenda et ajouter les dates clés →';d.querySelector('.db').appendChild(a)}}}
 /* 4. Brief : « Qui mène » épuré, filtres en pilules, explications dans (i) Infos */
 {const hm=document.querySelector('.t-hemi');if(hm&&$('#hemi')){const h3=hm.querySelector('h3'),row=hrow(h3);
   info(row,[hm.querySelector(':scope>.src'),hm.querySelector(':scope>.leg'),$('#hemiout'),$('#hemimeta'),hm.querySelector(':scope>a[href="#echiquier"]')],h3.textContent.trim(),'Infos');
@@ -2596,6 +2627,25 @@ const srch=(before,items,ph,label,groups)=>{if(!before)return;const w=document.c
   inp.addEventListener('input',()=>{const q=norm(inp.value.trim());items().forEach(el=>{const hit=!q||norm(el.textContent).includes(q);el.hidden=!hit;if(q&&hit&&el.tagName==='DETAILS'&&!PHONE())el.open=true});if(groups)groups()})};
 srch($('#gloss'),()=>document.querySelectorAll('#gloss details'),'Chercher un mot…','Chercher dans le dico');
 srch($('#faqlist'),()=>document.querySelectorAll('#faqlist details'),'Chercher une question…','Chercher dans la FAQ',()=>document.querySelectorAll('#faqlist h2.fg').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&n.tagName==='DETAILS'){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!any}));
+/* ===== V7 « épuré » : affichage progressif, dédoublonnage, liens directs vers la bonne section ===== */
+/* a. Méthode : chaque section a une adresse (pour y envoyer directement depuis le Match, les sondages…) */
+{const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^(les|le|la|l')\s*/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ document.querySelectorAll('.art.meth:not(.faq) details.macc').forEach(d=>{const h=d.querySelector('summary h2');if(h&&!d.id)d.id='m-'+slug(h.textContent.trim()).split('-')[0]})}
+/* b. Liens « data-to » : changent de rubrique puis ouvrent et montrent la bonne section */
+{let want=null;const go=()=>{if(!want)return;const el=document.getElementById(want);want=null;if(!el)return;if(el.tagName==='DETAILS')el.open=true;(el.closest('.tile')||el).scrollIntoView({block:'start',behavior:RMO()?'auto':'smooth'})};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[data-to]');if(!a)return;want=a.dataset.to;if(a.getAttribute('href')===(location.hash||'#brief')){e.preventDefault();go()}else setTimeout(go,450)});}
+/* c. Bas de page : les liens restent, le texte de présentation passe dans « À propos » */
+document.querySelectorAll('main .view>p.src').forEach(f=>{if(!f.querySelector('a[href="#methode"]'))return;const lead=[];for(const n of [...f.childNodes]){if(n.nodeType===1&&n.matches('a,button'))break;lead.push(n)}
+  if(!lead.map(n=>n.textContent).join('').trim())return;const pp=document.createElement('p');lead.forEach(n=>pp.appendChild(n));pp.innerHTML=pp.innerHTML.trim();
+  const b=info(f,[pp],'À propos de La Prez 27','À propos');if(b){f.prepend(b);f.classList.add('foot')}});
+/* d. Candidats : la note sur la liste complète rejoint l'explication du titre */
+{const v=$('#v-candidats'),n=v&&[...v.querySelectorAll(':scope>p.src')].find(p=>/parrainages/.test(p.textContent)),ib=v&&v.querySelector(':scope>.hrow .ib, :scope .hrow .ib');
+ if(n&&ib){const d=document.getElementById(ib.dataset.open);if(d){n.classList.remove('src');d.querySelector('.db').appendChild(n)}}}
+/* f. Tiroir du compte à rebours : la phrase « Ouverture des bureaux de vote dans… » se termine par le nombre de jours */
+document.addEventListener('click',e=>{if(!e.target.closest('.t-count .ib'))return;document.querySelectorAll('dialog .tk').forEach(tk=>{let v=tk.querySelector('.tkv');if(!v){v=document.createElement('b');v.className='tkv';tk.append(' ',v)}v.textContent=$('#td').textContent+' jours'})});
+/* e. Sondages : « L'essentiel » montre 2 points, la suite sur demande (téléphone et tablette) */
+{const ps=document.querySelector('.t-psum'),ol=$('#psum');if(ps&&ol&&ol.children.length>2){const b=document.createElement('button');b.type='button';b.className='lnk psmore';b.setAttribute('aria-expanded','false');b.textContent='Voir la suite';
+  b.onclick=()=>{const o=ps.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'Voir moins':'Voir la suite'};ol.after(b)}}
 /* Changement de rubrique : on referme les tiroirs ouverts */
 addEventListener('hashchange',()=>document.querySelectorAll('dialog.drawer[open]').forEach(d=>d.close()));
 /* Carrousels (À la une, Prochaine étape, chiffres clés) : défilement au doigt sur mobile ; sur ordinateur, flèches et glisser à la souris */
