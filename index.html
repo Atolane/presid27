@@ -1301,17 +1301,9 @@ body::before{background:
 /* Voter : numéros géants, agenda en grands repères */
 .step .sn{width:auto!important;height:auto!important;min-width:1.1em;background:none!important;color:var(--blue2)!important;font:900 clamp(34px,5vw,48px)/1 Montserrat,sans-serif!important;letter-spacing:-.05em;box-shadow:none!important}
 @media(min-width:768px){.tl time{font-size:20px!important;letter-spacing:-.02em}}
-/* Halos du fond qui glissent doucement au défilement */
-@supports (animation-timeline:scroll()){body::before{animation:v6drift linear both;animation-timeline:scroll(root)}}
-@keyframes v6drift{to{transform:translate3d(0,-8vh,0) scale(1.12)}}
-/* Transitions entre rubriques : glissé franc dans le sens de la navigation */
-html[data-dir=fwd]::view-transition-old(root){animation:.22s var(--v6e) both v6outL}
-html[data-dir=fwd]::view-transition-new(root){animation:.42s var(--v6e) both v6inR}
-html[data-dir=back]::view-transition-old(root){animation:.22s var(--v6e) both v6outR}
-html[data-dir=back]::view-transition-new(root){animation:.42s var(--v6e) both v6inL}
-@keyframes v6outL{to{opacity:0;transform:translateX(-36px)}}@keyframes v6outR{to{opacity:0;transform:translateX(36px)}}
-@keyframes v6inR{from{opacity:0;transform:translateX(48px)}}@keyframes v6inL{from{opacity:0;transform:translateX(-48px)}}
-@media (prefers-reduced-motion:reduce){.v6go .v6w>span{animation:none}body::before{animation:none}.btn,.tm-btn,.chip,.rsw a,.seg button,.tabbar a,.tdrw,.ib{translate:none}}
+/* Transitions entre rubriques : on remplace d'un coup l'ancienne image par la nouvelle (pas de fondu croisé qui éclaircit l'écran), et c'est la rubrique elle-même qui glisse dans le sens de la navigation */
+::view-transition-old(root),::view-transition-new(root){animation:none!important;mix-blend-mode:normal!important}
+@media (prefers-reduced-motion:reduce){.v6go .v6w>span{animation:none}.btn,.tm-btn,.chip,.rsw a,.seg button,.tabbar a,.tdrw,.ib{translate:none}}
 </style>
 <section class="view" id="v-actus" aria-label="Actualités">
   <nav class="rsw" aria-label="Actus et sondages"><a href="#actus" aria-current="page">Actus</a><a href="#sondages">Sondages</a></nav>
@@ -2642,11 +2634,6 @@ addEventListener('hashchange',()=>document.querySelectorAll('dialog.drawer[open]
    walk(h)};
  const play=()=>{if(rm())return;const v=document.querySelector('.view.on');if(!v)return;v.querySelectorAll(TSEL).forEach(h=>{split(h);h.classList.remove('v6go');void h.offsetWidth;h.classList.add('v6go')})};
  addEventListener('hashchange',()=>setTimeout(play,20));setTimeout(play,60);
- /* sens du glissé entre rubriques : selon l'ordre des onglets */
- const ORD=['brief','candidats','positions','echiquier','match','actus','sondages','voter','methode','faq','resultats'];
- let cur=(location.hash.slice(1)||'brief');
- addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const to=a.getAttribute('href').slice(1);const ia=ORD.indexOf(cur.split('-')[0]),ib=ORD.indexOf(to.split('-')[0]);document.documentElement.dataset.dir=(ib>=0&&ia>=0&&ib<ia)?'back':'fwd'},true);
- addEventListener('hashchange',()=>{cur=location.hash.slice(1)||'brief'});
  /* boutons magnétiques (souris uniquement) */
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){const MSEL='.btn,.tm-btn,.chip,.rsw a,.seg button,.tdrw,.ib';let el=null;
   addEventListener('pointermove',e=>{if(rm())return;const t=e.target.closest&&e.target.closest(MSEL);if(el&&el!==t){el.style.removeProperty('--mx');el.style.removeProperty('--my');el=null}if(!t)return;el=t;const r=t.getBoundingClientRect();const k=t.classList.contains('tdrw')?.06:.22;
