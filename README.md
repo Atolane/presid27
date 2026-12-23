@@ -2,7 +2,7 @@
 
 👉 **[laprez27.fr](https://laprez27.fr)** (l'ancienne adresse presid27.fr redirige vers la même page, via le dépôt `presid27-redirection`)
 
-Une appli web pour suivre la **présidentielle française 2027** (1er tour le 18 avril, second tour le 2 mai 2027), pensée pour les 16-30 ans : rapide, mobile d'abord, une rubrique par page avec une barre d'onglets en bas, mode jour/nuit (automatique, ou au choix avec le bouton en haut à droite), zéro pub, zéro tracking.
+Une appli web pour suivre la **présidentielle française 2027** (1er tour le 11 avril, second tour le 25 avril 2027 : dates avancées d'une semaine par l'Élysée le 23 décembre 2026, au lieu des 18 avril et 2 mai), pensée pour les 16-30 ans : rapide, mobile d'abord, une rubrique par page avec une barre d'onglets en bas, mode jour/nuit (automatique, ou au choix avec le bouton en haut à droite), zéro pub, zéro tracking.
 
 ## Les rubriques
 
@@ -103,7 +103,7 @@ Polices actuelles : **Montserrat** (titres et grands chiffres, police variable) 
 ## Partager, agenda, soirées électorales, équilibre, corrections
 
 - **Story du Match** : le bouton « Partager en story » fabrique sur le téléphone une image 1080 × 1920 aux couleurs de l'appli (3 candidats les plus proches, %, « pas une consigne de vote »), à partager ou enregistrer. Rien n'est envoyé.
-- **Dates clés dans l'agenda** : bouton « Ajouter les dates clés à mon agenda » (Voter, sous Voter 101, et tiroir du compte à rebours). Il fabrique un fichier `.ics` avec 3 dates : fin des inscriptions (12 mars 2027, rappel 7 jours avant), 1er tour (18 avril) et 2nd tour (2 mai), rappel la veille. Dates dans `ICS_EV` : à corriger si une date officielle change.
+- **Dates clés dans l'agenda** : bouton « Ajouter les dates clés à mon agenda » (Voter, sous Voter 101, et tiroir du compte à rebours). Il fabrique un fichier `.ics` avec 3 dates : fin des inscriptions (5 mars 2027, rappel 7 jours avant), 1er tour (11 avril) et 2nd tour (25 avril), rappel la veille. Dates dans `ICS_EV` : à corriger si une date officielle change.
 - **Soirées électorales** : page `#resultats` (raccourci « Résultats » dans Voter), remplie par la constante `RESULTS` du bloc DONNÉES (format expliqué au-dessus). L'appli n'affiche rien avant 20 h (heure de Paris) le soir du vote, même si `RESULTS` est rempli. Dès qu'un tour a des résultats, un bandeau « En direct · Résultats du … tour » apparaît en haut du Brief. Sources : estimations des instituts à 20 h (avec leur nom), puis résultats du ministère de l'Intérieur.
 - **Équilibre des actus** (Notre méthode) : calculé dans le navigateur à partir de `NEWS` : sur 30 jours, nombre d'actus qui citent au moins un candidat de chaque famille. Même logique que `outils/neutralite.js`.
 - **Journal des corrections** (Notre méthode) : constante `CORRECTIONS` du bloc DONNÉES. Chaque erreur factuelle corrigée dans un contenu déjà publié y est notée (date, ce qui a été corrigé, lien facultatif), la plus récente en premier.
