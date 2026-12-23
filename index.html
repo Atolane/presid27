@@ -2053,7 +2053,8 @@ if(PHONE())document.querySelectorAll('#v-sondages details.mfold').forEach(d=>d.o
 /* ===== Interdiction des sondages la veille et le jour du vote (loi du 19 juillet 1977, art. 11) =====
    Du samedi 0 h au lundi 0 h, heure de Paris, pour chaque tour : aucun sondage, chiffre ou commentaire de sondage n'est affiché.
    Test : ajouter ?test-blackout à l'adresse. */
-const BLK=[[Date.UTC(2027,3,16,22),Date.UTC(2027,3,18,22),'18 avril'],[Date.UTC(2027,3,30,22),Date.UTC(2027,4,2,22),'2 mai']];
+/* Masquage légal des sondages : du samedi 0 h (heure de Paris) au lundi 0 h, sur tout le territoire, avant chaque tour (11 et 25 avril 2027, dates avancées le 23 déc. 2026). Le samedi 0 h de Paris couvre aussi l'outre-mer qui vote le samedi. */
+const BLK=[[Date.UTC(2027,3,9,22),Date.UTC(2027,3,11,22),'11 avril'],[Date.UTC(2027,3,23,22),Date.UTC(2027,3,25,22),'25 avril']];
 const NOWMS=/[?&]test-blackout/.test(location.search)?BLK[0][0]+36e5:Date.now();
 const BLACK=BLK.find(([a,b])=>NOWMS>=a&&NOWMS<b)||null, BLACKOUT=!!BLACK;
 const POLLRX=/sondag|intentions? de vote|crédité|baromètre|agrégateur|ipsos|ifop|elabe|harris|toluna|odoxa|opinionway|cluster ?17|\d ?% (au|des intentions)|à \d+ ?%/i;

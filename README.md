@@ -73,7 +73,7 @@ Tous les textes respectent le contraste WCAG AA (4,5:1, ou 3:1 pour les gros tit
 ## Règles légales sur les sondages (à respecter à chaque mise à jour)
 
 - **Fiche technique obligatoire** : tout sondage repris doit être accompagné de l'institut, du commanditaire, des dates, de l'échantillon et de la marge d'erreur (loi du 19 juillet 1977, modifiée en 2016 et 2021). Ces infos sont dans `POLLS` ; `POLL_DEF` indique l'enquête utilisée pour `C.poll`, et `pk` (sur un candidat, une actu de `NEWS`, un écran de `STORY` ou un titre de `TICKER` en 4e position) renvoie à la fiche à afficher. Quand on change de sondage de référence, on met à jour `POLLS` avec la notice publiée sur commission-des-sondages.fr.
-- **Veille et jour du vote** : du samedi 0 h au lundi 0 h (heure de Paris) avant chaque tour (17-18 avril et 1er-2 mai 2027), l'appli masque automatiquement tous les sondages et leurs commentaires (`BLK` en haut du script). Test : ajouter `?test-blackout` à l'adresse. Pendant ces périodes, ne rien ajouter qui parle de sondage.
+- **Veille et jour du vote** : du samedi 0 h au lundi 0 h (heure de Paris) avant chaque tour (10-11 avril et 24-25 avril 2027, depuis l'avancement des dates le 23 décembre 2026 ; le samedi 0 h de Paris couvre aussi les territoires d'outre-mer qui votent le samedi), l'appli masque automatiquement tous les sondages et leurs commentaires (`BLK` en haut du script). Test : ajouter `?test-blackout` à l'adresse. Pendant ces périodes, ne rien ajouter qui parle de sondage.
 - **Résultats** : aucun résultat ni estimation avant la fermeture du dernier bureau de vote (dimanche 20 h, code électoral L52-2).
 
 ## Changer de police (à lire avant, pour rester conforme RGPD)
