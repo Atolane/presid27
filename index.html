@@ -205,8 +205,8 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
   <div class="inst" id="inst" role="region" aria-label="Installer l'appli"><img src="icon-192.png" alt=""><span style="flex:1"><b>Installe l'appli</b><small id="insttxt">Sur ton écran d'accueil, gratuit.</small></span><button class="btn" id="instbtn">Installer</button><button class="x2" id="instx" aria-label="Masquer">×</button></div>
   <div class="bento bh">
     <div class="tile t-flash" id="flash" role="region" aria-labelledby="flashh">
-      <div class="hrow"><h2 id="flashh"><span class="fbadge"><i aria-hidden="true"></i>Flash</span><span class="fsub">Les infos importantes du moment</span></h2></div>
-      <div class="feed" id="flashcar"></div>
+      <h2 id="flashh" class="sr">Flash : l'info la plus importante du moment</h2>
+      <div id="flashcar"></div>
     </div>
     <a class="tile t-match" href="#match" aria-label="Faire le Match : de qui es-tu le plus proche ?">
       <span class="tm-k">Match</span>
@@ -237,7 +237,7 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
     </div>
     <div class="tile t-une">
       <h2>À la une</h2>
-      <p class="lede">Les trois dernières infos majeures, en plus de celles déjà dans Flash. Tout le fil est dans Actus.</p>
+      <p class="lede">Les trois dernières infos majeures, en plus de celle du Flash. Tout le fil est dans Actus.</p>
       <div class="feed" id="une"></div>
     </div>
     <div class="tile t-next">
@@ -1328,29 +1328,23 @@ p.src.foot>.ib{margin-right:8px;height:30px}
 #res .warn a{font-weight:700;color:var(--blue2)}
 .drawer .db>p+p{margin-top:12px}
 .drawer .db a.btn[data-to]{display:flex;width:100%;justify-content:center;text-align:center;margin-top:18px;text-decoration:none;white-space:normal}
-/* ===================== Bloc Flash du Brief (remplace le bandeau défilant) ===================== */
-.t-flash{padding:var(--pad) 0 var(--pad) var(--pad)!important;overflow:hidden}
-.t-flash .hrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:var(--pad);margin-bottom:14px}
-.t-flash h2{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:clamp(18px,2vw,22px)!important;line-height:1.2!important;letter-spacing:-.02em!important;margin:0}
-.fbadge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border-radius:999px;background:var(--red);color:#fff;font:800 13px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.fbadge i{width:8px;height:8px;border-radius:50%;background:#fff;animation:fpulse 1.6s ease-in-out infinite}
-@keyframes fpulse{50%{opacity:.25;transform:scale(.7)}}
-.fsub{font-weight:800}
-#flashcar{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px var(--pad) 6px 2px;overscroll-behavior-x:contain}
-#flashcar::-webkit-scrollbar{display:none}
-#flashcar.drag{scroll-snap-type:none;cursor:grabbing}
-.fcard{flex:0 0 clamp(236px,74%,300px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;min-height:156px;padding:18px 20px;border-radius:22px;background:light-dark(#0e1033,#1d2155);color:#f4f5ff;text-decoration:none;transition:transform .3s var(--v6e,ease)}
-@media(min-width:1024px){.fcard{flex-basis:clamp(240px,24%,300px)}}
-.fcard .fk{display:inline-flex;align-items:center;gap:7px;font:800 12px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ff7a8a}
-.fcard .fk i{width:7px;height:7px;border-radius:50%;background:var(--red)}
-.fcard b{font:800 19px/1.22 Montserrat,sans-serif;letter-spacing:-.015em}
-.fcard .fmeta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#b3b7d9}
-.fcard .fgo{font-weight:700;color:#f4f5ff}
-.fcard .fsrc{font-size:11px;line-height:1.4;color:#b3b7d9}
-.fcard .fsrc a{color:inherit}
-@media(hover:hover) and (pointer:fine){.fcard:hover{transform:translateY(-4px)}}
-.fcard:active{transform:scale(.97)}
-@media (prefers-reduced-motion:reduce){.fbadge i{animation:none}}
+/* ===================== Bloc Flash du Brief, façon « flash info » télé ===================== */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.t-flash{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,3vw,34px)!important}
+.finfo{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:inherit}
+.flab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;margin-left:clamp(10px,2vw,22px);padding:8px 16px 7px;background:#fff;color:var(--red);font:900 clamp(17px,2.2vw,24px)/1 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;border-radius:3px 3px 0 0;box-shadow:inset 0 0 0 2px var(--red)}
+.flab i{width:10px;height:10px;border-radius:50%;background:var(--red);animation:fpulse 1.4s ease-in-out infinite}
+@keyframes fpulse{50%{opacity:.2;transform:scale(.65)}}
+.fban{display:block;width:100%;padding:16px clamp(16px,2.4vw,26px) 18px;background:var(--red);color:#fff;font:900 clamp(22px,3.4vw,40px)/1.12 Montserrat,sans-serif;letter-spacing:-.02em;border-radius:3px;text-wrap:balance;transition:transform .3s var(--v6e,ease)}
+@media(hover:hover) and (pointer:fine){.finfo:hover .fban{transform:translateY(-3px)}}
+.finfo:active .fban{transform:scale(.985)}
+.fmeta2{margin:14px 0 0;font-size:14px;color:var(--mute)}
+.fmeta2 .fk{font-weight:800;color:var(--redt);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.t-flash .fsrc{margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
+.fbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fbtns .btn{text-decoration:none;min-height:46px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:480px){.fbtns .btn{flex:1 1 0}}
+@media (prefers-reduced-motion:reduce){.flab i{animation:none}}
 </style>
 <section class="view" id="v-actus" aria-label="Actualités">
   <nav class="rsw" aria-label="Actus et sondages"><a href="#actus" aria-current="page">Actus</a><a href="#sondages">Sondages</a></nav>
@@ -2435,9 +2429,10 @@ const cover=(n,cls='')=>{const [c1,c2,d]=NCOV[n.g]||NCOV0,h=nHash(n.id||n.h),[bx
   return `<div class="ncov ${cls}" style="--c1:${c1};--c2:${c2};--ga:${ga}deg;--pa:${pa}deg;--bx:${bx};--by:${by};--rot:${rot}" aria-hidden="true"><i class="ncb">${ic}</i><i class="ncs">${ic}</i></div>`};
 const card=n=>{const age=(today-ld(n.d))/864e5;return `<article class="card news">${cover(n)}<time datetime="${n.d}">${fmt(n.d)}<small>${ld(n.d).getFullYear()}</small></time><div><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><h3>${n.id?`<a href="#actu-${n.id}">${n.h}</a>`:n.h}</h3><p>${glo(n.t)}</p>${n.w?`<p class="why"><b>Pourquoi c'est important.</b> ${glo(n.w)}</p>`:''}${n.pk?`<p class="src">${pm(n.pk,1)}</p>`:''}<p class="src">${n.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div></article>`};
 const mini=n=>{const age=(today-ld(n.d))/864e5;return `<a class="card nmini" href="#actu-${n.id}">${cover(n)}<span class="meta"><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><time datetime="${n.d}">${fmt(n.d)}</time></span><b>${n.h} →</b>${n.pk?`<span class="src">${pm(n.pk,1)}</span>`:''}</a>`};
-/* Bloc Flash du Brief : les titres de TICKER en cartes qui défilent. À la une montre ensuite les dernières actus qui ne sont pas déjà dans Flash (pas de doublon). */
-const FLASHIDS=new Set(TICKER.map(x=>(x[2]||'').startsWith('#actu-')?x[2].slice(6):null).filter(Boolean));
-if($('#flashcar'))$('#flashcar').innerHTML=TICKER.map(([k,t,go,pk])=>{const n=go&&go.startsWith('#actu-')?NEWS.find(x=>x.id===go.slice(6)):null;return `<a class="fcard" href="${go}"><span class="fk"><i aria-hidden="true"></i>${k}</span><b>${t}</b><span class="fmeta">${n?`<time datetime="${n.d}">${fmt(n.d)}</time>`:'<span></span>'}<span class="fgo">Lire →</span></span>${pk?`<small class="fsrc">${pm(pk,1)}</small>`:''}</a>`}).join('');
+/* Bloc Flash du Brief, façon « flash info » télé : seulement l'info la plus importante (1er titre de TICKER) et un bouton vers toutes les actus. À la une ne la répète pas. */
+const FLASHIDS=new Set(TICKER.slice(0,1).map(x=>(x[2]||'').startsWith('#actu-')?x[2].slice(6):null).filter(Boolean));
+if($('#flashcar')&&TICKER.length){const [k,t,go,pk]=TICKER[0];const n=go&&go.startsWith('#actu-')?NEWS.find(x=>x.id===go.slice(6)):null;
+ $('#flashcar').innerHTML=`<a class="finfo" href="${go}"><span class="flab"><i aria-hidden="true"></i>Flash info</span><span class="fban">${t}</span></a><p class="fmeta2"><span class="fk">${k}</span>${n?` · <time datetime="${n.d}">${fmt(n.d)}</time>`:''}</p>${pk?`<p class="fsrc">${pm(pk,1)}</p>`:''}<div class="fbtns">${go.startsWith('#actu-')?`<a class="btn" href="${go}">Lire l'info</a>`:''}<a class="btn ghost" href="#actus">Voir toutes les actus</a></div>`}
 $('#une').innerHTML=[...NEWS].filter(n=>n.id&&!FLASHIDS.has(n.id)).sort((a,b)=>ld(b.d)-ld(a.d)).slice(0,3).map(mini).join('')+'<a class="btn ghost" href="#actus" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Toutes les actus</a>';
 {const nx=AGENDA.filter(a=>ld(a[0])>=today).slice(0,3);$('#nextstep').innerHTML=nx.map((a,i)=>`<div class="card" style="margin-bottom:12px${i===0?';background:var(--blue);color:#fff;border-color:var(--blue)':''}"><div style="font:900 ${i===0?34:22}px/1 Montserrat,sans-serif;font-stretch:115%">${a[1]}</div><p style="margin:8px 0 0">${a[2]}</p></div>`).join('')+'<a class="btn ghost" href="#voter" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Tout l\'agenda</a>'}
 renderNews();
@@ -2742,13 +2737,6 @@ addEventListener('hashchange',()=>document.querySelectorAll('dialog.drawer[open]
   addEventListener('pointerup',()=>{if(x0===null)return;x0=null;setTimeout(()=>sc.classList.remove('drag'),0)});
   sc.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
   sc.addEventListener('dragstart',e=>e.preventDefault())};
- arrows($('#flashcar'),document.querySelector('.t-flash .hrow'));drag($('#flashcar'));
- {const sc=$('#flashcar'),fl=$('#flash');if(sc&&fl&&sc.children.length>1){let hold=0,seen=true,over=false;
-  const next=()=>{if(RMO()||!seen||over||document.hidden||Date.now()<hold||sc.classList.contains('drag'))return;const max=sc.scrollWidth-sc.clientWidth;if(max<4)return;const it=sc.firstElementChild,step=it.getBoundingClientRect().width+12;sc.scrollTo({left:sc.scrollLeft>=max-4?0:Math.min(max,sc.scrollLeft+step),behavior:'smooth'})};
-  setInterval(next,4500);
-  ['pointerdown','touchstart','wheel','keydown'].forEach(ev=>sc.addEventListener(ev,()=>{hold=Date.now()+8000},{passive:true}));
-  fl.addEventListener('mouseenter',()=>{over=true});fl.addEventListener('mouseleave',()=>{over=false});fl.addEventListener('focusin',()=>{over=true});fl.addEventListener('focusout',()=>{over=false;hold=Date.now()+4000});
-  if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.5}).observe(fl)}}
  arrows($('#une'),document.querySelector('.t-une .hrow'));arrows($('#nextstep'),document.querySelector('.t-next .hrow'));
  [$('#une'),$('#nextstep'),$('#tldr')].forEach(drag)}
 /* 10. Match : jauge du classement en direct (3 premiers) */
