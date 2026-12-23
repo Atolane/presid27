@@ -92,6 +92,8 @@ a{color:var(--blue2)}button{font:inherit;color:inherit}
 <script>try{var m=JSON.parse(localStorage.getItem('p27mode2'))||'light';if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
+<a class="skip" href="#top" id="skip">Aller au contenu</a>
+<p class="sr" id="routeann" aria-live="polite" aria-atomic="true"></p>
 
 <style>
 .top{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -1345,6 +1347,33 @@ p.src.foot>.ib{margin-right:8px;height:30px}
 .fbtns .btn{text-decoration:none;min-height:46px;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:480px){.fbtns .btn{flex:1 1 0}}
 @media (prefers-reduced-motion:reduce){.flab i{animation:none}}
+/* ===================== V8 « ACCESSIBLE » ===================== */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:1000;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+.view h1[tabindex="-1"]:focus,.view h2[tabindex="-1"]:focus,.view .tile[tabindex="-1"]:focus{outline:none}
+.view h1[tabindex="-1"]:focus-visible,.view h2[tabindex="-1"]:focus-visible{outline:3px solid var(--red);outline-offset:6px;border-radius:6px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red)!important;outline-offset:3px!important}
+.tabbar a:focus-visible{outline-offset:-3px!important}
+/* cibles tactiles d'au moins 44 px pour les liens-boutons en bas de page */
+button.lnk[data-privacy],p.src.foot a,p.src.foot .ib{min-height:44px;display:inline-flex;align-items:center}
+/* menu latéral sur ordinateur : même ordre que sur téléphone (Brief, Candidats, Match, Actus, Voter) */
+@media(min-width:1024px){.tabbar .cta{order:0;margin:4px 0}}
+/* Candidats : la grande carte du 1er ne laisse plus de vide */
+@media(min-width:1024px){#cards .cand:first-child{grid-row:span 1!important}}
+/* Positions : listes longues repliées */
+.who2.cut .more8{display:none!important}
+.more8b{margin-top:10px;font-weight:700;color:var(--blue2);min-height:44px}
+/* retour en haut */
+.totop{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 104px);z-index:60;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--card);color:var(--ink);box-shadow:0 4px 0 -1px light-dark(rgba(14,16,51,.14),rgba(0,0,0,.5));cursor:pointer;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .25s,transform .3s var(--v6s,ease)}
+.totop svg{width:22px;height:22px}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+@media(min-width:1024px){.totop{right:28px;bottom:28px}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:1023px){.totop{bottom:16px}}
+@media (prefers-reduced-motion:reduce){.totop,.skip{transition:none}}
+/* sous-menu collant de Positions : fond opaque pour rester lisible par-dessus le contenu */
+#seg{background:color-mix(in srgb,var(--bg) 90%,transparent)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:999px!important;padding:4px!important}
+
 </style>
 <section class="view" id="v-actus" aria-label="Actualités">
   <nav class="rsw" aria-label="Actus et sondages"><a href="#actus" aria-current="page">Actus</a><a href="#sondages">Sondages</a></nav>
@@ -1487,7 +1516,7 @@ p.src.foot>.ib{margin-right:8px;height:30px}
 
 
 <div class="sv" id="sv" role="dialog" aria-modal="true" aria-label="Story du jour"><div class="sframe" id="sframe"><div class="bars" id="sbars"></div><div class="shead"><span>La Prez 27 · <span id="sdate"></span></span><button id="sclose" aria-label="Fermer la story">×</button></div><div id="sslide"></div><button class="tapl" id="sprev" aria-label="Story précédente"></button><button class="tapr" id="snext" aria-label="Story suivante"></button></div></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="sheet" id="sheet"></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 <div class="modal" id="amodal" role="dialog" aria-modal="true" aria-label="Actu"><div class="sheet asheet" id="asheet"></div></div>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60"></div>
 
@@ -2114,7 +2143,7 @@ setMode(store.get('p27mode2','light'));$('#mode').addEventListener('click',()=>{
 /* Couleur de texte lisible (blanc ou encre) sur un fond coloré, selon le contraste WCAG */
 const onCol=h=>{const L=x=>{const v=parseInt(x,16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};const m=String(h).replace('#','');if(m.length!==6)return '#fff';const l=.2126*L(m.slice(0,2))+.7152*L(m.slice(2,4))+.0722*L(m.slice(4,6));return 1.05/(l+.05)>=4.5?'#fff':'#0e1033'};
 const av = (c,size)=>`<span class="av" style="background:${col(c)};color:${onCol(col(c))}${size?`;width:${size}px;height:${size}px`:''}">${ini(c.n)}</span>`;
-{const [d,h]=UPDATED.split('T'),[hh,mm]=(h||'00:00').split(':');const dd=ld(d);const day=(dd-today)/864e5===0?'aujourd\'hui':dd.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});const txt=`À jour ${day==='aujourd\'hui'?day:'le '+day} à ${+hh} h ${mm}`;
+{const [d,h]=UPDATED.split('T'),[hh,mm]=(h||'00:00').split(':');const dd=ld(d);const dif=Math.round((dd-today)/864e5),day=dif===0?'aujourd\'hui':dif===-1?'hier':dd.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});const txt=`À jour ${dif===0||dif===-1?day:'le '+day} à ${+hh} h ${mm}`;
 document.querySelectorAll('.upd').forEach(e=>e.textContent=txt);document.querySelectorAll('.updl').forEach(e=>e.textContent=`Données à jour le ${dd.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} à ${+hh} h ${mm}`);}
 
 /* ======================= BRIEF ======================= */
@@ -2570,7 +2599,7 @@ const route=()=>{
   document.documentElement.dataset.dir=prevI<0||prevI===newI?'':(newI>prevI?'r':'l');
   ALLV.forEach(v=>$('#v-'+v).classList.toggle('on',v===vis));
   const navH={positions:'candidats',sondages:'actus'}[h]||h;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navH)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  $('#ptitle').textContent=TITLES[h]; document.title=aid&&NB[aid]?NB[aid].h+" · La Prez 27":meth?"Notre méthode · La Prez 27":faq?"Questions fréquentes sur la présidentielle 2027 · La Prez 27":rsl?"Résultats de la présidentielle 2027 · La Prez 27":vis==='brief'?HOME_TITLE:TITLES[h]+" · La Prez 27";
+  $('#ptitle').textContent=meth?'Notre méthode':faq?'FAQ':rsl?'Résultats':TITLES[h]; document.title=aid&&NB[aid]?NB[aid].h+" · La Prez 27":meth?"Notre méthode · La Prez 27":faq?"Questions fréquentes sur la présidentielle 2027 · La Prez 27":rsl?"Résultats de la présidentielle 2027 · La Prez 27":vis==='brief'?HOME_TITLE:TITLES[h]+" · La Prez 27";
   movePill(); countUp($('#v-'+vis));
   if(cid)openC(cid);else $('#modal').classList.remove('on');
   if(asheet)openA(aid);else $('#amodal').classList.remove('on');
@@ -2750,6 +2779,23 @@ addEventListener('hashchange',()=>document.querySelectorAll('dialog.drawer[open]
    if(!/(auto|scroll)/.test(getComputedStyle(el).overflowX))continue;
    if(!seen.has(el)){seen.add(el);el.addEventListener('scroll',()=>upd(el),{passive:true})}upd(el)}};
  addEventListener('hashchange',()=>setTimeout(scan,350));addEventListener('resize',()=>setTimeout(scan,200));setTimeout(scan,600);if(document.fonts)document.fonts.ready.then(scan)}
+/* ===== V8 « accessible » : annonce et focus au changement de page, retour en haut, listes longues repliées ===== */
+{const ann=$('#routeann'),sk=$('#skip');let first=true;
+ const mainH=()=>{const v=document.querySelector('.view.on');let h=v&&v.querySelector('h1,h2');if(h&&h.classList.contains('sr'))h=h.closest('.tile')||h;return h};
+ const focusMain=()=>{const h=mainH();if(!h)return;if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus({preventScroll:true})};
+ sk.addEventListener('click',e=>{e.preventDefault();focusMain();const h=mainH();h&&h.scrollIntoView({block:'center'})});
+ addEventListener('hashchange',()=>setTimeout(()=>{const m=$('#modal').classList.contains('on')||$('#amodal').classList.contains('on');ann.textContent='';
+   setTimeout(()=>{ann.textContent=(document.title||'').replace(' · La Prez 27','')},60);if(!m&&!first)focusMain()},120));
+ setTimeout(()=>{first=false},50);
+ /* la fenêtre n'a un nom que si elle affiche un titre */
+ const mo=$('#modal'),fixL=()=>{if(document.getElementById('mtitle'))mo.setAttribute('aria-labelledby','mtitle');else mo.removeAttribute('aria-labelledby')};new MutationObserver(fixL).observe($('#sheet'),{childList:true});fixL();
+ /* bouton « revenir en haut » sur les pages longues */
+ const up=document.createElement('button');up.type='button';up.className='totop';up.setAttribute('aria-label','Revenir en haut de la page');up.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';document.body.appendChild(up);
+ up.onclick=()=>{scrollTo({top:0,behavior:RMO()?'auto':'smooth'});setTimeout(focusMain,RMO()?0:450)};
+ const st=()=>up.classList.toggle('on',scrollY>innerHeight*1.4&&!document.querySelector('#modal.on,#amodal.on,.sv.on'));addEventListener('scroll',st,{passive:true});addEventListener('hashchange',()=>setTimeout(st,200));
+ /* Positions : les familles avec beaucoup de petits candidats montrent les 8 premiers, le reste sur demande */
+ document.querySelectorAll('.card.fam .who2').forEach(w=>{const k=[...w.children];if(k.length<=10)return;k.slice(8).forEach(c=>c.classList.add('more8'));w.classList.add('cut');const b=document.createElement('button');b.type='button';b.className='lnk more8b';b.setAttribute('aria-expanded','false');b.textContent=`Voir les ${k.length-8} autres`;b.onclick=()=>{const o=w.classList.toggle('cut');b.setAttribute('aria-expanded',String(!o));b.textContent=o?`Voir les ${k.length-8} autres`:'Voir moins'};w.after(b)});
+}
 /* ===== V6 « vivant » : titres qui montent mot à mot, boutons magnétiques, chiffres qui défilent, sens des transitions ===== */
 {const rm=()=>RMO();
  const TSEL='.view>.hrow h2,.view>.bhead .hrow h2,#v-positions>h2,#v-match>.hrow h2,.t-match h2';
