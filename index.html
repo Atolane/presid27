@@ -1587,8 +1587,8 @@ const RVSEL='.card,.sec>h2,.sec>.lede,.mh,.tldr>*,#cards .cand,.mini .cmini,#fee
 const reveal=()=>{if(!rvIO||RMO())return;const v=document.querySelector('.view.on');if(!v)return;let n=0;v.querySelectorAll(RVSEL).forEach(el=>{if(el.classList.contains('rv')||el.closest('.rv:not(.rv-in)'))return;const r=el.getBoundingClientRect();if(!r.height||r.top<innerHeight*.92)return;el.classList.add('rv');el.style.setProperty('--rvd',(n++%4)*60+'ms');rvIO.observe(el)})};
 {let t=null;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(reveal,60)}).observe($('main'),{childList:true,subtree:true})}
 const go=()=>{route();gcCount();requestAnimationFrame(reveal)};
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);const overlay=h.startsWith('candidat-')||(MOB()&&h.startsWith('actu-'))||$('#modal').classList.contains('on')||$('#amodal').classList.contains('on');
-  if(document.startViewTransition&&!RMO()&&!overlay){document.documentElement.classList.add('vt');const t=document.startViewTransition(go);t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>document.documentElement.classList.remove('vt'))}else go()});
+/* Changement de rubrique : direct, sans transition native (évite le flash blanc) */
+window.addEventListener('hashchange',go);
 route();gcCount();requestAnimationFrame(reveal);
 /* Message d'accueil, affiché une seule fois (première visite) */
 if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.userAgent)){store.set('p27hello','1');setTimeout(()=>{
@@ -1763,7 +1763,8 @@ document.querySelectorAll('.fbar').forEach(f=>{const top=()=>parseFloat(getCompu
      c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('ib')&&!c.classList.contains('v6w'))walk(c)}};
    walk(h)};
  const play=()=>{if(rm())return;const v=document.querySelector('.view.on');if(!v)return;v.querySelectorAll(TSEL).forEach(h=>{split(h);h.classList.remove('v6go');void h.offsetWidth;h.classList.add('v6go')})};
- addEventListener('hashchange',()=>setTimeout(play,20));setTimeout(play,60);
+ /* Animation des titres au premier chargement seulement (pas à chaque changement de rubrique) */
+ setTimeout(play,60);
  /* boutons magnétiques (souris uniquement) */
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){const MSEL='.btn,.tm-btn,.chip,.rsw a,.seg button,.tdrw,.ib';let el=null;
   addEventListener('pointermove',e=>{if(rm())return;const t=e.target.closest&&e.target.closest(MSEL);if(el&&el!==t){el.style.removeProperty('--mx');el.style.removeProperty('--my');el=null}if(!t)return;el=t;const r=t.getBoundingClientRect();const k=t.classList.contains('tdrw')?.06:.22;
