@@ -32,7 +32,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ctitle%3ELa Prez 27%3C/title%3E%3Cdefs%3E%3Cfilter id='bls' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='11'/%3E%3C/filter%3E%3CclipPath id='cls'%3E%3Crect width='120' height='120' rx='27'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23cls)'%3E%3Crect width='120' height='120' fill='%23FBF3EC'/%3E%3Cg filter='url(%23bls)'%3E%3Cellipse cx='104' cy='8' rx='46' ry='40' fill='%232B35FF' opacity='.28'/%3E%3Cellipse cx='112' cy='104' rx='34' ry='30' fill='%23FF4D63' opacity='.30'/%3E%3Cellipse cx='2' cy='112' rx='44' ry='34' fill='%23FFCFB8' opacity='.9'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate(60 60) scale(.86) translate(-60 -60)'%3E%3Ccircle cx='60' cy='41' r='19' fill='none' stroke='%232B35FF' stroke-width='14'/%3E%3Cpath d='M41 41 V96' stroke='%232B35FF' stroke-width='14' stroke-linecap='round'/%3E%3Cpath transform='translate(61.55 100.5)' fill='%23E0213F' d='M1.0364066767830047 0.0V-4.223094081942337L9.944380880121397 -12.548373292867984Q10.886990895295902 -13.446432473444613 11.346571320182093 -14.124665402124432Q11.806151745068286 -14.802898330804249 11.963253414264038 -15.35685584218513Q12.12035508345979 -15.910813353566011 12.12035508345979 -16.403220030349015Q12.12035508345979 -17.550990895295904 11.347164643399092 -18.191702579666163Q10.573974203338393 -18.83241426403642 9.048694992412749 -18.83241426403642Q7.752025796661609 -18.83241426403642 6.636487860394538 -18.255588012139604Q5.520949924127466 -17.678761760242793 4.808136570561457 -16.52745675265554L-0.18877996965098626 -19.321338391502277Q1.1348725341426402 -21.558321699544766 3.6450166919575113 -22.91423292867982Q6.155160849772383 -24.270144157814872 9.670084977238242 -24.270144157814872Q12.407678300455236 -24.270144157814872 14.488720789074357 -23.3837966616085Q16.569763277693475 -22.497449165402124 17.730458270106222 -20.878927921092565Q18.89115326251897 -19.260406676783006 18.89115326251897 -17.04571168437026Q18.89115326251897 -15.88971168437026 18.596877845220032 -14.738987101669197Q18.302602427921094 -13.588262518968135 17.42915326251897 -12.318537936267074Q16.555704097116845 -11.048813353566011 14.853356600910471 -9.484813353566011L7.80250986342944 -2.948661608497724L6.6605690440060705 -5.335729893778452H19.561763277693476V0.0Z M23.9423808801214 0.0 33.22435508345979 -21.334380880121397 35.00762670713202 -18.46427010622155H22.928314112291353L25.697585735963585 -21.564177541729894V-14.785253414264037H19.964406676783007V-23.8H39.665704097116844V-19.576905918057662L31.268916540212444 0.0Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=9">
 <script>try{var m=JSON.parse(localStorage.getItem('p27mode2'))||'light';if(m==='light'||m==='dark')document.documentElement.dataset.theme=m}catch(e){document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
@@ -110,10 +110,12 @@
   <nav class="rsw" aria-label="Candidats et positions"><a href="#candidats" aria-current="page">Candidats</a><a href="#positions">Positions</a></nav>
   <h2>Qui se présente ?</h2>
   <p class="lede">Les candidatures déclarées au 8 décembre 2026, plus celles en suspens. Touche une carte pour la fiche complète. Ordre : sondages d'abord, puis ordre alphabétique.</p>
+  <div class="fbar" id="cbar">
+    <div class="bar"><input class="search" id="q" type="search" placeholder="Chercher un nom, un parti…" aria-label="Chercher un candidat" autocomplete="off" enterkeyhint="search"></div>
+    <div class="chips" id="blocs" role="group" aria-label="Filtrer par famille politique"></div>
+  </div>
   <div id="candmeta"></div>
-  <div class="bar"><input class="search" id="q" type="search" placeholder="Chercher un nom, un parti…" aria-label="Chercher un candidat"></div>
-  <div class="chips" id="blocs" role="group" aria-label="Filtrer par famille politique"></div>
-  <div class="grid" id="cards" style="margin-top:12px"></div>
+  <div class="grid" id="cards"></div>
   <div id="cards2"></div>
   <p class="src" style="margin-top:18px">Une quarantaine de personnes ont annoncé leur candidature ; seules celles qui réuniront 500 parrainages figureront sur le bulletin. Liste complète : <a href="https://poligraph.fr/elections/presidentielle-2027/candidats">Poligraph</a>, <a href="https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932">LCP</a>. Une page par candidat : <a href="/candidats/">la liste des candidats</a>.</p>
 </section>
@@ -158,10 +160,9 @@
   <p class="lede">50 affirmations, 14 thèmes, environ 5 minutes. Tes réponses sont comparées aux <b id="mainn">8</b> principaux candidats. Glisse à droite si t'es d'accord, à gauche sinon, et touche <b>i</b> si c'est pas clair. Tu peux t'arrêter quand tu veux. <a href="#methode" data-to="m-match">Comment c'est calculé</a></p>
   <div class="mwrap">
     <div class="mleft">
-      <div class="live" id="live" aria-label="Classement en direct" aria-live="polite"></div>
-      <div class="deck" id="deck"></div>
+      <div class="mtop"><div class="prog" role="progressbar" aria-label="Avancement du Match" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><i id="prog" style="width:0"></i></div><div class="live" id="live" role="group" aria-label="Classement en direct, 3 premiers"></div></div>
+      <div class="dwrap"><div class="deck" id="deck"></div><div class="fx" id="fx" aria-hidden="true"></div></div>
       <div class="mb"><button class="btn no" id="bno">Pas d'accord</button><button class="btn skip" id="bskip">Je passe</button><button class="btn" id="byes">D'accord</button></div>
-      <div class="prog"><i id="prog" style="width:0"></i></div>
       <button class="btn ghost" id="seeres" hidden>Voir mon classement maintenant</button>
     </div>
     <div class="card res" id="res">
@@ -214,7 +215,7 @@
   <nav class="rsw" aria-label="Actus et sondages"><a href="#actus" aria-current="page">Actus</a><a href="#sondages">Sondages</a></nav>
   <h2>Les actus qui comptent</h2>
   <p class="lede">Uniquement l'essentiel pour la présidentielle et la vie politique : chaque info a son résumé et son « pourquoi c'est important ». <b class="updl"></b>.</p>
-  <div class="chips" id="ntags" role="group" aria-label="Filtrer les actus"></div>
+  <div class="fbar" id="nbar"><div class="chips" id="ntags" role="group" aria-label="Filtrer les actus"></div></div>
   <div class="feed" id="feed"></div>
   <div id="feedmore"></div>
 </section>
@@ -1087,8 +1088,8 @@ const renderCards=()=>{
   const all=sorted.filter(c=>(blocF==='all'||c.b===blocF)&&(!q||(c.n+' '+c.p).toLowerCase().includes(q)));
   const list=BLACKOUT?all:all.filter(c=>c.poll),rest=BLACKOUT?[]:all.filter(c=>!c.poll);
   const opn=!list.length||q||blocF!=='all'||cards2Open;
-  $('#cards2').innerHTML=rest.length?`<details class="more"${opn?' open':''}><summary><span>Voir les ${rest.length} autres candidats</span></summary><h3 class="mh">${list.length?'Autres candidats déclarés':'Candidats déclarés'} <small>non testés dans les sondages · ordre alphabétique</small></h3><div class="mini">${rest.map(c=>`<button class="card cmini" data-id="${c.id}">${av(c,36)}<span><b>${c.n}</b><span>${c.p}</span></span></button>`).join('')}</div></details>`:'';
-  $('#cards').innerHTML=list.length?list.map(c=>`<button class="card cand" data-id="${c.id}"><div class="who">${av(c)}<div><b>${c.n}</b><span>${c.p}</span></div></div><span class="fb" style="--fc:${col(c)}">${BLOCS[c.b][0]}</span><div class="st">${c.st}</div><div class="pl"><i>${c.poll?`<em style="width:${Math.min(100,c.poll[1]/40*100)}%;background:${col(c)}"></em>`:''}</i>${pollTxt(c)}</div></button>`).join(''):'<p class="lede">Aucun candidat ne correspond. Essaie un autre nom.</p>';
+  $('#cards2').innerHTML=rest.length?`<details class="more"${opn?' open':''}><summary><span>${list.length?(rest.length>1?`Voir les ${rest.length} autres candidats`:'Voir 1 autre candidat'):(rest.length>1?`${rest.length} candidats`:'1 candidat')}</span></summary><h3 class="mh">${list.length?'Autres candidats déclarés':'Candidats déclarés'} <small>non testés dans les sondages · ordre alphabétique</small></h3><div class="mini">${rest.map(c=>`<button class="card cmini" data-id="${c.id}">${av(c,36)}<span><b>${c.n}</b><span>${c.p}</span></span></button>`).join('')}</div></details>`:'';
+  $('#cards').innerHTML=list.length?list.map(c=>`<button class="card cand" data-id="${c.id}"><div class="who">${av(c)}<div><b>${c.n}</b><span>${c.p}</span></div></div><span class="fb" style="--fc:${col(c)}">${BLOCS[c.b][0]}</span><div class="st">${c.st}</div><div class="pl${c.poll&&!BLACKOUT?'':' txt'}"><i>${c.poll?`<em style="width:${Math.min(100,c.poll[1]/40*100)}%;background:${col(c)}"></em>`:''}</i>${pollTxt(c)}</div></button>`).join(''):'<p class="lede">Aucun candidat ne correspond. Essaie un autre nom.</p>';
   if(!list.length&&rest.length)$('#cards').innerHTML='';
 };
 renderBlocs();renderCards();
@@ -1165,13 +1166,13 @@ let ans=store.get('p27ans',[]); if(!Array.isArray(ans)||ans.length>Q.length||sto
 const deck=$('#deck');document.querySelectorAll('#mainn,.mainn').forEach(e=>e.textContent=MAIN.length);
 const renderDeck=()=>{
   const i=ans.length;deck.style.height='';
-  $('#prog').style.width=(i/Q.length*100)+'%';
+  $('#prog').style.width=(i/Q.length*100)+'%';{const pb=$('#prog').parentNode;pb.setAttribute('aria-valuemax',Q.length);pb.setAttribute('aria-valuenow',i)}
   if(i>=Q.length){deck.innerHTML=`<div class="qc" style="cursor:default"><div class="qtop"><span class="qth">Terminé</span></div><div class="s">Voilà ton classement.</div><div class="ctx">Pour aller plus loin, compare les propositions dans la rubrique Positions.</div></div>`;}
-  else deck.innerHTML=(Q[i+1]?`<div class="qc back" aria-hidden="true"><div class="qtop"><span class="qth">${Q[i+1].th}</span><span class="n">${i+2} / ${Q.length}</span></div><div class="s">${Q[i+1].s}</div><div></div></div>`:'')+`<div class="qc" id="qc" tabindex="0" aria-label="Affirmation ${i+1} sur ${Q.length}"><span class="stamp" id="stamp"></span><div class="qtop"><span class="qth">${Q[i].th}</span><span class="n">${i+1} / ${Q.length}</span></div><div class="s">${Q[i].s}</div><div class="qfoot"><button class="qi" id="qi" aria-expanded="false" aria-controls="qx"><b aria-hidden="true">i</b>Comprendre la question</button></div><div class="qx" id="qx" hidden><button class="qxc" id="qxc" aria-label="Fermer l'explication">×</button><b>En bref</b><p>${Q[i].c}</p></div></div>`;
+  else deck.innerHTML=(Q[i+1]?`<div class="qc back" aria-hidden="true"><div class="qtop"><span class="qth">${Q[i+1].th}</span><span class="n">${i+2} / ${Q.length}</span></div><div class="s">${Q[i+1].s}</div><div class="qfoot"><span class="qi"><b>i</b>Comprendre la question</span></div></div>`:'')+`<div class="qc" id="qc" tabindex="0" aria-label="Affirmation ${i+1} sur ${Q.length}"><span class="stamp yes" aria-hidden="true">D'accord</span><span class="stamp non" aria-hidden="true">Pas d'accord</span><div class="qtop"><span class="qth">${Q[i].th}</span><span class="n">${i+1} / ${Q.length}</span></div><div class="s">${Q[i].s}</div><div class="qfoot"><button class="qi" id="qi" aria-expanded="false" aria-controls="qx"><b aria-hidden="true">i</b>Comprendre la question</button></div><div class="qx" id="qx" hidden><button class="qxc" id="qxc" aria-label="Fermer l'explication">×</button><b>En bref</b><p>${Q[i].c}</p></div></div>`;
   ['bno','bskip','byes'].forEach(id=>$('#'+id).disabled=i>=Q.length);$('.mb').style.display=i>=Q.length?'none':'';
-  $('#res').classList.toggle('empty',!ans.length);renderRes(); bindDrag(); $('#share').disabled=scores().length<1;
+  $('#res').classList.toggle('empty',!ans.length);renderRes(); bindDrag();fitDeck(); $('#share').disabled=scores().length<1;
   $('#seeres').hidden=!(ans.filter(Boolean).length>=10&&i<Q.length);
-  const qi=$('#qi');if(qi){const tg=()=>{const x=$('#qx'),o=x.hidden;x.hidden=!o;qi.setAttribute('aria-expanded',o);const q=$('#qc');q.classList.toggle('open',o);deck.style.height='';if(o){deck.style.height=Math.max(deck.offsetHeight,q.scrollHeight+4)+'px'}};qi.onclick=tg;$('#qxc').onclick=tg}
+  const qi=$('#qi');if(qi){const tg=()=>{const x=$('#qx'),o=x.hidden;x.hidden=!o;qi.setAttribute('aria-expanded',o);$('#qc').classList.toggle('open',o);if(o)$('#qxc').focus({preventScroll:true});else qi.focus({preventScroll:true})};qi.onclick=tg;$('#qxc').onclick=tg}
 };
 const MINQ=5;
 const rawSc=()=>MAIN.map(id=>{let m=0,n=0;ans.forEach((a,i)=>{const p=Q[i].p[id];if(a&&p){n++;if(a===p)m++}});return {id,m,n,v:n?m/n:0,pc:n?Math.round(m/n*100):0,tot:Q.filter(q=>q.p[id]).length}});
@@ -1188,8 +1189,19 @@ const renderRes=()=>{
   $('#rows').innerHTML=cl.map(row).join('')+(nc.length?`<h4 class="ncl">Pas encore classés</h4><p class="src" style="margin:0 0 6px">Il faut au moins ${MINQ} sujets en commun pour être classé.</p>`+nc.map(row).join(''):'');
 };
 const burst=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#2b35ff','#ff3d55','#e3a21a','#3a6fd8','#e0628d','#22c55e'];for(let i=0;i<34;i++){const d=document.createElement('i');d.className='burst';const a=Math.random()*Math.PI*2,r=120+Math.random()*220;d.style.cssText=`background:${cs[i%cs.length]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-60}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*120}ms`;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}};
-const answer=v=>{if(ans.length>=Q.length)return;const qc=$('#qc');{const m=$('.mb').getBoundingClientRect(),t=$('.tabbar').getBoundingClientRect().top,d=$('#deck').getBoundingClientRect().top-$('.top').getBoundingClientRect().bottom-8;const dy=Math.min(m.bottom-t+10,d);if(dy>4)window.scrollBy({top:dy,behavior:'smooth'})}ans.push(v);store.set('p27ans',ans);if(ans.length===Q.length)setTimeout(burst,250);if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
-  if(qc){qc.style.transform=`translateX(${v===1?140:v===-1?-140:0}%) rotate(${v*14}deg)`;qc.style.opacity=0;setTimeout(renderDeck,220)}else renderDeck()};
+/* Réponse : la carte jugée part (copie visuelle, dans l'élan du geste) et la suivante prend sa place tout de suite ; on peut donc enchaîner sans attendre. */
+const answer=(v,g={})=>{if(ans.length>=Q.length)return;const qc=$('#qc');
+  {const m=$('.mb').getBoundingClientRect(),t=$('.tabbar').getBoundingClientRect(),low=t.top>innerHeight/2?t.top:innerHeight,d=$('#deck').getBoundingClientRect().top-$('.top').getBoundingClientRect().bottom-8;const dy=Math.min(m.bottom-low+10,d);if(dy>4)window.scrollBy({top:dy,behavior:'smooth'})}
+  const focused=qc&&qc.contains(document.activeElement);let gh=null;
+  if(qc&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gh=qc.cloneNode(true);gh.removeAttribute('id');gh.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));gh.setAttribute('aria-hidden','true');gh.removeAttribute('tabindex');gh.classList.add('ghost')}
+  const from=+deck.style.getPropertyValue('--k')||0;
+  ans.push(v);store.set('p27ans',ans);if(ans.length===Q.length)setTimeout(burst,250);if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
+  renderDeck();if(focused&&$('#qc'))$('#qc').focus({preventScroll:true});
+  if(gh){const fx=$('#fx');while(fx.children.length>2)fx.firstChild.remove();fx.appendChild(gh);setTimeout(()=>gh.remove(),900);const W=Math.max(deck.offsetWidth,320)*1.35,x0=g.x||0,y0=g.y||0,r0=g.r||0,sp=Math.min(3,Math.abs(g.vx||0)),ms=v===0?260:Math.max(230,430-sp*90);
+    const end=v===0?`translate3d(0,46px,0) scale(.92)`:`translate3d(${v*W}px,${y0+(g.vy||0)*120-20}px,0) rotate(${r0+v*(Math.abs(r0)>2?Math.sign(r0*v)*10:14)}deg)`;
+    if(v){const st=gh.querySelector(v>0?'.stamp.yes':'.stamp.non');st.style.opacity=1;st.style.transform='none';gh.style.setProperty('--no',v<0?1:0)}
+    gh.animate([{transform:`translate3d(${x0}px,${y0}px,0) rotate(${r0}deg)`,opacity:1},{opacity:v===0?0:1,offset:v===0?1:.75},{transform:end,opacity:0}],{duration:ms,easing:v===0?'ease-out':(g.x?'cubic-bezier(.25,.6,.4,1)':'cubic-bezier(.5,.05,.7,.6)'),fill:'forwards'}).finished.then(()=>gh.remove(),()=>gh.remove());
+    const nq=$('#qc')||deck.querySelector('.qc');if(nq)nq.animate([{transform:`translate3d(0,${14*(1-from)}px,0) scale(${.95+.05*from})`,filter:`brightness(${.8+.1*from})`},{transform:'none',filter:'brightness(1)'}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})}};
 $('#byes').onclick=()=>answer(1);$('#bno').onclick=()=>answer(-1);$('#bskip').onclick=()=>answer(0);
 $('#reset').onclick=()=>{ans=[];store.set('p27ans',ans);renderDeck()};
 $('#seeres').onclick=()=>$('#res').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1233,11 +1245,28 @@ $('#share').onclick=async()=>{
   $('#sh1').onclick=async()=>{try{const blob=await (await fetch(url)).blob();const f=new File([blob],'mon-match-laprez27.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:txt});else if(navigator.share)await navigator.share({text:txt});else{await navigator.clipboard.writeText(txt);toast('Texte copié : colle-le où tu veux')}}catch(e){toast('Partage impossible ici : appui long sur l\'image')}};
 };
 document.addEventListener('keydown',e=>{if(!$('#v-match').classList.contains('on')||e.target.matches('input,select'))return;if(e.key==='ArrowRight')answer(1);if(e.key==='ArrowLeft')answer(-1);if(e.key==='ArrowDown'){e.preventDefault();answer(0)}if(e.key==='i'&&$('#qi'))$('#qi').click()});
-function bindDrag(){const qc=$('#qc');if(!qc)return;let x0=null,dx=0;
-  qc.onpointerdown=e=>{if(e.target.closest('.qi,.qx'))return;x0=e.clientX;dx=0;qc.setPointerCapture(e.pointerId);qc.style.transition='none'};
-  qc.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;qc.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;const st=$('#stamp');st.style.opacity=Math.min(1,Math.abs(dx)/90);st.textContent=dx>0?'D\'ACCORD':'PAS D\'ACCORD'};
-  qc.onpointerup=()=>{qc.style.transition='';if(Math.abs(dx)>90)answer(dx>0?1:-1);else{qc.style.transform='';$('#stamp').style.opacity=0}x0=null};
-  qc.onpointercancel=qc.onpointerup;}
+/* Longue question sur petit écran : texte un peu plus petit, seulement si besoin */
+function fitDeck(){deck.classList.remove('tight');if(deck.offsetHeight&&[...deck.querySelectorAll('.qc')].some(q=>q.scrollHeight>q.clientHeight+1))deck.classList.add('tight')}
+addEventListener('resize',fitDeck);addEventListener('hashchange',()=>setTimeout(fitDeck,30));if(document.fonts)document.fonts.ready.then(fitDeck);
+/* Swipe : la carte suit le doigt ou la souris et penche selon l'endroit où on la tient ; les badges apparaissent peu à peu.
+   Le défilement vertical reste au navigateur (touch-action: pan-y + verrou de direction) ; un geste interrompu ne répond jamais à la place de la personne. */
+function bindDrag(){const qc=$('#qc');deck.style.setProperty('--k',0);$('.mb').style.removeProperty('--y');$('.mb').style.removeProperty('--n');if(!qc)return;
+  const yes=qc.querySelector('.stamp.yes'),non=qc.querySelector('.stamp.non'),mb=$('.mb');let id=null,x0=0,y0=0,dx=0,dy=0,lock=false,piv=1,raf=0,tr=[],moved=false;
+  const lim=()=>Math.min(120,qc.offsetWidth*.3);
+  const paint=()=>{raf=0;const p=Math.max(-1,Math.min(1,dx/lim())),a=Math.abs(p),r=dx/qc.offsetWidth*16*piv;
+    qc.style.transform=`translate3d(${dx}px,${dy*.25}px,0) rotate(${r}deg)`;const e=Math.max(0,(a-.12)/.88);
+    const on=p>0?yes:non,off=p>0?non:yes;on.style.opacity=e;on.style.transform=`scale(${.8+.2*e})`;off.style.opacity=0;
+    qc.style.setProperty('--no',p<0?e:0);deck.style.setProperty('--k',a);mb.style.setProperty('--y',p>0?e:0);mb.style.setProperty('--n',p<0?e:0)};
+  const back=()=>{cancelAnimationFrame(raf);raf=0;qc.classList.remove('grab');qc.classList.add('rest');qc.style.transform='';[yes,non].forEach(s=>{s.style.opacity='';s.style.transform=''});qc.style.setProperty('--no',0);deck.style.setProperty('--k',0);mb.style.setProperty('--y',0);mb.style.setProperty('--n',0);setTimeout(()=>qc.classList.remove('rest'),420)};
+  qc.addEventListener('pointerdown',e=>{if(id!==null||(e.pointerType==='mouse'&&e.button!==0)||e.target.closest('.qi,.qx'))return;id=e.pointerId;x0=e.clientX;y0=e.clientY;dx=dy=0;lock=false;moved=false;tr=[[e.timeStamp,x0,y0]];const b=qc.getBoundingClientRect();piv=(y0-b.top)>b.height*.62?-1:1});
+  qc.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const mx=e.clientX-x0,my=e.clientY-y0;
+    if(!lock){if(Math.hypot(mx,my)<7)return;if(Math.abs(my)>Math.abs(mx)*1.15&&e.pointerType!=='mouse'){id=null;return}lock=true;moved=true;x0=e.clientX;y0=e.clientY;try{qc.setPointerCapture(id)}catch(x){}qc.classList.remove('rest');qc.classList.add('grab');return}
+    dx=mx;dy=my;tr.push([e.timeStamp,e.clientX,e.clientY]);if(tr.length>6)tr.shift();if(!raf)raf=requestAnimationFrame(paint)});
+  const up=(e,ok)=>{if(e.pointerId!==id)return;id=null;if(!lock)return;const a=tr[0],z=tr[tr.length-1],dt=Math.max(1,z[0]-a[0]),idle=e.timeStamp-z[0]>90,vx=idle?0:(z[1]-a[1])/dt,vy=idle?0:(z[2]-a[2])/dt,sg=Math.sign(dx);
+    const go=ok&&(Math.abs(dx)>lim()||(Math.abs(dx)>34&&Math.abs(vx)>.45&&Math.sign(vx)===sg))&&!(Math.abs(vx)>.35&&Math.sign(vx)!==sg);
+    if(go){cancelAnimationFrame(raf);raf=0;answer(sg,{x:dx,y:dy*.25,r:dx/qc.offsetWidth*16*piv,vx,vy})}else back()};
+  qc.addEventListener('pointerup',e=>up(e,true));qc.addEventListener('pointercancel',e=>up(e,false));qc.addEventListener('lostpointercapture',e=>{if(e.target===qc&&e.pointerId===id)up(e,false)});
+  qc.addEventListener('dragstart',e=>e.preventDefault())}
 renderDeck();
 
 /* ======================= SONDAGES ======================= */
@@ -1291,7 +1320,7 @@ const nHash=t=>{let h=7;for(const ch of String(t))h=(h*31+ch.charCodeAt(0))>>>0;
 const NVAR=[['-22px','-26px','-10deg'],['-14px','auto','8deg'],['38%','-34px','-4deg'],['-30px','-8px','14deg'],['56%','auto','-14deg']];
 const cover=(n,cls='')=>{const [c1,c2,d]=NCOV[n.g]||NCOV0,h=nHash(n.id||n.h),[bx,by,rot]=NVAR[h%NVAR.length],ga=100+(h>>3)%90,pa=-60+(h>>6)%120,ic=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   return `<div class="ncov ${cls}" style="--c1:${c1};--c2:${c2};--ga:${ga}deg;--pa:${pa}deg;--bx:${bx};--by:${by};--rot:${rot}" aria-hidden="true"><i class="ncb">${ic}</i><i class="ncs">${ic}</i></div>`};
-const card=n=>{const age=(today-ld(n.d))/864e5;return `<article class="card news">${cover(n)}<time datetime="${n.d}">${fmt(n.d)}<small>${ld(n.d).getFullYear()}</small></time><div><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><h3>${n.id?`<a href="#actu-${n.id}">${n.h}</a>`:n.h}</h3><p>${glo(n.t)}</p>${n.w?`<p class="why"><b>Pourquoi c'est important.</b> ${glo(n.w)}</p>`:''}${n.pk?`<p class="src">${pm(n.pk,1)}</p>`:''}<p class="src">${n.s.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div></article>`};
+const card=n=>{const age=(today-ld(n.d))/864e5;return `<article class="card news">${cover(n)}<div class="meta"><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><time datetime="${n.d}">${fmt(n.d)}</time></div><h3>${n.id?`<a href="#actu-${n.id}">${n.h}</a>`:n.h}</h3><p class="nx">${n.t}</p>${n.pk?`<p class="src">${pm(n.pk,1)}</p>`:''}</article>`};
 const mini=n=>{const age=(today-ld(n.d))/864e5;return `<a class="card nmini" href="#actu-${n.id}">${cover(n)}<span class="meta"><span class="tag ${age<=3?'new':''}">${age<=3?'Nouveau · ':''}${n.g}</span><time datetime="${n.d}">${fmt(n.d)}</time></span><b>${n.h} →</b>${n.pk?`<span class="src">${pm(n.pk,1)}</span>`:''}</a>`};
 /* Bloc Flash du Brief, façon « flash info » télé : seulement l'info la plus importante (1er titre de TICKER) et un bouton vers toutes les actus. À la une ne la répète pas. */
 const FLASHIDS=new Set(TICKER.slice(0,1).map(x=>(x[2]||'').startsWith('#actu-')?x[2].slice(6):null).filter(Boolean));
@@ -1602,7 +1631,24 @@ addEventListener('hashchange',()=>document.querySelectorAll('dialog.drawer[open]
  arrows($('#une'),document.querySelector('.t-une .hrow'));arrows($('#nextstep'),document.querySelector('.t-next .hrow'));
  [$('#une'),$('#nextstep'),$('#tldr')].forEach(drag)}
 /* 10. Match : jauge du classement en direct (3 premiers) */
-{const L=$('#live');if(L){const up=()=>{const s=scores().slice(0,3);L.innerHTML=s.map(r=>{const c=by(r.id);return `<span class="lv">${av(c,30)}<i><em style="width:${r.pc}%;background:${col(c)}"></em></i><b>${r.pc} %</b></span>`}).join('');L.classList.toggle('on',s.length>0)};new MutationObserver(up).observe($('#rows'),{childList:true,subtree:true});up()}}
+{const L=$('#live');if(L){const cur=new Map();const up=()=>{const top=scores().slice(0,3),old=new Map([...L.children].map(e=>[e.dataset.id,e.getBoundingClientRect().left])),still=RMO();
+  const els=top.map((r,i)=>{const c=by(r.id);let e=L.querySelector(`[data-id="${r.id}"]`);if(!e){e=document.createElement('span');e.className='lv';e.dataset.id=r.id;e.innerHTML=`${av(c,22)}<b></b>`}
+    e.title=`${i+1}. ${c.n}`;e.setAttribute('aria-label',`${i+1}. ${c.n}, ${r.pc} %`);const b=e.querySelector('b'),from=cur.get(r.id)??r.pc;cur.set(r.id,r.pc);cancelAnimationFrame(e._f);
+    if(still||from===r.pc)b.textContent=r.pc+' %';else{const t0=performance.now(),st=t=>{const k=Math.min(1,(t-t0)/420);b.textContent=Math.round(from+(r.pc-from)*(1-(1-k)**3))+' %';if(k<1)e._f=requestAnimationFrame(st)};e._f=requestAnimationFrame(st)}return e});
+  L.replaceChildren(...els);L.classList.toggle('on',top.length>0);
+  if(!still)els.forEach(e=>{const o=old.get(e.dataset.id),n=e.getBoundingClientRect().left;if(o===undefined)e.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'});else if(Math.abs(o-n)>1)e.animate([{transform:`translateX(${o-n}px)`},{transform:'none'}],{duration:340,easing:'cubic-bezier(.2,.8,.2,1)'})})};
+ new MutationObserver(up).observe($('#rows'),{childList:true});up()}}
+/* Première visite du Match : la carte penche une fois de chaque côté pour montrer le geste */
+{const hint=()=>{const q=$('#qc');if(!q||ans.length||RMO()||!$('#v-match').classList.contains('on')||store.get('p27swipe',false))return;store.set('p27swipe',true);
+  const o={duration:1500,easing:'ease-in-out'};q.animate([{transform:'none'},{transform:'translateX(34px) rotate(4deg)',offset:.25},{transform:'none',offset:.5},{transform:'translateX(-34px) rotate(-4deg)',offset:.75},{transform:'none'}],o);
+  q.querySelector('.yes').animate([{opacity:0},{opacity:.9,offset:.25},{opacity:0,offset:.45},{opacity:0}],o);q.querySelector('.non').animate([{opacity:0},{opacity:0,offset:.55},{opacity:.9,offset:.75},{opacity:0}],o)};
+ addEventListener('hashchange',()=>setTimeout(hint,700));setTimeout(hint,1100)}
+/* Barres de filtres collantes (Candidats, Actus) : fond dès qu'elles touchent l'en-tête, et retour en haut de la liste quand on change de filtre */
+document.querySelectorAll('.fbar').forEach(f=>{const top=()=>parseFloat(getComputedStyle(f).top)||0,st=()=>{if(f.offsetParent)f.classList.toggle('stuck',scrollY>4&&f.getBoundingClientRect().top<=top()+1)};
+ addEventListener('scroll',st,{passive:true});addEventListener('hashchange',()=>setTimeout(st,60));
+ const up=()=>{if(!f.classList.contains('stuck'))return;const n=f.nextElementSibling;scrollTo({top:scrollY+n.getBoundingClientRect().top-f.offsetHeight-top()-6,behavior:'instant'})};
+ f.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)requestAnimationFrame(()=>{up();const b=f.querySelector('.chip[aria-pressed=true]'),r=f.querySelector('.chips');if(b&&r)r.scrollTo({left:b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2,behavior:RMO()?'auto':'smooth'})})});f.addEventListener('input',()=>requestAnimationFrame(up))});
+{const q=$('#q');if(q){const f=()=>q.closest('.fbar').classList.toggle('hasq',!!q.value);q.addEventListener('input',f);q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});f()}}
 }
 /* Indice de défilement : une rangée de boutons qui dépasse (filtres, onglets) s'estompe sur le bord où il reste des boutons à voir */
 {const seen=new WeakSet();
@@ -1612,7 +1658,10 @@ addEventListener('hashchange',()=>document.querySelectorAll('dialog.drawer[open]
    if(!/(auto|scroll)/.test(getComputedStyle(el).overflowX))continue;
    if(!seen.has(el)){seen.add(el);el.addEventListener('scroll',()=>upd(el),{passive:true})}upd(el)}};
  addEventListener('hashchange',()=>setTimeout(scan,350));addEventListener('resize',()=>setTimeout(scan,200));setTimeout(scan,600);if(document.fonts)document.fonts.ready.then(scan)}
-document.querySelectorAll('.pmini').forEach(p=>{const w=document.createTreeWalker(p,4);while(w.nextNode())w.currentNode.data=w.currentNode.data.replace(/(\d) (?=\d{3}\b)/g,'$1\u202f')});
+/* Typographie française : espaces insécables devant ? ! : ; » % €, après «, et dans les milliers. Fait à l'affichage : rien à saisir dans les données. */
+{const fix=r=>{const w=document.createTreeWalker(r,4);while(w.nextNode()){const n=w.currentNode,o=n.data;if(!/ [?!:;»%€]|« |\d \d{3}/.test(o)||/^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(n.parentNode?.nodeName))continue;
+  const t=o.replace(/ (?=[?!;:»%€])/g,'\u00a0').replace(/« /g,'«\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u202f');if(t!==o)n.data=t}};
+ fix(document.body);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)fix(n)}).observe(document.body,{childList:true,subtree:true})}
 /* ===== V9 « éditorial » : la pastille J- de l'en-tête ouvre le compte à rebours et les prochaines dates ===== */
 {const k=document.querySelector('.t-count'),ib=k&&k.querySelector('.ib'),d=ib&&document.getElementById(ib.dataset.open),j=$('#jtop');
  if(d&&j){j.dataset.open=d.id;const db=d.querySelector('.db'),tk=db.querySelector('.tk'),ti=k.querySelector('.tick');if(ti){tk?tk.after(ti):db.prepend(ti)}
