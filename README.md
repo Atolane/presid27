@@ -31,7 +31,7 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 11
 - Il faut au moins 5 sujets en commun (`MINQ`) pour être classé ; en dessous, le candidat est listé à part (« Pas encore classés »), sans pourcentage. Chaque candidat de `MAIN` doit donc avoir au moins 5 positions.
 - Classement par pourcentage d'accord réel (accords / sujets, le chiffre affiché), puis par nombre de sujets à égalité. Ne pas revenir à un score lissé : le classement ne correspondait plus aux pourcentages affichés, ce qui pouvait faire croire à une erreur ou à un favoritisme.
 - Compléter en priorité les positions des candidats qui en ont peu, uniquement à partir de leur programme officiel ou d'un grand média ; noter la source dans le commentaire au-dessus de `Q`.
-- Si on change la liste ou l'ordre des affirmations, changer aussi `QV` : les réponses enregistrées des visiteurs sont alors remises à zéro (sinon elles seraient décalées).
+- Si on change la liste ou l'ordre des affirmations, changer aussi `QV` : les réponses enregistrées des visiteurs sont alors remises à zéro (sinon elles seraient décalées). Exception : une phrase seulement retournée (même numéro, sens inversé) garde les réponses : nouvelle valeur de `QV`, plus une ligne dans la petite table des réponses déjà données, juste avant `const deck` (hors données, donc `node outils/pages.js --mise-en-page`).
 
 ## Couleurs et contraste
 
@@ -57,7 +57,7 @@ Tous les textes respectent le contraste WCAG AA (4,5:1, ou 3:1 pour les gros tit
 
 ## Programmes des candidats
 
-- **Bouton « Voir le programme complet »** : constante `PROGRAMMES` (après `DECOUVRIR`). `[libellé, adresse]` vers le programme sur le site officiel du candidat ou de son parti ; `[null, null, 'note']` quand rien n'est publié (la fiche affiche la note). Sans ligne, la fiche dit « pas encore trouvé de programme complet publié en ligne ». Quand un candidat publie son programme, ajouter la ligne.
+- **Bouton « Voir le programme complet »** : constante `PROGRAMMES` (après `DECOUVRIR`). `[libellé, adresse]` vers le programme sur le site officiel du candidat ou de son parti ; `[libellé, adresse, 'note']` quand le site officiel existe mais que le programme n'est pas complet (le bouton devient « Aller sur son site officiel » et la note s'affiche dessous) ; `[null, null, 'note']` quand rien n'est publié (la fiche affiche la note). Sans ligne, la fiche dit « pas encore trouvé de programme complet publié en ligne ». Quand un candidat publie son programme, ajouter la ligne.
 - **Résumés par thème** (`t` de chaque candidat) : une phrase neutre par thème, tirée du programme officiel ou d'un grand média (LCP, Public Sénat, Toute l'Europe…), et la source ajoutée dans `s`. Un thème sans source reste vide : la fiche affiche « Pas de proposition précise publiée sur ce thème dans nos sources ». Ne jamais compléter de mémoire.
 
 ## Outils de vérification (dossier `outils/`)

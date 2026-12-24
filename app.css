@@ -93,6 +93,8 @@ b,strong{font-weight:700}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red)!important;outline-offset:3px!important}
 input:focus-visible,select:focus-visible{outline:2px solid var(--blue2)!important;outline-offset:1px!important}
 .view [tabindex="-1"]:focus,.view [tabindex="-1"]:focus-visible{outline:none!important}
+/* Fenêtre ouverte sans clavier (au doigt, ou par un lien partagé) : le bouton qui reçoit le focus n'affiche pas l'anneau. Il revient dès qu'une touche sert (classe kb posée par le script) */
+html:not(.kb) .x:focus-visible,html:not(.kb) #sclose:focus-visible,html:not(.kb) #hok:focus-visible{outline:0!important}
 .logo,.storyrow b,.who b,.cmini b,#nextstep>*>div:first-child{word-spacing:.08em}
 .lnk{background:none;border:0;padding:0;color:var(--blue2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 

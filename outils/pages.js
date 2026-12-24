@@ -18,6 +18,7 @@ const ini=n=>n.split(/\s+/).filter(w=>/^[A-ZÉÈ]/.test(w)).map(w=>w[0]).slice(0
 const onCol=h=>{const L=x=>{const v=parseInt(x,16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)},m=h.replace('#','');return 1.05/(.2126*L(m.slice(0,2))+.7152*L(m.slice(2,4))+.0722*L(m.slice(4,6))+.05)>=4.5?'#fff':'#0e1033'};
 const av=(n,col)=>`<span class="av" style="background:${col};color:${onCol(col)}" aria-hidden="true">${esc(ini(n))}</span>`;
 /* Date et heure de Paris, avec le décalage (+01:00 l'hiver, +02:00 l'été), comme le demandent les moteurs de recherche */
+if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(D.UPDATED)){console.error(`✗ UPDATED doit être écrit exactement comme ceci : '2026-12-24T06:21' (heure de Paris, sans secondes ni fuseau). Trouvé : ${D.UPDATED}`);process.exit(1)}
 const iso=(()=>{const u=new Date(D.UPDATED+'Z'),h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',hourCycle:'h23'}).format(u);return D.UPDATED+((h-u.getUTCHours()+24)%24===2?':00+02:00':':00+01:00')})();
 /* Image d'aperçu du candidat (partage/<id>.jpg, fabriquée par outils/partage.py) ; sans elle, l'image générale du site */
 const share=c=>fs.existsSync(path.join(ROOT,'partage',c.id+'.jpg'))?[`${SITE}/partage/${c.id}.jpg`,'image/jpeg',`${c.n}, présidentielle 2027 · La Prez 27`]:[`${SITE}/og.jpg`,'image/jpeg','La Prez 27 : la présidentielle 2027 en 30 secondes'];
@@ -58,6 +59,7 @@ const page=({title,desc,url,body,ld,img=[`${SITE}/og.jpg`,'image/jpeg','La Prez 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* Toujours en version sécurisée (https) */if(location.protocol==='http:'&&/(^|\\.)laprez27\\.fr$/.test(location.hostname))location.replace('https:'+location.href.slice(5))</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${none?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">\n<meta name="robots" content="max-image-preview:large">`}
@@ -105,7 +107,7 @@ ${c.cl?`<p class="note"><b>Pourquoi « ${esc(fam)} » ?</b> ${esc(cap(c.cl[0]))}
 <h2>Ses propositions</h2>
 ${th.length?`<ul class="th">${th.map(([k,l])=>`<li><b>${esc(l)}</b>${esc(noPoll(c.t[k]))}</li>`).join('')}</ul>`:'<p class="note">Pas encore de propositions détaillées dans les sources consultées.</p>'}
 <h2>Son programme</h2>
-${prog&&prog[1]?`<p><a href="${esc(prog[1])}" target="_blank" rel="noopener">Voir le programme complet</a> <span class="src">(${esc(prog[0])} · site officiel)</span></p>`:`<p class="note">${esc(prog&&prog[2]?prog[2]:'Pas encore trouvé de programme complet publié en ligne.')}</p>`}
+${prog&&prog[1]?`<p><a href="${esc(prog[1])}" target="_blank" rel="noopener">${prog[2]?'Aller sur son site officiel':'Voir le programme complet'}</a> <span class="src">(${esc(prog[0])}${prog[2]?'':' · site officiel'})</span></p>${prog[2]?`<p class="note">Programme complet : ${esc(prog[2])}</p>`:''}`:`<p class="note">${esc(prog&&prog[2]?prog[2]:'Pas encore trouvé de programme complet publié en ligne.')}</p>`}
 ${discU?`<p><a href="${esc(discU)}" target="_blank" rel="noopener">Découvrir ${esc(c.n)}</a> <span class="src">(${esc(discS)})</span></p>`:''}
 <h2>Sondages</h2>
 <p class="note">Ses intentions de vote, avec la fiche technique de chaque sondage (institut, dates, échantillon, marge d'erreur), sont dans <a href="/#sondages">l'appli, rubrique Sondages</a>.</p>

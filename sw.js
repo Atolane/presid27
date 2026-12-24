@@ -3,7 +3,7 @@
    Change CACHE seulement si la liste CORE ou la logique ci-dessous change (les anciennes copies sont alors effacées). */
 const CACHE = 'laprez27-v6';
 const CORE = ['./', './app.css', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './favicon.ico', './fonts/inter.woff', './fonts/plus-jakarta-sans.woff', './candidats/', './404.html'];
-/* Une seule copie par fichier : app.css?v=10 et ?utm_source=… partagent la même entrée */
+/* Une seule copie par fichier : app.css?v=11 et ?utm_source=… partagent la même entrée */
 const cle = u => { const x = new URL(u); return x.origin + (x.pathname.endsWith('/index.html') ? x.pathname.slice(0, -10) : x.pathname) };
 /* cache:'reload' : la première copie vient vraiment du site, pas de la mémoire du navigateur */
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => fetch(new Request(u, { cache: 'reload' })).then(r => { if (!r.ok && !u.includes('404')) throw new Error(u + ' ' + r.status); return c.put(cle(new URL(u, location)), r) })))).then(() => self.skipWaiting())) });

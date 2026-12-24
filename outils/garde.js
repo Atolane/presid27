@@ -85,6 +85,8 @@ module.exports = ({ miseEnPage = false } = {}) => {
   });
   if (V) { const p = V.C.filter(c => !cid.has(c.id)).map(c => c.id); if (p.length) E('candidats disparus', p.join(', ') + ' : un candidat qui se retire reste dans la liste, avec son statut à jour') }
   Object.entries(D.S).forEach(([k, v]) => { if (!v || !v[0]) E('S.' + k, 'sans nom'); url('S.' + k, v && v[1]) });
+  { const b = (html.match(/const S\s*=\s*\{([\s\S]*?)\n\};/) || [])[1] || '', vu = new Set(); if (!b) E('S', 'liste des sources introuvable');
+    for (const m of b.matchAll(/(?:^|[,{])\s*(\w+)\s*:\s*\[/gm)) { if (vu.has(m[1])) E('S.' + m[1], 'nom de source utilisé deux fois : seule la dernière s\'afficherait, donne-lui un autre nom'); vu.add(m[1]) } }
   Object.entries(D.PROGRAMMES).forEach(([k, v]) => { if (!cid.has(k)) E('PROGRAMMES.' + k, 'candidat inconnu'); if (v && v[1]) url('PROGRAMMES.' + k, v[1]) });
   Object.entries(D.DECOUVRIR).forEach(([k, v]) => { if (!cid.has(k)) E('DECOUVRIR.' + k, 'candidat inconnu'); if (Array.isArray(v)) url('DECOUVRIR.' + k, v[1]) });
 
@@ -106,7 +108,9 @@ module.exports = ({ miseEnPage = false } = {}) => {
   if (D.Q.length !== 50) E('Match', `${D.Q.length} affirmations au lieu de 50 (les textes de l'appli disent 50)`);
   D.Q.forEach((q, i) => { const o = 'Match, affirmation ' + (i + 1); texte(o, q.s); texte(o + ', explication', q.c); const p = Object.entries(q.p || {}); if (!p.length) E(o, 'plus aucun candidat n\'a de position : elle ne compte pour personne. Retrouve au moins une position sourcée, ou remplace l\'affirmation par une autre (et change QV)'); p.forEach(([k, v]) => { if (!D.MAIN.includes(k) || (v !== 1 && v !== -1)) E(o, `position incorrecte : ${k} ${v}`) }) });
   D.MAIN.forEach(m => { if (!cid.has(m)) return E('MAIN', 'candidat inconnu : ' + m); const v = D.Q.map(q => (q.p || {})[m]).filter(Boolean), y = v.filter(x => x > 0).length; if (v.length >= 5) { const k = Math.max(y, v.length - y) / v.length; if (k > .6001) A('Match', `${m} : répondre toujours pareil le place à ${Math.round(k * 100)} % (la méthode annonce 60 % au plus)`) } });
-  D.CORRECTIONS.forEach(c => { if (!jour(c[0])) E('CORRECTIONS', 'date incorrecte : ' + c[0]); texte('CORRECTIONS ' + c[0], c[1]); if (/^#actu-/.test(c[2] || '') && !ids.has(c[2].slice(6))) E('CORRECTIONS ' + c[0], 'lien mort : ' + c[2]); if (/^#candidat-/.test(c[2] || '') && !cid.has(c[2].slice(10))) E('CORRECTIONS ' + c[0], 'lien mort : ' + c[2]) });
+  const pages = new Set([...((html.match(/VIEWS\s*=\s*\[([^\]]*)\]/) || [])[1] || '').matchAll(/'(\w+)'/g)].map(x => x[1]));
+  D.CORRECTIONS.forEach(c => { if (!jour(c[0])) E('CORRECTIONS', 'date incorrecte : ' + c[0]); texte('CORRECTIONS ' + c[0], c[1]); if (/^#actu-/.test(c[2] || '') && !ids.has(c[2].slice(6))) E('CORRECTIONS ' + c[0], 'lien mort : ' + c[2]); if (/^#candidat-/.test(c[2] || '') && !cid.has(c[2].slice(10))) E('CORRECTIONS ' + c[0], 'lien mort : ' + c[2]);
+    if (c[2] && !/^#(actu|candidat)-/.test(c[2]) && !pages.has(c[2].slice(1)) && !html.includes('id="' + c[2].slice(1) + '"')) E('CORRECTIONS ' + c[0], 'page inconnue : ' + c[2]) });
   D.GLOSS.forEach(g => texte('dico ' + g[0], g[1])); D.FAQ.forEach(([, q]) => q.forEach(([a, b]) => texte('FAQ « ' + a + ' »', b)));
 
   /* ---------- 3. Dates cohérentes ---------- */
