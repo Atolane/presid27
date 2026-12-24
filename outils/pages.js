@@ -98,7 +98,7 @@ ${discU?`<p><a href="${esc(discU)}" target="_blank" rel="noopener">Découvrir ${
 const groups=Object.entries(D.BLOCS).map(([b,[l,col]])=>[l,col,D.C.filter(c=>c.b===b)]).filter(g=>g[2].length);
 const listBody=`<p class="crumb"><a href="/">Accueil</a> › Candidats 2027</p>
 <h1>Les candidats à la présidentielle 2027</h1>
-<p>Les ${D.C.length} personnes suivies par La Prez 27, rangées par famille politique selon la grille officielle des nuances du ministère de l'Intérieur. Seules celles qui réuniront 500 parrainages seront sur le bulletin du 1er tour, le 18 avril 2027.</p>
+<p>Les ${D.C.length} personnes suivies par La Prez 27, rangées par famille politique selon la grille officielle des nuances du ministère de l'Intérieur. Seules celles qui réuniront 500 parrainages seront sur le bulletin du 1er tour, le 11 avril 2027.</p>
 ${groups.map(([l,col,cs])=>`<h2>${esc(l)}</h2><ul class="list">${cs.map(c=>`<li><a href="/candidats/${c.id}/"><span class="av" style="background:${col}" aria-hidden="true">${esc(ini(c.n))}</span><span><b>${esc(c.n)}</b><small>${esc(c.p)}</small></span></a></li>`).join('')}</ul>`).join('\n')}
 <div class="cta"><a class="btn" href="/#candidats">Ouvrir l'appli</a><a class="btn g" href="/#match">Faire le Match</a></div>`;
 out('candidats/index.html',page({title:"Candidats à la présidentielle 2027 : la liste complète | La Prez 27",desc:`Les ${D.C.length} candidats déclarés à la présidentielle 2027, par famille politique : parti, statut, propositions et programme de chacun. Neutre et sourcé.`,url:SITE+'/candidats/',body:listBody,ld:{'@context':'https://schema.org','@type':'CollectionPage',name:'Candidats à la présidentielle 2027',url:SITE+'/candidats/',inLanguage:'fr-FR',dateModified:D.UPDATED}}));
