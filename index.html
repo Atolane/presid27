@@ -161,7 +161,7 @@
   <div class="mwrap">
     <div class="mleft">
       <div class="mtop"><div class="prog" role="progressbar" aria-label="Avancement du Match" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><i id="prog" style="width:0"></i></div><div class="live" id="live" role="group" aria-label="Classement en direct, 3 premiers"></div></div>
-      <div class="dwrap"><div class="deck" id="deck"></div><div class="fx" id="fx" aria-hidden="true"></div></div>
+      <div class="dwrap"><div class="deck" id="deck"></div><div class="deckfx" id="deckfx" aria-hidden="true"></div></div>
       <div class="mb"><button class="btn no" id="bno">Pas d'accord</button><button class="btn skip" id="bskip">Je passe</button><button class="btn" id="byes">D'accord</button></div>
       <button class="btn ghost" id="seeres" hidden>Voir mon classement maintenant</button>
     </div>
@@ -1197,7 +1197,7 @@ const answer=(v,g={})=>{if(ans.length>=Q.length)return;const qc=$('#qc');
   const from=+deck.style.getPropertyValue('--k')||0;
   ans.push(v);store.set('p27ans',ans);if(ans.length===Q.length)setTimeout(burst,250);if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
   renderDeck();if(focused&&$('#qc'))$('#qc').focus({preventScroll:true});
-  if(gh){const fx=$('#fx');while(fx.children.length>2)fx.firstChild.remove();fx.appendChild(gh);setTimeout(()=>gh.remove(),900);const W=Math.max(deck.offsetWidth,320)*1.35,x0=g.x||0,y0=g.y||0,r0=g.r||0,sp=Math.min(3,Math.abs(g.vx||0)),ms=v===0?260:Math.max(230,430-sp*90);
+  if(gh){const fx=$('#deckfx');while(fx.children.length>2)fx.firstChild.remove();fx.appendChild(gh);setTimeout(()=>gh.remove(),900);const W=Math.max(deck.offsetWidth,320)*1.35,x0=g.x||0,y0=g.y||0,r0=g.r||0,sp=Math.min(3,Math.abs(g.vx||0)),ms=v===0?260:Math.max(230,430-sp*90);
     const end=v===0?`translate3d(0,46px,0) scale(.92)`:`translate3d(${v*W}px,${y0+(g.vy||0)*120-20}px,0) rotate(${r0+v*(Math.abs(r0)>2?Math.sign(r0*v)*10:14)}deg)`;
     if(v){const st=gh.querySelector(v>0?'.stamp.yes':'.stamp.non');st.style.opacity=1;st.style.transform='none';gh.style.setProperty('--no',v<0?1:0)}
     gh.animate([{transform:`translate3d(${x0}px,${y0}px,0) rotate(${r0}deg)`,opacity:1},{opacity:v===0?0:1,offset:v===0?1:.75},{transform:end,opacity:0}],{duration:ms,easing:v===0?'ease-out':(g.x?'cubic-bezier(.25,.6,.4,1)':'cubic-bezier(.5,.05,.7,.6)'),fill:'forwards'}).finished.then(()=>gh.remove(),()=>gh.remove());
@@ -1510,7 +1510,7 @@ const reveal=()=>{if(!rvIO||RMO())return;const v=document.querySelector('.view.o
 {let t=null;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(reveal,60)}).observe($('main'),{childList:true,subtree:true})}
 const go=()=>{route();gcCount();requestAnimationFrame(reveal)};
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);const overlay=h.startsWith('candidat-')||(MOB()&&h.startsWith('actu-'))||$('#modal').classList.contains('on')||$('#amodal').classList.contains('on');
-  if(document.startViewTransition&&!RMO()&&!overlay){document.documentElement.classList.add('vt');const t=document.startViewTransition(go);t.finished.finally(()=>document.documentElement.classList.remove('vt'))}else go()});
+  if(document.startViewTransition&&!RMO()&&!overlay){document.documentElement.classList.add('vt');const t=document.startViewTransition(go);t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>document.documentElement.classList.remove('vt'))}else go()});
 route();gcCount();requestAnimationFrame(reveal);
 /* Message d'accueil, affiché une seule fois (première visite) */
 if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.userAgent)){store.set('p27hello','1');setTimeout(()=>{
@@ -1648,7 +1648,7 @@ document.querySelectorAll('.fbar').forEach(f=>{const top=()=>parseFloat(getCompu
  addEventListener('scroll',st,{passive:true});addEventListener('hashchange',()=>setTimeout(st,60));
  const up=()=>{if(!f.classList.contains('stuck'))return;const n=f.nextElementSibling;scrollTo({top:scrollY+n.getBoundingClientRect().top-f.offsetHeight-top()-6,behavior:'instant'})};
  f.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)requestAnimationFrame(()=>{up();const b=f.querySelector('.chip[aria-pressed=true]'),r=f.querySelector('.chips');if(b&&r)r.scrollTo({left:b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2,behavior:RMO()?'auto':'smooth'})})});f.addEventListener('input',()=>requestAnimationFrame(up))});
-{const q=$('#q');if(q){const f=()=>q.closest('.fbar').classList.toggle('hasq',!!q.value);q.addEventListener('input',f);q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});f()}}
+{const q=$('#q');if(q){const long=q.placeholder,mq=matchMedia('(max-width:1023px)'),ph=()=>{q.placeholder=mq.matches&&document.activeElement!==q?'Chercher':long};['focus','blur'].forEach(e=>q.addEventListener(e,()=>setTimeout(ph)));mq.addEventListener('change',ph);ph();const f=()=>q.closest('.fbar').classList.toggle('hasq',!!q.value);q.addEventListener('input',f);q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});f()}}
 }
 /* Indice de défilement : une rangée de boutons qui dépasse (filtres, onglets) s'estompe sur le bord où il reste des boutons à voir */
 {const seen=new WeakSet();
