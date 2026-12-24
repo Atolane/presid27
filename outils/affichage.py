@@ -9,10 +9,10 @@ const scroller=e=>{let p=e.parentElement;while(p&&p!==document.body){const s=get
 const act=document.querySelector('.view.on,.view.active,.view:not([hidden])');
 for(const e of document.querySelectorAll('body *')){if(!vis(e))continue;const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(s.position==='fixed')continue;
  if((r.right>W+1||r.left<-1)&&!scroller(e))out.over.push(e.tagName+'.'+e.className.toString().slice(0,30)+'#'+e.id+' '+Math.round(r.left)+'→'+Math.round(r.right));
- if(e.matches('button,a,[role=button],input,select,summary')&&r.top<innerHeight*6&&(r.height<32||r.width<32)&&!e.closest('p,li,.src,.srcs,small,footer'))out.small.push(e.tagName+'.'+e.className.toString().slice(0,25)+' "'+(e.textContent||e.ariaLabel||'').trim().slice(0,18)+'" '+Math.round(r.width)+'x'+Math.round(r.height));
+ if(e.matches('button,a,[role=button],input,select,summary')&&!e.closest('svg,.card.news h3')&&r.top<innerHeight*6&&(r.height<32||r.width<32)&&!e.closest('p,li,.src,.srcs,small,footer'))out.small.push(e.tagName+'.'+e.className.toString().slice(0,25)+' "'+(e.textContent||e.ariaLabel||'').trim().slice(0,18)+'" '+Math.round(r.width)+'x'+Math.round(r.height));
  const t=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
  if(t&&parseFloat(s.fontSize)<11)out.tiny.push(e.tagName+'.'+e.className.toString().slice(0,25)+' '+s.fontSize+' "'+e.textContent.trim().slice(0,20)+'"');
- if(t&&s.overflow!=='visible'&&s.textOverflow!=='ellipsis'&&(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2)&&!/auto|scroll/.test(s.overflowY+s.overflowX)&&!s.webkitLineClamp?.match(/\d/))out.clip.push(e.tagName+'.'+e.className.toString().slice(0,25)+' "'+e.textContent.trim().slice(0,25)+'"')}
+ if(t&&!e.closest('.sr')&&s.overflow!=='visible'&&s.textOverflow!=='ellipsis'&&(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2)&&!/auto|scroll/.test(s.overflowY+s.overflowX)&&!s.webkitLineClamp?.match(/\d/))out.clip.push(e.tagName+'.'+e.className.toString().slice(0,25)+' "'+e.textContent.trim().slice(0,25)+'"')}
 for(const k of ['over','small','tiny','clip'])out[k]=[...new Set(out[k])].slice(0,8);return out}"""
 async def main():
     routes=['brief','candidats','echiquier','pourtoi','themes','duel','match','sondages','actus','voter','methode','ART','RES']
