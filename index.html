@@ -38,7 +38,7 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="app.css?v=12">
+<link rel="stylesheet" href="app.css?v=13">
 <script>/* Thème posé avant l'affichage : aucun éclair blanc en mode sombre */(function(){var h=document.documentElement,m='light';try{m=JSON.parse(localStorage.getItem('p27mode2'))||'light'}catch(e){}var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);h.dataset.theme=d?'dark':'light';document.querySelector('meta[name=color-scheme]').content=d?'dark':'light';document.querySelector('meta[name=theme-color]').content=d?'#0e1033':'#f8f9fa';if(navigator.standalone===true)h.classList.add('ios-appli')})()</script>
 </head>
 <body>
@@ -1594,6 +1594,12 @@ const go=()=>{route();gcCount();requestAnimationFrame(reveal)};
 /* Changement de rubrique : direct, sans transition native (évite le flash blanc) */
 window.addEventListener('hashchange',go);
 route();gcCount();requestAnimationFrame(reveal);
+/* Neige des fêtes : disparaît toute seule le 1er janvier 2027 à 0 h (heure de Paris). Rien si l'appareil demande moins d'animations. */
+{const reste=Date.parse('2027-01-01T00:00:00+01:00')-Date.now();
+ if(reste>0&&!RMO()){const neige=document.createElement('div'),n=innerWidth<700?26:46;neige.className='neige';neige.setAttribute('aria-hidden','true');
+  for(let i=0;i<n;i++){const f=document.createElement('i'),gros=i%3===0,t=gros?10+Math.random()*7:4+Math.random()*4,d=10+Math.random()*10;if(gros)f.className='flocon';
+   f.style.cssText=`left:${((i+Math.random())/n*100).toFixed(1)}%;width:${t.toFixed(1)}px;height:${t.toFixed(1)}px;opacity:${(.55+Math.random()*.4).toFixed(2)};animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random()*d).toFixed(1)}s;--x:${(Math.random()*90-45).toFixed(0)}px`;neige.appendChild(f)}
+  document.body.appendChild(neige);setTimeout(()=>neige.remove(),reste)}}
 /* Message d'accueil, affiché une seule fois (première visite) */
 if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.userAgent)){store.set('p27hello','1');setTimeout(()=>{
   $('#sheet').innerHTML=`<div class="hello"><div class="hh"><img src="icon.svg" alt="" width="56" height="56"><div><h2 id="mtitle">Bienvenue sur La Prez 27</h2><span>La présidentielle 2027, simplement.</span></div></div><ul><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>À quoi ça sert</b>L'essentiel de la campagne en 30 secondes par jour : actus, sondages expliqués, propositions des candidats et ce qu'elles changent pour toi. Le Match te dit de qui tu es proche.</div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><div><b>Neutre, promis</b>Même traitement pour tous les candidats, aucun parti derrière. Chaque info renvoie à sa source. <a href="#methode" id="hmeth">Notre méthode</a></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5v.01"/></svg></span><div><b>Une erreur ?</b>Une info fausse, une source pas fiable, un oubli : viens me voir, je corrige.</div></li></ul><button type="button" class="btn" id="hok">C'est parti</button><p class="hf">Sans pub · sans compte · sans cookie</p></div>`;
