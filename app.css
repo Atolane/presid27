@@ -106,7 +106,7 @@ main.wrap{padding-top:14px;padding-bottom:calc(112px + env(safe-area-inset-botto
 @media(min-width:1024px){main.wrap{padding-top:28px;padding-bottom:72px}}
 .view{display:none}
 .view.on{display:block;animation:vin .35s var(--e) both}
-@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+@keyframes vin{from{transform:translateY(6px)}}
 
 /* Apparition au défilement (jamais dans les tiroirs) */
 @media (prefers-reduced-motion:no-preference){
