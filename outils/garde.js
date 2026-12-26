@@ -113,6 +113,12 @@ module.exports = ({ miseEnPage = false } = {}) => {
     if (c[2] && !/^#(actu|candidat)-/.test(c[2]) && !pages.has(c[2].slice(1)) && !html.includes('id="' + c[2].slice(1) + '"')) E('CORRECTIONS ' + c[0], 'page inconnue : ' + c[2]) });
   D.GLOSS.forEach(g => texte('dico ' + g[0], g[1])); D.FAQ.forEach(([, q]) => q.forEach(([a, b]) => texte('FAQ « ' + a + ' »', b)));
 
+  /* Jeux */
+  (D.MOTS || []).forEach(([m, d]) => { if (!/^[A-Z]{4,8}$/.test(m)) E('mot du jour', `« ${m} » : majuscules sans accents, 4 à 8 lettres`); texte('mot ' + m, d) });
+  (D.QUIPROPOSE || []).forEach(q => { if (!D.MAIN.includes(q[0])) E('Qui propose ça', 'candidat hors de MAIN : ' + q[0]); if (!D.THEMES[q[1]]) E('Qui propose ça', 'thème inconnu : ' + q[1]); texte('Qui propose ça, ' + q[0], q[2]) });
+  { const n = D.MAIN.map(m => (D.QUIPROPOSE || []).filter(q => q[0] === m).length); if (Math.min(...n) < 1 || Math.min(...n) !== Math.max(...n)) E('Qui propose ça', 'chaque candidat de MAIN doit avoir le même nombre de mesures (au moins une)') }
+  (D.VRAIFAUX || []).forEach(q => { texte('Vrai ou faux', q[0]); texte('Vrai ou faux, explication', q[2]); if (typeof q[1] !== 'boolean') E('Vrai ou faux', 'réponse absente : ' + q[0]); url('Vrai ou faux', q[4]) });
+
   /* ---------- 3. Dates cohérentes ---------- */
   const T = [D.ELECTION, D.ELECTION2].map(ici), prv = d => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() - 1); return x.toISOString().slice(0, 10) }, suiv = d => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10) };
   /* minuit à Paris un jour donné, en temps universel */

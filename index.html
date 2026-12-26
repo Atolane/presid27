@@ -38,7 +38,7 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="app.css?v=14">
+<link rel="stylesheet" href="app.css?v=15">
 <script>/* Thème posé avant l'affichage : aucun éclair blanc en mode sombre */(function(){var h=document.documentElement,m='light';try{m=JSON.parse(localStorage.getItem('p27mode2'))||'light'}catch(e){}var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);h.dataset.theme=d?'dark':'light';document.querySelector('meta[name=color-scheme]').content=d?'dark':'light';document.querySelector('meta[name=theme-color]').content=d?'#0e1033':'#f8f9fa';if(navigator.standalone===true)h.classList.add('ios-appli')})()</script>
 </head>
 <body>
@@ -75,6 +75,7 @@
       <button class="storyrow" id="storyopen" type="button"><span class="ring" id="ring" aria-hidden="true"><span>Story</span></span><span class="stx"><b>Story du jour</b><small id="storysub">Le point présidentielle en 30 secondes</small></span><svg class="sgo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <a class="esslink" href="#actus">Toutes les actus <span aria-hidden="true">→</span></a>
     </div>
+    <a class="tile tdrw t-jeux" href="#jeux"><span><b>Jeux de campagne</b><span class="tsub">Le mot du jour, Qui propose ça ?, Vrai ou faux et Prêt à voter</span></span><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="count tile t-count">
       <small id="jlab">Avant le 1er tour de la présidentielle</small>
       <div class="big" id="jbig">J-…</div>
@@ -318,6 +319,38 @@
   <p>Pour tes démarches, <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/N47" target="_blank" rel="noopener">service-public.gouv.fr</a> fait foi. Pour une erreur ou une idée sur le site, utilise le <a href="https://tally.so/r/8NKV75?page=/faq" target="_blank" rel="noopener">formulaire « Signaler un problème »</a>.</p></div>
   <p class="src"><a href="#methode">Notre méthode</a> · <button type="button" class="lnk" data-privacy>Confidentialité et mentions légales</button></p>
 </article>
+</section>
+
+<!-- ===================== JEUX (#jeux) ===================== -->
+<section class="view" id="v-jeux" aria-label="Jeux">
+  <div class="jwrap">
+  <a class="back" id="jback" href="#brief">← Retour</a>
+  <div class="jeu-p" id="jmenu"><h1 class="jh">Jeux de campagne</h1>
+    <p class="lede">Quatre façons de te préparer pour avril, sans compte et sans classement entre les candidats.</p>
+    <div class="jlist">
+      <a class="tile tdrw " href="#jeu-mot"><span><b>Le mot du jour</b><span class="tsub">Trouve le mot de l’élection en 6 essais</span></span><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="tile tdrw " href="#jeu-qui"><span><b>Qui propose ça ?</b><span class="tsub">8 mesures, une par grand candidat</span></span><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="tile tdrw " href="#jeu-vf"><span><b>Vrai ou faux</b><span class="tsub">8 questions éclair sur le vote</span></span><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="tile tdrw " href="#jeu-pret"><span><b>Prêt à voter</b><span class="tsub">Coche tes 5 étapes et décroche ton badge</span></span><svg class="tarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="jeu jeu-p" id="jeu-mot-p" hidden><h1 class="jh">Le mot du jour</h1>
+    <p class="lede" id="motinfo"></p>
+    <div class="wg" id="motg"></div>
+    <p class="jmsg" id="motmsg" role="status" aria-live="polite"></p>
+    <div class="kb3" id="motk" role="group" aria-label="Clavier"></div>
+    <div id="motfin"></div>
+  </div>
+  <div class="jeu jeu-p" id="jeu-qui-p" hidden><h1 class="jh">Qui propose ça ?</h1><div id="quiz-qui"></div></div>
+  <div class="jeu jeu-p" id="jeu-vf-p" hidden><h1 class="jh">Vrai ou faux</h1><div id="quiz-vf"></div></div>
+  <div class="jeu jeu-p" id="jeu-pret-p" hidden><h1 class="jh">Prêt à voter</h1>
+    <p class="lede">1er tour le <b data-t1>dim. 11 avril 2027</b>, 2nd tour le <b data-t2>dim. 25 avril</b>. Coche ce qui est fait : la liste reste sur ton téléphone.</p>
+    <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+    <p class="jmsg" id="pmsg" role="status" aria-live="polite"></p>
+    <div id="pret"></div>
+    <div class="jacts"><button type="button" class="btn ghost" id="pcal">Ajouter les dates à mon agenda</button><button type="button" class="btn" id="pbadge" disabled>Voir mon badge</button></div>
+  </div>
+  </div>
 </section>
 
 <!-- ===================== PAGE D'UNE ACTU (#actu-id) ===================== -->
@@ -981,6 +1014,86 @@ const PROFILS = {
 MAIN.forEach(id=>{const c=C.find(x=>x.id===id);if(c.t.retraites)PROFILS.retraite.m[id]=c.t.retraites});
 const TLDR = [['Place libre','Emmanuel Macron ne peut pas se représenter après deux mandats : aucun président sortant dans la course.'],['31–33 %','Marine Le Pen en tête de la moyenne des sondages, devant Mélenchon (18 %) et Lisnard (15 à 17 %).','agg'],['≈40','personnes ont annoncé leur candidature. Il faudra 500 parrainages pour être sur le bulletin.'],['65 %','des 18-24 ans se disent certains d\'aller voter : 22 points de plus qu\'il y a cinq ans.','ipsos']];
 
+/* ===== Jeux (#jeux) ===== */
+/* Le mot du jour : un mot par jour à partir du 26 décembre 2026, dans l'ordre. Majuscules sans accents, 4 à 8 lettres. Ajouter à la fin. */
+const MOTS=[
+["SCRUTIN","L'ensemble des opérations d'un vote. La présidentielle est un scrutin à deux tours."],
+["MAIRE","Il fait partie des élus qui peuvent donner un parrainage à un candidat."],
+["ISOLOIR","La cabine où tu prépares ton vote à l'abri des regards. Y passer est obligatoire."],
+["MANDAT","La durée pour laquelle on est élu : cinq ans pour le président de la République."],
+["URNE","La boîte transparente dans laquelle tu glisses ton enveloppe."],
+["BULLETIN","Le papier qui porte le nom du candidat que tu choisis."],
+["SUFFRAGE","Une voix exprimée. Le président est élu au suffrage universel direct."],
+["ELYSEE","Le palais où travaille le président de la République."],
+["PRIMAIRE","Un vote organisé par un camp pour désigner son candidat."],
+["DEPUTE","Élu à l'Assemblée nationale, il peut parrainer un candidat."],
+["MEETING","Un grand rassemblement de campagne autour d'un candidat."],
+["CENSURE","La motion de censure, si elle est adoptée, fait tomber le gouvernement."],
+["BLANC","Le vote blanc est compté à part : il n'entre pas dans les suffrages exprimés."],
+["SENAT","L'autre chambre du Parlement, avec l'Assemblée nationale."],
+["TRACT","Une feuille distribuée pour faire connaître un candidat ou des idées."],
+["CAMPAGNE","La période pendant laquelle les candidats cherchent à convaincre."],
+["MARIANNE","La figure qui symbolise la République française."],
+["SONDAGE","Une enquête sur un échantillon : une photo à un instant donné, pas une prédiction."],
+["VOIX","Chaque bulletin valable en apporte une à un candidat."],
+["CITOYEN","Membre d'un État, avec des droits comme celui de voter."],
+["DEBAT","Les candidats y confrontent leurs idées."],
+["PREFET","Le représentant de l'État dans le département."],
+["TOUR","La présidentielle peut en compter deux."],
+["CONSEIL","Le Conseil constitutionnel publie la liste officielle des candidats."],
+["HYMNE","Celui de la France est La Marseillaise."],
+["MAIRIE","Tu peux y déposer ton inscription sur les listes électorales."],
+["MINISTRE","Membre du gouvernement."],
+["DECRET","Une décision signée par le président ou le Premier ministre."],
+["AFFICHE","Pendant la campagne officielle, des panneaux leur sont réservés près des bureaux de vote."],
+["ARTICLE","La Constitution en compte de nombreux ; le 6e concerne l'élection du président."],
+["LAICITE","Principe lié à la séparation des Églises et de l'État, fixée par la loi de 1905."],
+["BUDGET","Les recettes et les dépenses prévues pour l'année, votées par le Parlement."],
+["DEVISE","Celle de la République : Liberté, Égalité, Fraternité."],
+["REFORME","Un changement apporté à une loi ou à un système, comme celui des retraites."],
+["MAJORITE","Pour gagner dès le 1er tour, il la faut absolue."],
+["PARTI","Une organisation politique qui peut présenter des candidats."],
+["VOTE","Ce que tu peux faire dès 18 ans, si tu es inscrit sur les listes."],
+["LISTE","Pour voter, il faut être inscrit sur la liste électorale."],
+["EUROPE","Un thème de campagne présent dans la plupart des programmes."],
+["ELECTEUR","La personne qui a le droit de voter."]
+];
+/* Qui propose ça ? : [candidat (liste MAIN), thème, mesure reprise de sa fiche]. Deux mesures par candidat, qu'aucun des sept autres ne porte.
+   Quand une position change dans la fiche d'un candidat, corriger aussi la mesure ici. */
+const QUIPROPOSE=[
+["lepen","monde","Arrêter le financement français de l'Ukraine"],
+["lepen","educ","Faire prendre en charge le permis de conduire l'année des 18 ans, pour un casier vierge"],
+["melenchon","eco","Porter le Smic à 1 700 € net"],
+["melenchon","educ","Rendre l'école obligatoire jusqu'à 18 ans"],
+["lisnard","secu","Louer temporairement des places de prison à l'étranger"],
+["lisnard","educ","Supprimer la carte scolaire, avec un « crédit scolarité » utilisable dans le public ou le privé"],
+["glucksmann","eco","Une contribution de 5 % sur les patrimoines de plus de 100 millions d'euros"],
+["glucksmann","immig","Une convention citoyenne sur l'immigration, avec des citoyens tirés au sort"],
+["philippe","eco","Limiter l'indemnisation du chômage à 12 mois, sauf pour les seniors"],
+["philippe","secu","Déployer la reconnaissance faciale de façon ciblée"],
+["attal","retraites","Supprimer l'âge légal de départ à la retraite"],
+["attal","retraites","Verser 1 000 € à chaque nouveau-né pour amorcer une part de capitalisation"],
+["retailleau","educ","Créer 1 000 écoles publiques « libres »"],
+["retailleau","ecolo","Prolonger les centrales nucléaires jusqu'à 80 ans"],
+["zemmour","eco","Supprimer la CSG"],
+["zemmour","educ","Mettre fin au collège unique, avec une orientation vers la voie professionnelle dès la 4e"]
+];
+/* Vrai ou faux : [affirmation, vraie ?, explication, nom de la source, adresse] */
+const VRAIFAUX=[
+["Sans ta carte électorale, tu ne peux pas voter.",false,"Elle est utile mais pas obligatoire. Une pièce d'identité avec photo l'est dans les communes de 1 000 habitants et plus.","info.gouv.fr","https://www.info.gouv.fr/index.php/actualite/comment-voter-a-la-presidentielle-2027"],
+["Un vote blanc compte dans les suffrages exprimés.",false,"Les votes blancs et nuls sont écartés des suffrages exprimés.","Vie publique","https://www.vie-publique.fr/election-presidentielle-2027-regles-du-scrutin-role-du-president"],
+["Le président de la République est élu pour cinq ans.",true,"C'est le quinquennat, fixé à l'article 6 de la Constitution.","Élysée, Constitution","https://www.elysee.fr/la-presidence/la-constitution-de-la-cinquieme-republique"],
+["Un président peut faire trois mandats d'affilée.",false,"L'article 6 de la Constitution limite à deux mandats consécutifs.","Élysée, Constitution","https://www.elysee.fr/la-presidence/la-constitution-de-la-cinquieme-republique"],
+["Il faut au moins 500 parrainages d'élus pour être candidat.",true,"Sans ces 500 signatures, pas de nom sur la liste officielle.","Vie publique","https://www.vie-publique.fr/election-presidentielle-2027-regles-du-scrutin-role-du-president"],
+["Il faut avoir au moins 35 ans pour se présenter à la présidentielle.",false,"Il suffit d'avoir 18 ans, et de remplir les autres conditions.","info.gouv.fr","https://www.info.gouv.fr/grand-dossier/chacun-pour-tous/election-presidentielle-2027-comment-participer-au-vote"],
+["Un même électeur peut voter pour deux personnes avec deux procurations faites en France.",false,"Le jour du vote, une seule procuration faite en France par mandataire.","Service-Public","https://www.service-public.gouv.fr/particuliers/vosdroits/F1604"],
+["La personne qui vote à ta place doit être inscrite dans la même commune que toi.",false,"Elle peut être inscrite ailleurs, mais doit se rendre dans ton bureau de vote.","Ministère de l'Intérieur","https://www.elections.interieur.gouv.fr/comprendre-elections/foire-aux-questions/faq-je-vote-par-procuration"],
+["Pour gagner dès le 1er tour, il faut plus de la moitié des suffrages exprimés.",true,"C'est la majorité absolue. Sinon, les deux premiers s'affrontent au 2nd tour.","Vie publique","https://www.vie-publique.fr/election-presidentielle-2027-regles-du-scrutin-role-du-president"],
+["Le Premier ministre est élu directement par les Français.",false,"Il est nommé par le président de la République (article 8).","Élysée, Constitution","https://www.elysee.fr/la-presidence/la-constitution-de-la-cinquieme-republique"],
+["Le président de la République peut dissoudre l'Assemblée nationale.",true,"C'est l'article 12 de la Constitution, avec des limites (pas deux fois en moins d'un an).","Élysée, Constitution","https://www.elysee.fr/la-presidence/la-constitution-de-la-cinquieme-republique"],
+["Si tu as fait ton recensement à 16 ans, tu es inscrit d'office sur les listes à 18 ans.",true,"Oui, dans la commune du recensement. Si tu as déménagé depuis, inscris-toi dans la nouvelle.","Service-Public","https://www.service-public.gouv.fr/particuliers/vosdroits/N47"]
+];
+
 /* ======================= UTILITAIRES ======================= */
 const $ = s=>document.querySelector(s);
 /* Navigation au clavier ou au doigt : sert à montrer l'anneau de focus seulement quand il est utile */
@@ -1497,7 +1610,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-privacy]'))ret
   <p id="gcstate"></p>
   <button type="button" class="btn ghost" id="gcopt"></button>
   <h3>Ce qui reste sur ton téléphone</h3>
-  <p>Pour te simplifier la vie, l'appli garde quelques réglages <b>uniquement dans ton navigateur</b> : tes réponses au Match, ton profil « Pour toi », l'onglet ouvert, la story déjà vue, le message d'accueil déjà lu, le bandeau d'installation masqué et ton choix de thème (jour/nuit). Personne d'autre n'y a accès, et tu peux tout effacer ici :</p>
+  <p>Pour te simplifier la vie, l'appli garde quelques réglages <b>uniquement dans ton navigateur</b> : tes réponses au Match, ton profil « Pour toi », l'onglet ouvert, la story déjà vue, le message d'accueil déjà lu, le bandeau d'installation masqué, ton choix de thème (jour/nuit), tes parties au mot du jour et ta liste « Prêt à voter ». Personne d'autre n'y a accès, et tu peux tout effacer ici :</p>
   <button type="button" class="btn" id="wipe">Effacer mes données</button>
   <h3 style="margin-top:18px">Mentions légales</h3>
   <p><b>Éditeur :</b> La Prez 27 est édité à titre non professionnel par un particulier, qui a communiqué son identité à l'hébergeur (article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique). Projet indépendant, non partisan, sans publicité ni but commercial, lié à aucun candidat, parti ou média, et sans aucun financement.</p>
@@ -1514,6 +1627,129 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-privacy]'))ret
   $('#gcopt').onclick=()=>{store.set('p27nocount',!store.get('p27nocount',false));gcUI();toast(store.get('p27nocount',false)?'Tes visites ne seront plus comptées':'Merci !')};
 });
 
+/* ======================= JEUX ======================= */
+const melange=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const partager=(text,ok)=>{if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text}).catch(()=>{});else copy(text,ok||'Résultat copié')};
+const jourParis=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',dateStyle:'short'}).format(new Date());
+/* --- Le mot du jour --- */
+const MOT=(()=>{
+  let d,mot,def,g=[],cur='';
+  const G=$('#motg'),K=$('#motk'),msg=$('#motmsg'),fin=$('#motfin');
+  const note=(w,m)=>{const r=Array(w.length).fill('a'),reste={};for(let i=0;i<m.length;i++){if(w[i]===m[i])r[i]='b';else reste[m[i]]=(reste[m[i]]||0)+1}
+    for(let i=0;i<m.length;i++)if(r[i]!=='b'&&reste[w[i]]){r[i]='m';reste[w[i]]--}return r};
+  const gagne=()=>g.includes(mot),fini=()=>gagne()||g.length>=6;
+  const NOM={b:'bien placée',m:'mal placée',a:'absente'};
+  const draw=()=>{
+    G.style.setProperty('--n',mot.length);let out='';
+    for(let l=0;l<6;l++){const w=g[l]||(l===g.length&&!fini()?cur:''),r=g[l]?note(g[l],mot):null;
+      for(let i=0;i<mot.length;i++)out+=`<span class="wc${r?' '+r[i]:w[i]?' on':''}">${w[i]||''}${r?`<span class="sr"> ${NOM[r[i]]}</span>`:''}</span>`}
+    G.innerHTML=out;
+    const best={},rang={a:1,m:2,b:3};g.forEach(w=>note(w,mot).forEach((s,i)=>{if(!best[w[i]]||rang[s]>rang[best[w[i]]])best[w[i]]=s}));
+    K.querySelectorAll('[data-k]').forEach(b=>{if(b.dataset.k.length===1){const s=best[b.dataset.k];b.className='kk'+(s?' '+s:'');b.setAttribute('aria-label',b.dataset.k+(s?', '+NOM[s]:''))}});
+    K.hidden=fini();
+    if(!fini()){fin.innerHTML='';return}
+    const st=store.get('p27motS',{s:0});
+    fin.innerHTML=`<div class="card jres"><b>${gagne()?`Trouvé en ${g.length} essai${g.length>1?'s':''} !`:'Raté pour cette fois'}</b><p class="jword">${mot}</p><p>${def}</p><p class="src">${st.s>1?`Série en cours : ${st.s} jours. `:''}Nouveau mot demain.</p><button type="button" class="btn" id="motsh">Partager mon résultat</button></div>`;
+    $('#motsh').onclick=()=>partager(`La Prez 27, le mot du ${ld(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} : ${gagne()?g.length:'X'}/6\n`+g.map(w=>note(w,mot).map(s=>s==='b'?'\u{1F7E9}':s==='m'?'\u{1F7E8}':'\u2B1C').join('')).join('\n')+'\nhttps://laprez27.fr/#jeu-mot');
+  };
+  const open=()=>{
+    const n=jourParis(),i=Math.round((Date.parse(n+'T00:00:00Z')-Date.parse('2026-12-26T00:00:00Z'))/864e5),x=MOTS[((i%MOTS.length)+MOTS.length)%MOTS.length];
+    if(n!==d||x[0]!==mot){d=n;[mot,def]=x;cur='';const s=store.get('p27mot',null);g=s&&s.d===d&&s.w===mot?s.g:[];msg.textContent=''}
+    $('#motinfo').textContent=`Un mot de l'élection en ${mot.length} lettres, 6 essais, sans les accents.`;draw();
+  };
+  const tape=k=>{
+    if(!mot||fini())return;
+    if(k==='ok'){if(cur.length<mot.length){msg.textContent=`Il faut ${mot.length} lettres.`;return}
+      g.push(cur);cur='';store.set('p27mot',{d,w:mot,g});
+      if(fini()){const st=store.get('p27motS',{s:0}),hier=new Date(Date.parse(d+'T00:00:00Z')-864e5).toISOString().slice(0,10);if(st.d!==d)store.set('p27motS',{d,s:gagne()?(st.d===hier?st.s+1:1):0});if(gagne())burst()}
+      msg.textContent=fini()?(gagne()?'Bravo, mot trouvé.':`C'était ${mot}.`):`Essai ${g.length} : ${g[g.length-1].split('').map((c,i)=>c+' '+NOM[note(g[g.length-1],mot)[i]]).join(', ')}.`;}
+    else if(k==='del'){cur=cur.slice(0,-1);msg.textContent=''}
+    else if(cur.length<mot.length){cur+=k;msg.textContent=''}
+    draw();
+  };
+  K.innerHTML=['AZERTYUIOP','QSDFGHJKLM','WXCVBN'].map((r,i)=>`<div class="kr">${i===2?'<button type="button" class="kk large" data-k="ok">OK</button>':''}${[...r].map(c=>`<button type="button" class="kk" data-k="${c}">${c}</button>`).join('')}${i===2?'<button type="button" class="kk large" data-k="del" aria-label="Effacer">⌫</button>':''}</div>`).join('');
+  K.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)tape(b.dataset.k)});
+  document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.defaultPrevented||!$('#v-jeux').classList.contains('on')||$('#jeu-mot-p').hidden||document.querySelector('dialog[open],.modal.on,.sv.on'))return;
+    const t=e.target.closest?e.target.closest('a,button,input,textarea'):null;
+    if(e.key==='Enter'){if(!t){e.preventDefault();tape('ok')}}else if(e.key==='Backspace'){e.preventDefault();tape('del')}
+    else{const c=e.key.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();if(/^[A-Z]$/.test(c))tape(c)}});
+  return {open};
+})();
+/* --- Deux quiz : Qui propose ça ? et Vrai ou faux --- */
+const quiz=(box,cfg)=>{
+  let L,i,score,done;
+  const start=()=>{L=cfg.tirage();i=0;score=0;done=false;show()};
+  const show=()=>{const q=L[i],o=cfg.choix(q);done=false;
+    box.innerHTML=`<p class="jstep">Question ${i+1} sur ${L.length}</p><div class="card qcard">${cfg.enonce(q)}</div><div class="qopts${o.length===2?' duo':''}">${o.map(([v,t])=>`<button type="button" class="qopt" data-v="${v}">${t}</button>`).join('')}</div><div class="qfb" role="status" aria-live="polite"></div>`};
+  const end=()=>{const t=cfg.partage(score,L.length);
+    box.innerHTML=`<div class="card jres"><b>Ton score</b><p class="jword">${score}/${L.length}</p><p>${score===L.length?'Sans faute.':score>=L.length/2?'Bien joué.':'Rejoue, les réponses rentrent vite.'}</p><div class="jacts"><button type="button" class="btn" data-sh>Partager</button><button type="button" class="btn ghost" data-re>Rejouer</button></div></div>`;
+    box.querySelector('[data-sh]').onclick=()=>partager(t);box.querySelector('[data-re]').onclick=start;box.querySelector('[data-re]').focus({preventScroll:true});if(score===L.length)burst()};
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('.qopt');
+    if(b&&!done){done=true;const q=L[i],bon=cfg.bonne(q),ok=b.dataset.v===bon;if(ok)score++;
+      box.querySelectorAll('.qopt').forEach(x=>{x.disabled=true;if(x.dataset.v===bon)x.classList.add('bon');else if(x===b)x.classList.add('faux')});
+      box.querySelector('.qfb').innerHTML=`<div class="card"><b>${ok?'Bonne réponse':'Raté'}</b>${cfg.explique(q)}</div><button type="button" class="btn" data-nx>${i+1<L.length?'Question suivante':'Voir mon score'}</button>`;
+      const n=box.querySelector('[data-nx]');n.focus({preventScroll:true});n.scrollIntoView({block:'nearest',behavior:RMO()?'auto':'smooth'});return}
+    if(e.target.closest('[data-nx]')){i++;i<L.length?show():end();scrollTo({top:0,behavior:'instant'})}
+  });
+  return {open:()=>{if(!L)start()}};
+};
+const parNom=(a,b)=>sn(by(a)).localeCompare(sn(by(b)),'fr');
+const QUI=quiz($('#quiz-qui'),{
+  /* une mesure par candidat : chacun apparaît autant que les autres */
+  tirage:()=>melange(MAIN.map(m=>melange(QUIPROPOSE.filter(x=>x[0]===m))[0]).filter(Boolean)),
+  choix:q=>[q[0],...melange(MAIN.filter(m=>m!==q[0])).slice(0,3)].sort(parNom).map(id=>[id,by(id).n]),
+  bonne:q=>q[0],
+  enonce:q=>`<small>${THEMES[q[1]]}</small><p>${q[2]}</p>`,
+  explique:q=>`<p>C'est une proposition de ${by(q[0]).n}. <a href="#candidat-${q[0]}">Voir sa fiche et ses sources</a></p>`,
+  partage:(s,n)=>`La Prez 27, « Qui propose ça ? » : ${s}/${n}. Et toi ? https://laprez27.fr/#jeu-qui`
+});
+const VF=quiz($('#quiz-vf'),{
+  tirage:()=>melange(VRAIFAUX).slice(0,8),
+  choix:()=>[['v','Vrai'],['f','Faux']],
+  bonne:q=>q[1]?'v':'f',
+  enonce:q=>`<p>${q[0]}</p>`,
+  explique:q=>`<p>${q[2]} <a href="${q[4]}" target="_blank" rel="noopener">${q[3]}</a></p>`,
+  partage:(s,n)=>`La Prez 27, « Vrai ou faux » sur le vote : ${s}/${n}. Et toi ? https://laprez27.fr/#jeu-vf`
+});
+/* --- Prêt à voter --- */
+const PRET=(()=>{
+  const E=[["Je suis inscrit sur les listes électorales",'Vérifie sur <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/N47" target="_blank" rel="noopener">service-public.gouv.fr</a> (inscription jusqu\'au 5 mars 2027).'],
+    ["Je connais mon bureau de vote",'Il est indiqué sur ta carte électorale et avec la vérification d\'inscription.'],
+    ["J'ai une pièce d'identité avec photo",'Obligatoire dans les communes de 1 000 habitants et plus.'],
+    ["J'ai noté les deux dates",'Le 11 et le 25 avril 2027 (la veille dans certains territoires d\'outre-mer).'],
+    ["Je serai là, ou ma procuration est prévue",'Demande sur <a href="https://www.maprocuration.gouv.fr" target="_blank" rel="noopener">maprocuration.gouv.fr</a>, au plus tard le vendredi avant chaque tour.']];
+  let v=store.get('p27pret',[]);const box=$('#pret'),btn=$('#pbadge');
+  box.innerHTML=E.map(([t,d],i)=>`<div class="chk card"><label><input type="checkbox" data-i="${i}"${v[i]?' checked':''}><span>${t}</span></label><p class="src">${d}</p></div>`).join('');
+  const maj=()=>{const n=E.filter((x,i)=>v[i]).length;$('#pbar').style.width=n/E.length*100+'%';btn.disabled=n<E.length;$('#pmsg').textContent=n<E.length?`${n} étape${n>1?'s':''} sur ${E.length}`:'Tout est prêt.'};
+  box.addEventListener('change',e=>{const c=e.target.closest('[data-i]');if(!c)return;v[+c.dataset.i]=c.checked;store.set('p27pret',v);maj();if(c.checked&&!btn.disabled)burst()});
+  $('#pcal').onclick=()=>icsDL();
+  btn.onclick=async()=>{
+    const J=(w,n)=>`${w} ${n}px Jakarta, sans-serif`,I=(w,n)=>`${w} ${n}px Inter, sans-serif`;
+    try{await Promise.all([J(800,150),J(700,50),I(500,40)].map(f=>document.fonts.load(f,'Éa9')));await document.fonts.ready}catch(e){}
+    const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+    const txt=(t,X,Y,f,c)=>{x.font=f;x.fillStyle=c||'#fff';x.textAlign='center';x.fillText(t,X,Y)};
+    const glow=(cx,cy,r,c)=>{const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,c);g.addColorStop(1,c.replace(/[\d.]+\)$/,'0)'));x.fillStyle=g;x.fillRect(0,0,W,H)};
+    x.fillStyle='#0e1033';x.fillRect(0,0,W,H);glow(1000,140,820,'rgba(43,53,255,.55)');glow(60,1800,900,'rgba(224,33,63,.34)');
+    txt('La Prez 27',540,230,J(800,56));
+    x.fillStyle='#2b35ff';x.beginPath();x.arc(540,640,210,0,Math.PI*2);x.fill();
+    x.strokeStyle='#fff';x.lineWidth=38;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(445,645);x.lineTo(515,715);x.lineTo(645,570);x.stroke();
+    txt('Mon vote',540,1050,J(800,150));txt('est prêt',540,1215,J(800,150));
+    txt('Présidentielle 2027',540,1350,I(500,46),'#a9aecd');txt('11 et 25 avril',540,1440,J(700,62));
+    txt('Et le tien ? laprez27.fr',540,1740,J(700,50));
+    const url=cv.toDataURL('image/jpeg',.92),msg='Mon vote est prêt pour la présidentielle 2027. Et le tien ? https://laprez27.fr/#jeu-pret';
+    $('#sheet').innerHTML=`<button type="button" class="x" id="mx" aria-label="Fermer">×</button><h2 id="mtitle">Ton badge</h2><p class="src">Sur téléphone : touche « Partager », ou appuie longtemps sur l'image pour l'enregistrer.</p><img class="shimg" src="${url}" width="1080" height="1920" alt="Badge : mon vote est prêt, présidentielle 2027, 11 et 25 avril"><div class="acts"><button type="button" class="btn" id="bsh">Partager</button></div>`;
+    $('#modal').classList.add('on');$('#sheet').scrollTop=0;$('#mx').onclick=()=>$('#modal').classList.remove('on');$('#mx').focus({preventScroll:true});
+    $('#bsh').onclick=async()=>{try{const b=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.92)),f=new File([b],'mon-vote-est-pret.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:msg});else partager(msg,'Texte copié')}catch(e){if(!e||e.name!=='AbortError')toast('Partage impossible ici : appui long sur l\'image')}};
+  };
+  maj();return {open:maj};
+})();
+/* Affiche le menu ou le jeu demandé */
+const openJeu=k=>{const p={mot:MOT,qui:QUI,vf:VF,pret:PRET}[k];
+  document.querySelectorAll('#v-jeux .jeu-p').forEach(e=>e.hidden=e.id!==(p?`jeu-${k}-p`:'jmenu'));
+  $('#jback').setAttribute('href',p?'#jeux':'#brief');$('#jback').textContent=p?'← Tous les jeux':'← Retour';
+  if(p)p.open();};
+
 /* ======================= ROUTAGE ======================= */
 const VIEWS=['brief','candidats','positions','match','actus','sondages','voter']; /* même ordre que la barre et les sous-onglets : sert au sens des transitions et au glissé d'une rubrique à l'autre */
 const SUBS=['echiquier','pourtoi','themes','duel'];
@@ -1527,7 +1763,7 @@ setSub(sub);
  $('#faqlist').innerHTML=FAQ.map(([g,qs])=>`<h2 class="fg">${g}</h2>`+qs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')).join('');
  const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.flatMap(([,qs])=>qs.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:strip(a)}})))});document.head.appendChild(ld);}
 const HOME_TITLE=document.title;
-const TITLES={brief:'Brief',candidats:'Candidats',positions:'Positions',match:'Match',sondages:'Sondages',actus:'Actus',voter:'Voter'};
+const TITLES={brief:'Brief',candidats:'Candidats',positions:'Positions',match:'Match',sondages:'Sondages',actus:'Actus',voter:'Voter',jeux:'Jeux'};
 const route=()=>{
   let h=location.hash.slice(1)||'brief';let cid=null,aid=null;
   if(h.startsWith('candidat-')){cid=h.slice(9);h='candidats'}
@@ -1536,15 +1772,17 @@ const route=()=>{
   const asheet=!!aid&&mob;
   const meth=h==='methode',faq=h==='faq',rsl=h==='resultats';if(meth||faq||rsl)h='voter';
   if(SUBS.includes(h)){setSub(h);h='positions'}
-  if(!VIEWS.includes(h))h='brief';
+  const jeu=h==='jeux'?'':h.startsWith('jeu-')?h.slice(4):null;
+  if(jeu!==null)h='jeux';else if(!VIEWS.includes(h))h='brief';
   let vis=aid&&!mob?'article':meth?'methode':faq?'faq':rsl?'resultats':h;
-  const ALLV=[...VIEWS,'article','methode','faq','resultats'],wasModal=$('#modal').classList.contains('on')||$('#amodal').classList.contains('on');
+  const ALLV=[...VIEWS,'article','methode','faq','resultats','jeux'],wasModal=$('#modal').classList.contains('on')||$('#amodal').classList.contains('on');
   if(cid||asheet){const cur=ALLV.find(v=>$('#v-'+v).classList.contains('on'));if(cur){vis=cur;h=cur==='article'?'actus':(cur==='methode'||cur==='faq'||cur==='resultats')?'voter':cur}}
+  if(jeu!==null)openJeu(jeu);
   else baseHash=location.hash||'#brief';
   const prevI=ALLV.findIndex(v=>$('#v-'+v).classList.contains('on')),newI=ALLV.indexOf(vis);
   document.documentElement.dataset.dir=prevI<0||prevI===newI?'':(newI>prevI?'r':'l');
   ALLV.forEach(v=>$('#v-'+v).classList.toggle('on',v===vis));
-  const navH={positions:'candidats',sondages:'actus'}[h]||h;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navH)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const navH={positions:'candidats',sondages:'actus',jeux:'brief'}[h]||h;document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+navH)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $('#ptitle').textContent=meth?'Notre méthode':faq?'FAQ':rsl?'Résultats':TITLES[h]; document.title=aid&&NB[aid]?NB[aid].h+" · La Prez 27":meth?"Notre méthode · La Prez 27":faq?"Questions fréquentes sur la présidentielle 2027 · La Prez 27":rsl?"Résultats de la présidentielle 2027 · La Prez 27":vis==='brief'?HOME_TITLE:TITLES[h]+" · La Prez 27";
   movePill();
   if(cid)openC(cid);else $('#modal').classList.remove('on');
@@ -1601,6 +1839,23 @@ route();gcCount();requestAnimationFrame(reveal);
   for(let i=0;i<n;i++){const f=document.createElement('i'),gros=i%3===0,t=gros?10+Math.random()*7:4+Math.random()*4,d=10+Math.random()*10;if(gros)f.className='flocon';
    f.style.cssText=`left:${((i+Math.random())/n*100).toFixed(1)}%;width:${t.toFixed(1)}px;height:${t.toFixed(1)}px;opacity:${(.55+Math.random()*.4).toFixed(2)};animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random()*d).toFixed(1)}s;--x:${(Math.random()*90-45).toFixed(0)}px`;neige.appendChild(f)}
   document.body.appendChild(neige);setTimeout(()=>neige.remove(),reste)}}
+/* Feu d'artifice du 1er janvier 2027 (heure de Paris), à la place de la neige. Test : ajouter ?test-feu à l'adresse. */
+{const d0=Date.parse('2027-01-01T00:00:00+01:00'),test=/[?&]test-feu/.test(location.search);
+ const feu=()=>{
+  if(RMO()){toast('Bonne année 2027 !');return}
+  const cv=document.createElement('canvas'),t=document.createElement('div');cv.className='feu';cv.setAttribute('aria-hidden','true');t.className='feu-txt';t.setAttribute('role','status');document.body.append(cv,t);t.textContent='Bonne année 2027';
+  const r=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*r;cv.height=H*r;const x=cv.getContext('2d');x.scale(r,r);
+  const cs=['#2b35ff','#ff3d55','#e3a21a','#22c55e','#e0628d','#8b5cf6'];let P=[],prochain=0,debut=null,avant=0;
+  const pas=ts=>{if(debut===null){debut=ts;avant=ts}const age=ts-debut,k=Math.min(3,(ts-avant)/16.7);avant=ts;
+    if(age<6500&&age>=prochain){prochain=age+380;const cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.4),c=cs[Math.floor(Math.random()*cs.length)],v=2.4+Math.random()*2;
+      for(let i=0;i<44;i++){const a=i/44*Math.PI*2,s=v*(.55+Math.random()*.55);P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c,v:1})}}
+    x.clearRect(0,0,W,H);
+    P=P.filter(p=>p.v>0);P.forEach(p=>{p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.035*k;p.vx*=Math.pow(.98,k);p.v-=.012*k;x.globalAlpha=Math.max(0,p.v);x.strokeStyle=p.c;x.lineWidth=2.5;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*3,p.y-p.vy*3);x.stroke()});
+    if(age<8500)requestAnimationFrame(pas);else{cv.remove();t.remove()}};
+  requestAnimationFrame(pas);
+ };
+ const now=Date.now();
+ if(test||(now>=d0&&now<d0+864e5))setTimeout(feu,700);else if(now<d0&&d0-now<2e9)setTimeout(feu,d0-now)}
 /* Message d'accueil, affiché une seule fois (première visite) */
 if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.userAgent)){store.set('p27hello','1');setTimeout(()=>{
   $('#sheet').innerHTML=`<div class="hello"><div class="hh"><img src="icon.svg" alt="" width="56" height="56"><div><h2 id="mtitle">Bienvenue sur La Prez 27</h2><span>La présidentielle 2027, simplement.</span></div></div><ul><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>À quoi ça sert</b>L'essentiel de la campagne en 30 secondes par jour : actus, sondages expliqués, propositions des candidats et ce qu'elles changent pour toi. Le Match te dit de qui tu es proche.</div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg></span><div><b>Neutre, promis</b>Même traitement pour tous les candidats, aucun parti derrière. Chaque info renvoie à sa source. <a href="#methode" id="hmeth">Notre méthode</a></div></li><li><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M12 15.5v.01"/></svg></span><div><b>Une erreur ?</b>Une info fausse, une source pas fiable, un oubli : viens me voir, je corrige.</div></li></ul><button type="button" class="btn" id="hok">C'est parti</button><p class="hf">Sans pub · sans compte · sans cookie</p></div>`;
@@ -1610,8 +1865,8 @@ if(!store.get('p27hello','')&&!navigator.webdriver&&!/Headless/.test(navigator.u
 let sx=null,sy=0;
 /* Un élément qui défile de côté (carrousel, pilules…) garde le glissé pour lui : pas de changement de rubrique */
 const hScroll=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX))return true}return false};
-document.addEventListener('touchstart',e=>{/* Match : un geste raté à côté de la carte ne doit jamais faire quitter le quiz */if(e.touches.length>1||$('#v-match').classList.contains('on')||$('#modal').classList.contains('on')||$('#amodal').classList.contains('on')||$('#sv').classList.contains('on')||e.target.closest('.chips,.deck,.scroll,table,input,select,textarea,.tabbar,#hemi,.flash,.t-tldr,#une,#nextstep,.hflt,.seg,.rsw,.live,dialog')||hScroll(e.target)){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.6)return;if($('#v-article').classList.contains('on')){if(dx>0)location.hash='actus';return}if(['methode','faq','resultats'].some(v=>$('#v-'+v).classList.contains('on'))){if(dx>0)location.hash='voter';return}const cur=VIEWS.findIndex(v=>$('#v-'+v).classList.contains('on'));const nx=cur+(dx<0?1:-1);if(nx>=0&&nx<VIEWS.length)location.hash=VIEWS[nx]},{passive:true});
+document.addEventListener('touchstart',e=>{/* Match : un geste raté à côté de la carte ne doit jamais faire quitter le quiz */if(e.touches.length>1||$('#v-match').classList.contains('on')||$('#modal').classList.contains('on')||$('#amodal').classList.contains('on')||$('#sv').classList.contains('on')||e.target.closest('.chips,.deck,.scroll,table,input,select,textarea,.tabbar,#hemi,.flash,.t-tldr,#une,#nextstep,.hflt,.seg,.rsw,.live,.jeu,dialog')||hScroll(e.target)){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx)*.6)return;if($('#v-article').classList.contains('on')){if(dx>0)location.hash='actus';return}if(['methode','faq','resultats'].some(v=>$('#v-'+v).classList.contains('on'))){if(dx>0)location.hash='voter';return}if($('#v-jeux').classList.contains('on')){if(dx>0)location.hash=location.hash==='#jeux'?'brief':'jeux';return}const cur=VIEWS.findIndex(v=>$('#v-'+v).classList.contains('on'));const nx=cur+(dx<0?1:-1);if(nx>=0&&nx<VIEWS.length)location.hash=VIEWS[nx]},{passive:true});
 /* ===== Dates clés dans l'agenda du téléphone (.ics fabriqué sur place, rien n'est envoyé) ===== */
 const ICS_EV=[['20270305',"Dernier jour pour s'inscrire sur les listes électorales","En ligne sur service-public.fr, en mairie ou par courrier. Vérifie ton inscription : service-public.fr (Interroger sa situation électorale).",'-P7D'],
   ['20270411',"Présidentielle : 1er tour","Pense à ta pièce d'identité. Absent ? La procuration (maprocuration.gouv.fr) se demande au plus tard le vendredi 9 avril à minuit.",'-P1D'],

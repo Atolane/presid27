@@ -84,3 +84,13 @@ Ces consignes ont été reconstituées le 25 décembre 2026 à partir du `README
 - `--mise-en-page` seulement pour un changement de mise en page demandé, ou une date ou un chiffre écrit en dur devenu faux.
 - Après un changement voulu d'`app.css` : augmenter le numéro `app.css?v=N` dans `index.html`.
 - Pas de `light-dark()` en CSS ni de `(?<=…)` / `(?<!…)` dans les expressions régulières (anciens iPhone).
+
+## 7. Jeux (#jeux)
+
+Données dans le bloc `DONNÉES` d'`index.html` ; le garde-fou les contrôle.
+
+- `QUIPROPOSE` : **à vérifier à chaque changement de position** d'un des 8 candidats de `MAIN`. Même nombre de mesures par candidat, et aucune mesure portée aussi par un autre des huit.
+- `VRAIFAUX` : règles du vote et de l'institution, chacune avec une source officielle. À corriger si une règle change (dates, procuration, inscription).
+- `MOTS` : un mot par jour à partir du 26 décembre 2026, en boucle. Ajouter les nouveaux mots à la fin, sans réordonner.
+- La liste « Prêt à voter » cite la date limite d'inscription et les dates du vote en dur (code des jeux) : à corriger avec `--mise-en-page` si elles changent.
+- Aucun jeu ne classe les candidats ni ne dit à quelqu'un pour qui voter.

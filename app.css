@@ -421,14 +421,15 @@ ul.th li b{display:block;font:700 14px/1.3 var(--ft);margin-bottom:4px;color:var
 /* =====================================================================
    BRIEF
    ===================================================================== */
-.bh{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;grid-template-areas:"match" "ess" "hemi" "rep" "une"}
+.bh{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;grid-template-areas:"match" "ess" "jeux" "hemi" "rep" "une"}
 .t-match{grid-area:match}.t-ess{grid-area:ess}.t-hemi{grid-area:hemi}.t-rep{grid-area:rep}.t-une{grid-area:une}
+.t-jeux{grid-area:jeux}
 .t-count,.t-next{display:none!important}
 @media(min-width:768px){
-  .bh{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;grid-template-areas:"match match match match match match match ess ess ess ess ess" "hemi hemi hemi hemi hemi hemi hemi hemi hemi hemi hemi hemi" "rep rep rep rep rep rep rep rep rep rep rep rep" "une une une une une une une une une une une une"}
+  .bh{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;grid-template-areas:"match match match match match match match ess ess ess ess ess" "jeux jeux jeux jeux jeux jeux jeux jeux jeux jeux jeux jeux" "hemi hemi hemi hemi hemi hemi hemi hemi hemi hemi hemi hemi" "rep rep rep rep rep rep rep rep rep rep rep rep" "une une une une une une une une une une une une"}
 }
 @media(min-width:1024px){
-  .bh{gap:20px;grid-template-areas:"match match match match match match match ess ess ess ess ess" "hemi hemi hemi hemi hemi hemi hemi hemi rep rep rep rep" "une une une une une une une une une une une une"}
+  .bh{gap:20px;grid-template-areas:"match match match match match match match ess ess ess ess ess" "jeux jeux jeux jeux jeux jeux jeux jeux jeux jeux jeux jeux" "hemi hemi hemi hemi hemi hemi hemi hemi rep rep rep rep" "une une une une une une une une une une une une"}
 }
 
 /* Carte Match : l'appel à l'action principal */
@@ -1030,3 +1031,49 @@ details.step[open],.macc[open],.faq details[open],.why2[open]{box-shadow:var(--s
 /* Chiffres à chasse fixe partout où l'on compare des nombres. À garder en dernier : « font » remet cette propriété à zéro. */
 .big,.kv b,.cand .pl,.tick b,.updb small,.jtop,.jtop b,.rep>b,.row>b,.row+.src,.rsv,.stats b,.qc .n,.sn,.dlab,.dlab b,.r>b,.axis,.lv b,.neul b,#psum,#psum span,#agg td,#hemi text,.nums span,.fh i,.tm-badge span,.tl time,.meta time,.fmeta2 time,.corl time,.pmini,.fsrc,.src,.rep .src,#seeres,#feedbtn,#agall{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Jeux (#jeux) ===== */
+.jwrap{max-width:560px;margin:0 auto}
+.jh{font:800 clamp(24px,6vw,30px)/1.15 var(--ft);margin:4px 0 8px}
+.jlist{display:grid;gap:12px;margin-top:16px}
+.jstep{margin:0 0 8px;color:var(--mute);font-size:13px;font-weight:600}
+.qcard small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.qcard p{margin:0;font:700 19px/1.35 var(--ft)}
+.qopts{display:grid;gap:10px;margin-top:14px}
+.qopts.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qopt{min-height:52px;padding:10px 14px;border-radius:var(--r2);border:1px solid var(--line2);background:var(--card);color:var(--ink);font:600 16px/1.3 var(--fb);cursor:pointer}
+.qopt:disabled{cursor:default;color:var(--ink);opacity:.65}
+.qopt.bon,.qopt.faux{opacity:1;border-width:2px}
+.qopt.bon{border-color:#1a8a4a;background:var(--okh)}
+.qopt.bon::after{content:" ✓"}
+.qopt.faux{border-color:var(--redt);background:var(--redbg)}
+.qopt.faux::after{content:" ✗"}
+.qfb .card{margin-top:14px}
+.qfb .card p{margin:6px 0 0}
+.qfb .btn{width:100%;margin-top:12px}
+.jres{text-align:center;margin-top:14px}
+.jres p{margin:8px 0}
+.jres .btn{margin-top:8px}
+.jword{font:800 34px/1.1 var(--ft);letter-spacing:.04em}
+.jacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.jmsg{min-height:22px;margin:10px 0;text-align:center;font-weight:600;font-size:14px}
+.wg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,48px));justify-content:center;gap:5px}
+.wc{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:2px solid var(--line2);border-radius:var(--r3);background:var(--card);font:800 clamp(18px,5.5vw,24px)/1 var(--ft)}
+.wc.on{border-color:var(--mute)}
+.wc.b,.kk.b{background:#187a41;border-color:#187a41;color:#fff}
+.wc.m,.kk.m{background:#f2c14e;border-color:#f2c14e;color:#0e1033}
+.wc.a,.kk.a{background:#5b6075;border-color:#5b6075;color:#fff}
+.kb3{display:grid;gap:6px;touch-action:manipulation}
+.kr{display:flex;gap:4px;justify-content:center}
+.kk{flex:1 1 0;min-width:0;max-width:48px;height:50px;padding:0;border-radius:8px;border:1px solid var(--line2);background:var(--soft2);color:var(--ink);font:700 16px/1 var(--fb);cursor:pointer}
+.kk.large{flex:1.7 1 0;max-width:80px}
+.pbar{height:10px;border-radius:999px;background:var(--soft2);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--blue);border-radius:inherit;transition:width .35s var(--e)}
+.chk{margin-bottom:10px;padding:14px 16px}
+.chk label{display:flex;align-items:center;gap:12px;min-height:32px;font-weight:700;cursor:pointer}
+.chk input{width:24px;height:24px;flex:none;accent-color:var(--blue)}
+.chk p{margin:4px 0 0 36px}
+.feu{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+.feu-txt{position:fixed;left:50%;top:28%;transform:translateX(-50%);z-index:61;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:999px;background:var(--card);border:1px solid var(--line2);box-shadow:var(--sh3);text-align:center;font:800 clamp(24px,7vw,44px)/1.15 var(--ft);color:var(--ink)}
+@media(max-height:700px){.wg{grid-template-columns:repeat(var(--n),minmax(0,40px))}.wc{font-size:18px}.kk{height:44px}}
+@media print{.feu,.feu-txt{display:none}}
