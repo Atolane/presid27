@@ -1077,3 +1077,21 @@ details.step[open],.macc[open],.faq details[open],.why2[open]{box-shadow:var(--s
 .feu-txt{position:fixed;left:50%;top:28%;transform:translateX(-50%);z-index:61;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:999px;background:var(--card);border:1px solid var(--line2);box-shadow:var(--sh3);text-align:center;font:800 clamp(24px,7vw,44px)/1.15 var(--ft);color:var(--ink)}
 @media(max-height:700px){.wg{grid-template-columns:repeat(var(--n),minmax(0,40px))}.wc{font-size:18px}.kk{height:44px}}
 @media print{.feu,.feu-txt{display:none}}
+
+/* Vidéos des actus : rien ne se charge avant l'accord */
+.vid{margin:20px 0}
+.vid .vbox{border-radius:var(--r2);overflow:hidden}
+.vid .vplay{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;aspect-ratio:16/9;border:0;border-radius:var(--r2);background:linear-gradient(135deg,#0e1033,#2b35ff);color:#fff;cursor:pointer;font:inherit;padding:14px}
+.vid .vplay span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.18);font-size:22px}
+.vid .vplay b{font:700 17px/1.2 var(--ft)}
+.vid .vplay small{font-size:13px;opacity:.85}
+.vid .vask{padding:18px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--card);font-size:14.5px;line-height:1.55}
+.vid .vask p{margin:0 0 10px}
+.vid .vbtns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.vid .vbtns .btn{flex:1 1 140px}
+.vid .vmore{margin:0;font-size:13px}
+.vid .vframe{aspect-ratio:16/9;background:#000;border-radius:var(--r2);overflow:hidden}
+.vid iframe{display:block;width:100%;height:100%;border:0}
+.vid .lnk{margin-top:8px}
+.vid figcaption{margin-top:8px;font-size:13px;color:var(--mut)}
+.vtag{margin-left:8px;font-size:12px;font-weight:700;white-space:nowrap}

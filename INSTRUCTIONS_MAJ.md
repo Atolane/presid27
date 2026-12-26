@@ -94,3 +94,12 @@ Données dans le bloc `DONNÉES` d'`index.html` ; le garde-fou les contrôle.
 - `MOTS` : un mot par jour à partir du 26 décembre 2026, en boucle. Ajouter les nouveaux mots à la fin, sans réordonner.
 - La liste « Prêt à voter » cite la date limite d'inscription et les dates du vote en dur (code des jeux) : à corriger avec `--mise-en-page` si elles changent.
 - Aucun jeu ne classe les candidats ni ne dit à quelqu'un pour qui voter.
+
+## 8. Vidéos des actus (champ `v`)
+
+- Facultatif : `v:['identifiant YouTube','chaîne','titre court']`, à placer juste avant `s:` dans l'actu. Lecteur au clic, rien à changer ailleurs.
+- Chaînes publiques uniquement : franceinfo, France 24, Public Sénat, LCP.
+- Vérifier la chaîne avant d'ajouter : lire `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json` et contrôler `author_name` et `title`. Si la lecture échoue, pas de vidéo.
+- La vidéo doit traiter le sujet de l'actu. Dans le doute, pas de vidéo. Ne jamais inventer un identifiant.
+- Retirer le champ `v` d'une vidéo supprimée ou bloquée.
+- Le lecteur, le texte d'accord et les mentions légales ne changent pas lors d'une mise à jour de contenu.

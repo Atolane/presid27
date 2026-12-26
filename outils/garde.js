@@ -60,6 +60,7 @@ module.exports = ({ miseEnPage = false } = {}) => {
 
   const ids = new Set();
   D.NEWS.forEach((n, i) => {
+    if (n.v !== undefined && !(Array.isArray(n.v) && /^[\w-]{11}$/.test(n.v[0]) && ['franceinfo', 'France 24', 'Public Sénat', 'LCP'].includes(n.v[1]) && typeof n.v[2] === 'string' && !/[<>"`]/.test(n.v[2]))) E('actu ' + n.id, "vidéo invalide : v:['identifiant YouTube (11 caractères)','franceinfo | France 24 | Public Sénat | LCP','titre sans guillemets droits ni < >']");
     const o = 'actu ' + (n.id || '#' + (i + 1));
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(n.id || '')) E(o, 'id absent ou incorrect (minuscules sans accents, chiffres et tirets)');
     if (ids.has(n.id)) E(o, 'id en double'); ids.add(n.id);

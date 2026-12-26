@@ -14,7 +14,7 @@ Une appli web pour suivre la **présidentielle française 2027** (1er tour le 11
 | **Match** | Un quiz à swiper : 50 affirmations tirées des programmes, ton classement de proximité avec les 8 principaux candidats, et une image format story pour partager ton résultat |
 | **Jeux** | Le mot du jour, « Qui propose ça ? », « Vrai ou faux » sur le vote et la liste « Prêt à voter » avec son badge (#jeux, accès depuis l'accueil). Données : `MOTS`, `QUIPROPOSE`, `VRAIFAUX` |
 | **Sondages** | Fourchettes du 1er tour, moyennes des agrégateurs, seconds tours testés et l'humeur du pays |
-| **Actus** | Uniquement les infos majeures, chacune avec un résumé et un « pourquoi c'est important » |
+| **Actus** | Uniquement les infos majeures, chacune avec un résumé et un « pourquoi c'est important ». Certaines ont une vidéo d'une chaîne publique (champ `v`), lue par YouTube sans cookie et seulement après accord |
 | **Voter** | L'agenda complet jusqu'au second tour, le mode d'emploi du vote (inscription, procuration, parrainages) et le dico de la campagne |
 
 ## Principes
