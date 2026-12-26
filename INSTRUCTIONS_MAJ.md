@@ -61,6 +61,7 @@ Ces consignes ont été reconstituées le 25 décembre 2026 à partir du `README
 - **Fiche technique obligatoire** pour tout sondage repris (loi du 19 juillet 1977) : institut, commanditaire, dates, échantillon, marge d'erreur. La mention reste visible sous chaque sondage.
 - Un baromètre de popularité est aussi un sondage : même fiche.
 - **Veille et jour du vote** (du samedi 0 h au lundi 0 h, heure de Paris : 10-11 avril et 24-25 avril 2027) : aucun sondage ni commentaire de sondage. L'appli les masque toute seule ; ne rien ajouter qui en parle. Test : `?test-blackout`.
+- **Veille et jour du vote, par prudence** (code électoral, article L49) : ne publier aucune actu de campagne ni nouvelle vidéo.
 - **Aucun résultat ni estimation avant dimanche 20 h** (code électoral, article L52-2). `RESULTS` ne se remplit qu'après.
 
 ## 4. Sources autorisées
