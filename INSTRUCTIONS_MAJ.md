@@ -12,7 +12,7 @@ Ces consignes ont été reconstituées le 25 décembre 2026 à partir du `README
 - **Rien d'inventé** : aucune position, aucun chiffre, aucune date ni citation sans source lue. Sans source lisible, on ne publie pas.
 - Ne jamais supprimer ni modifier `CNAME`, `sw.js`, `manifest.webmanifest`, `og.png`, le dossier `fonts/` ni les icônes.
 - Travailler uniquement sur la branche `main`, sans toucher aux branches `refonte-v9` et `sauvegarde-avant-v9`.
-- Aucune ressource externe, avec une seule exception voulue par l'éditeur : la mesure d'audience GoatCounter (fonction `gcCount`, vers presid27.goatcounter.com). Ne pas la retirer, ne pas la modifier, n'ajouter aucun autre outil de mesure. Tally reste un simple lien.
+- Aucune ressource externe, avec deux exceptions voulues par l'éditeur : les vidéos YouTube des actus, chargées seulement après accord au clic (§ 8), et la mesure d'audience GoatCounter (fonction `gcCount`, vers presid27.goatcounter.com). Ne pas retirer GoatCounter, ne pas la modifier, n'ajouter aucun autre outil de mesure. Tally reste un simple lien.
 - Ne pas toucher au code de masquage des sondages (`BLK` / blackout), au message d'accueil, à la page « Notre méthode » (`#methode`) ni aux mentions légales.
 - Pas de photos de presse ni de logos de médias.
 - Le site de référence est **laprez27.fr** : ne pas republier de copie ailleurs. Ne pas toucher au dépôt `presid27-redirection`.
@@ -29,7 +29,7 @@ Ces consignes ont été reconstituées le 25 décembre 2026 à partir du `README
    - extrême droite (Le Pen et RN, Zemmour) ;
    - gouvernement, Parlement, justice, règles de l'élection, jeunesse et études ;
    - nouveaux sondages (Commission des sondages, instituts).
-3. **Actus** (`NEWS`, ajoutées en tête) : `id` court et unique, `d` (date), `g` (rubrique), `h` (titre), `t` (résumé), `w` (pourquoi c'est important), `s` (sources). Uniquement les infos majeures. Ne jamais retirer une actu ni changer un `id`.
+3. **Actus** (`NEWS`, ajoutées en tête) : `id` court et unique, `d` (date), `g` (rubrique), `h` (titre), `t` (résumé), `w` (pourquoi c'est important), `s` (sources). Uniquement les infos majeures. Ne jamais retirer une actu ni changer un `id`. **Pour chaque nouvelle actu, chercher une vidéo (voir § 8).**
 4. **Flash info** (`TICKER`) : 4 ou 5 titres de 55 caractères au plus. Le 1er, seul affiché, est l'info la plus importante et mène à `#actu-<id>`.
 5. **En-tête** : `UPDATED` au format `'AAAA-MM-JJTHH:MM'`, heure de Paris, jamais dans le futur. La pastille J- est automatique.
 6. **Story** (`STORY`) : date du jour, 4 à 6 écrans ; le 1er donne le J-, le dernier renvoie au Match.
@@ -43,7 +43,7 @@ Ces consignes ont été reconstituées le 25 décembre 2026 à partir du `README
 11. `node outils/neutralite.js` : si un camp est nettement moins cité, rechercher de nouveau son actu (sans rien inventer).
 12. Tout commiter (`index.html`, `candidats/`, `404.html`, `sitemap.xml`) : « Mise à jour du matin (ou du soir) du <date> : <sujets> ». Puis `git pull --rebase && git push` (en session Claude : `git -c push.negotiate=true push`).
 13. Vérifier sur laprez27.fr que la nouvelle heure « À jour » s'affiche.
-14. **Résumé** : ce qui a été ajouté, les sondages, ce qui n'a pas pu être vérifié, les sources.
+14. **Résumé** : ce qui a été ajouté, les actus restées sans vidéo, les sondages, ce qui n'a pas pu être vérifié, les sources.
 
 ## 2. Vérification du dimanche (en plus)
 
@@ -97,7 +97,8 @@ Données dans le bloc `DONNÉES` d'`index.html` ; le garde-fou les contrôle.
 
 ## 8. Vidéos des actus (champ `v`)
 
-- Facultatif : `v:['identifiant YouTube','chaîne','titre court']`, à placer juste avant `s:` dans l'actu. Lecteur au clic, rien à changer ailleurs.
+- **Obligatoire : chercher une vidéo pour chaque nouvelle actu.** Si aucune ne correspond au sujet, ne pas en mettre et publier l'actu sans vidéo.
+- Format : `v:['identifiant YouTube','chaîne','titre court']`, à placer juste avant `s:` dans l'actu. Lecteur au clic, rien à changer ailleurs.
 - Chaînes publiques uniquement : franceinfo, France 24, Public Sénat, LCP.
 - Vérifier la chaîne avant d'ajouter : lire `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json` et contrôler `author_name` et `title`. Si la lecture échoue, pas de vidéo.
 - La vidéo doit traiter le sujet de l'actu. Dans le doute, pas de vidéo. Ne jamais inventer un identifiant.
