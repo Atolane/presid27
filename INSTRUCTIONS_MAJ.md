@@ -99,7 +99,9 @@ Données dans le bloc `DONNÉES` d'`index.html` ; le garde-fou les contrôle.
 
 - **Obligatoire : chercher une vidéo pour chaque nouvelle actu.** Si aucune ne correspond au sujet, ne pas en mettre et publier l'actu sans vidéo.
 - Format : `v:['identifiant YouTube','chaîne','titre court']`, à placer juste avant `s:` dans l'actu. Lecteur au clic, rien à changer ailleurs.
-- Chaînes publiques uniquement : franceinfo, France 24, Public Sénat, LCP, et les antennes « ici » de France Télévisions (`author_name` commençant par « France TV - ICI » ; noter la chaîne « ici » suivi de la région, avec l'apostrophe ’).
+- **Chaînes publiques en priorité** : franceinfo, France 24, Public Sénat, LCP, et les antennes « ici » de France Télévisions (`author_name` commençant par « France TV - ICI » ; noter la chaîne « ici » suivi de la région, avec l'apostrophe ’).
+- **Sinon, médias d'information reconnus**, privés compris, avec la même règle pour tous les candidats : RFI, AFP, Euronews, TF1 INFO, LCI, BFMTV, BFM Business, CNEWS, Le Figaro, Le Monde, Le Parisien, Libération, Les Echos, Ouest-France (liste contrôlée par `outils/garde.js`).
+- Reportage ou annonce seulement : pas d'éditorial, de chronique, de débat ni de titre d'opinion. Jamais la chaîne d'un candidat ou d'un parti.
 - Vérifier la chaîne avant d'ajouter : lire `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json` et contrôler `author_name` et `title`. Si la lecture échoue, pas de vidéo.
 - La vidéo doit traiter le sujet de l'actu. Dans le doute, pas de vidéo. Ne jamais inventer un identifiant.
 - Retirer le champ `v` d'une vidéo supprimée ou bloquée.
