@@ -407,7 +407,7 @@
 <script>
 {
 /* ======================= DONNÉES (à mettre à jour) ======================= */
-const UPDATED = '2026-12-27T22:21'; /* date et heure de la dernière mise à jour, heure de Paris */
+const UPDATED = '2026-12-28T21:45'; /* date et heure de la dernière mise à jour, heure de Paris */
 const ELECTION = new Date(2027,3,11); /* 1er tour (le mois commence à 0 : 3 = avril) */
 const ELECTION2 = new Date(2027,3,25); /* 2nd tour */
 const BLOCS = {eg:['Extrême gauche','#8e1b2e'],g:['Gauche','#e0628d'],c:['Centre','#e3a21a'],d:['Droite','#3a6fd8'],ed:['Extrême droite','#5a45c8'],x:['Non classés','#6b6f8f']};
@@ -702,9 +702,9 @@ const Q = [
  {th:'Jeunesse et éducation',s:'TikTok doit rester autorisé en France.',c:'TikTok est une application de vidéos courtes appartenant au groupe chinois ByteDance. Certains pays l\'ont restreinte, en invoquant la sécurité des données ou la protection des jeunes.',p:{glucksmann:-1}},
 ];
 const AGG = [
- ['Sondax','27 déc.',31.3,18.0,16.4,'https://sondax.fr/'],
+ ['Sondax','28 déc.',31.3,18.0,16.4,'https://sondax.fr/'],
  ['PrésiTracker','21 déc.',32.6,18.3,17.4,'https://presitracker.fr/'],
- ['Votons','27 déc.',30.7,17.7,14.7,'https://votons-2027.fr/sondages'],
+ ['Votons','28 déc.',30.7,17.7,14.7,'https://votons-2027.fr/sondages'],
 ];
 /* Fiches techniques des sondages repris (obligatoire : institut, commanditaire, dates, échantillon, marge d'erreur).
    me = marge d'erreur ; quand l'institut ne la publie pas, elle est calculée par référence à la méthode aléatoire (calc:1). */
@@ -863,6 +863,15 @@ const GLOSS = [
  ['Inéligibilité','Interdiction, décidée par un juge, de se présenter à une élection pendant une durée donnée.'],
 ];
 const NEWS = [
+{id:"cuba-frappes-candidats",d:'2026-12-28',g:"Campagne",h:"Frappes américaines sur Cuba : les candidats réagissent",
+ t:"Donald Trump a annoncé lundi des frappes américaines contre Cuba. Emmanuel Macron a déploré une action « menée en violation du droit international ». Les candidats qui ont réagi critiquent l'opération, avec des demandes différentes. Jean-Luc Mélenchon veut que la France saisisse l'ONU et juge que le gouvernement « fait honte à la France » ; Fabien Roussel réclame une action immédiate ; Raphaël Glucksmann dénonce « la politique de la canonnière ». Pour Gabriel Attal, « se désoler par tweet » condamne à l'impuissance. Édouard Philippe et Dominique de Villepin veulent que le Conseil de sécurité de l'ONU soit saisi. Bruno Retailleau juge que rien ne justifie l'opération « en l'état ». David Lisnard appelle à une médiation internationale. Marine Le Pen demande à la France de condamner les frappes, sans pour autant absoudre le régime cubain. Le soir, LFI et le PCF ont organisé des rassemblements.",
+ w:"Le président de la République est le chef des armées et pèse sur la politique étrangère : ces réactions montrent comment les candidats envisagent ce rôle face à une crise.",
+ v:["VooHh720k3k", "franceinfo", "Cuba : les réactions à la frappe américaine"],
+ s:[["Arab News (dépêche AFP), les réactions en France", "https://www.arabnews.fr/france/cuba-macron-d%C3%A9plore-une-action-en-violation-du-droit-international-3001023"], ["LCP, la classe politique réagit", "https://lcp.fr/actualites/frappe-unilaterale-folie-meurtriere-crime-la-classe-politique-francaise-condamne-l"], ["Euronews, les réactions françaises", "https://fr.euronews.com/2026/12/28/glucksmann-bompard-loiseau-premieres-reactions-francaises-a-la-frappe-americaine-sur-cuba"], ["Boursorama (AFP), les rassemblements à Paris", "https://www.boursorama.com/actualite-economique/actualites/plusieurs-centaines-de-manifestants-a-paris-en-soutien-a-la-resistance-cubaine-15e7a68d07996c7790cad93bc7abe92d"]]},
+{id:"lisnard-septennat-propositions",d:'2026-12-28',g:"Programmes",h:"Lisnard veut revenir au septennat",
+ t:"Dans un entretien à la revue Le Grand Continent, David Lisnard dit vouloir rétablir un mandat présidentiel de sept ans, renouvelable une fois, et gouverner largement par ordonnances dès l'été 2027. Il veut aussi interdire le Syndicat de la magistrature, qu'il juge contraire à l'impartialité de la justice, tout en restant favorable au droit des magistrats de se syndiquer. Sur le voile, il écarte une interdiction générale dans la rue mais veut l'interdire aux petites filles dans l'espace public. Il laisse enfin entendre, sans le confirmer, qu'il pourrait démissionner s'il n'obtenait pas la majorité absolue à l'Assemblée.",
+ w:"Aujourd'hui, le mandat présidentiel dure cinq ans. Revenir à sept ans demanderait de modifier la Constitution.",
+ s:[["Boursorama (AFP), Lisnard pour le retour du septennat", "https://www.boursorama.com/actualite-economique/actualites/lisnard-pour-retablir-le-septennat-renouvelable-une-fois-7e54768bcad22b94910b68a1c34e11eb"], ["Le JDD, Lisnard étoffe son programme", "https://www.lejdd.fr/politique/septennat-ordonnances-voile-david-lisnard-etoffe-son-programme-pour-2027-192402"]]},
  {id:'villepin-tribune-120-soutiens',d:'2026-12-27',g:'Campagne',h:"120 personnalités signent une tribune pour Villepin",t:"Dans La Tribune Dimanche, 120 personnes appellent à la victoire de Dominique de Villepin : 63 élus et responsables politiques et 57 membres de la société civile, dont le double médaillé olympique de taekwondo Pascal Gentil et l'historien Michel Fourcade. Ils mettent en avant son expérience du gouvernement et citent cinq priorités : justice sociale, réussite pour tous, écologie, démocratie et service public.",w:"Une tribune de soutien n'est pas un parrainage officiel : pour figurer sur le bulletin, il faut 500 signatures d'élus d'ici le 5 mars.",s:[['BFMTV, la tribune de soutien à Dominique de Villepin','https://www.bfmtv.com/politique/elections/presidentielle/le-seul-a-pouvoir-incarner-une-alternative-120-personnalites-de-la-politique-et-de-la-societe-civile-signent-une-tribune-demandant-la-victoire-de-dominique-de-villepin-en-2027_AN-202612270086.html']]},
  {id:'tribune-militants-ps-glucksmann',d:'2026-12-26',g:'Campagne',h:"140 militants PS critiquent Glucksmann sur LFI et le RN",t:"Dans une tribune publiée samedi par Libération, 140 adhérents du Parti socialiste, dont des élus locaux et d'anciens maires, reprochent à Raphaël Glucksmann d'avoir renvoyé dos à dos Jean-Luc Mélenchon et Marine Le Pen lors de son meeting du 6 décembre. Ils parlent d'une « erreur stratégique » et d'une « faute morale » et défendent l'union de la gauche et des écologistes. Le candidat PS-Place publique avait justifié ses propos en désignant l'extrême droite comme la menace principale, sans retirer la comparaison.",w:"La façon de se situer face à LFI ne fait pas l'unanimité dans le propre camp du candidat, à un peu plus de trois mois du premier tour.",s:[['Le JDD, la tribune des 140 militants socialistes','https://www.lejdd.fr/politique/faute-morale-glucksmann-ulcere-140-militants-socialistes-en-renvoyant-dos-a-dos-melenchon-et-le-pen-192360'],['HuffPost (Yahoo), la tribune et la réponse de Glucksmann','https://fr.news.yahoo.com/sport/tribune-parue-liberation-140-militants-084225400.html']]},
  {id:'teddy-riner-premier-meeting-guadeloupe',d:'2026-12-26',g:'Campagne',h:"Teddy Riner tient son premier meeting en Guadeloupe",t:"Candidat depuis le 9 novembre, le judoka a tenu samedi 26 décembre en Guadeloupe son premier meeting de campagne, devant plus de 400 personnes selon l'AFP. Il a répondu aux critiques sur ses débuts difficiles, évoqué l'accès à l'eau, le coût de la vie et la pollution au chlordécone, et plaidé pour « une France qui n'oublie aucun de ses territoires ». Il avait dit à France-Antilles et France-Guyane vouloir régler le problème de l'eau en trois ans, pour 2 à 2,5 milliards d'euros. Il est attendu lundi en Martinique et mardi en Guyane.",w:"C'est son premier grand meeting, après des départs dans son équipe début décembre. Il lui faut toujours 500 parrainages d'élus d'ici le 5 mars pour figurer sur le bulletin.",v:['w6Asia0aCog','BFMTV',"En Guadeloupe, Teddy Riner passe à l’offensive pour son premier meeting"],s:[['AFP (Boursorama), le premier meeting','https://www.boursorama.com/actualite-economique/actualites/teddy-riner-en-guadeloupe-defend-sa-candidature-lors-de-son-premier-meeting-5ca5d344cfa4ebc8ba731bd5efbc9bf0'],['France-Guyane, entretien avec Teddy Riner','https://www.franceguyane.fr/actualite/fil-info/teddy-riner-on-ne-peut-pas-promettre-aux-ultramarins-et-ne-rien-faire-derriere-1104240.php'],['Outre-mer La 1ère, l’annonce du déplacement','https://la1ere.franceinfo.fr/presidentielle-2027-teddy-riner-attendu-en-guadeloupe-pour-son-premier-meeting-de-campagne-1770344.html']]},
@@ -973,19 +982,19 @@ const NEWS = [
 ];
 /* Bandeau défilant : 4 à 5 titres très courts (moins de 55 caractères), les plus importants du moment */
 const TICKER = [
- ['Campagne',"Glucksmann critiqué par 140 militants PS",'#actu-tribune-militants-ps-glucksmann'],
- ['Campagne',"Villepin : 120 personnalités signent pour lui",'#actu-villepin-tribune-120-soutiens'],
- ['Campagne',"Teddy Riner a tenu son premier meeting",'#actu-teddy-riner-premier-meeting-guadeloupe'],
- ['Campagne',"Mélenchon revendique 550 000 soutiens",'#actu-voeux-noel-melenchon-parrainages'],
- ['Jeunesse',"18 ans mi-avril ? Pour certains, 2nd tour seulement",'#actu-vote-18-ans-nouvelles-dates'],
+ ["Campagne", "Cuba : les candidats critiquent les frappes", "#actu-cuba-frappes-candidats"],
+ ["Programmes", "Lisnard veut rétablir le septennat", "#actu-lisnard-septennat-propositions"],
+ ["Campagne", "Glucksmann critiqué par 140 militants PS", "#actu-tribune-militants-ps-glucksmann"],
+ ["Campagne", "Villepin : 120 personnalités signent pour lui", "#actu-villepin-tribune-120-soutiens"],
+ ["Jeunesse", "18 ans mi-avril ? Pour certains, 2nd tour seulement", "#actu-vote-18-ans-nouvelles-dates"]
 ]
 /* STORY : n = id d'une actu de NEWS (le bouton « Voir plus » ouvre sa page) ; sinon go = rubrique */
-const STORY = {d:'2026-12-27', slides:[
- {k:"Dimanche 27 décembre",h:"J-105 avant le 1er tour",t:"Ton point présidentielle en 30 secondes. Tape à droite pour avancer, à gauche pour revenir.",bg:'#2b35ff'},
- {k:"Gauche",h:"Glucksmann critiqué chez lui",t:"140 militants PS lui reprochent d'avoir mis Mélenchon et Le Pen sur le même plan. Il désigne l'extrême droite comme la menace principale.",bg:'#c2456e',n:'tribune-militants-ps-glucksmann'},
- {k:"Soutiens",h:"Une tribune pour Villepin",t:"120 personnalités, dont 63 élus et responsables politiques, appellent à sa victoire.",bg:'#0e1033',n:'villepin-tribune-120-soutiens'},
- {k:"Campagne",h:"Riner en meeting",t:"Premier meeting en Guadeloupe : le judoka répond aux critiques sur ses débuts difficiles.",bg:'#2b35ff',n:'teddy-riner-premier-meeting-guadeloupe'},
- {k:"Jeunesse",h:"18 ans en avril ?",t:"Si tu es né entre le 11 et le 24 avril 2009, tu pourras voter au second tour seulement. Vérifie ton inscription.",bg:'#0e1033',n:'vote-18-ans-nouvelles-dates'},
+const STORY = {d:'2026-12-28', slides:[
+ {"k": "Lundi 28 décembre", "h": "J-104 avant le 1er tour", "t": "Ton point présidentielle en 30 secondes. Tape à droite pour avancer, à gauche pour revenir.", "bg": "#2b35ff"},
+ {"k": "Monde", "h": "Frappes sur Cuba", "t": "Les candidats qui ont réagi critiquent l'attaque américaine, mais ne demandent pas tous la même chose à la France.", "bg": "#c2456e", "n": "cuba-frappes-candidats"},
+ {"k": "Programmes", "h": "Le retour du septennat ?", "t": "David Lisnard veut un mandat de sept ans au lieu de cinq, et gouverner largement par ordonnances.", "bg": "#0e1033", "n": "lisnard-septennat-propositions"},
+ {"k": "Gauche", "h": "Glucksmann critiqué chez lui", "t": "140 militants PS lui reprochent d'avoir mis Mélenchon et Le Pen sur le même plan.", "bg": "#2b35ff", "n": "tribune-militants-ps-glucksmann"},
+ {"k": "Jeunesse", "h": "18 ans en avril ?", "t": "Si tu es né entre le 11 et le 24 avril 2009, tu pourras voter au second tour seulement. Vérifie ton inscription.", "bg": "#0e1033", "n": "vote-18-ans-nouvelles-dates"},
  {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"50 affirmations, cinq minutes, et tu sais quels candidats pensent comme toi.",bg:'#c2456e',go:'#match',cta:"Faire le Match"},
 ]};
 /* Ce que ça change pour toi : mesures par profil et par candidat (absent = rien de précis trouvé) */
