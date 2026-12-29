@@ -407,7 +407,7 @@
 <script>
 {
 /* ======================= DONNÉES (à mettre à jour) ======================= */
-const UPDATED = '2026-12-28T21:45'; /* date et heure de la dernière mise à jour, heure de Paris */
+const UPDATED = '2026-12-29T10:04'; /* date et heure de la dernière mise à jour, heure de Paris */
 const ELECTION = new Date(2027,3,11); /* 1er tour (le mois commence à 0 : 3 = avril) */
 const ELECTION2 = new Date(2027,3,25); /* 2nd tour */
 const BLOCS = {eg:['Extrême gauche','#8e1b2e'],g:['Gauche','#e0628d'],c:['Centre','#e3a21a'],d:['Droite','#3a6fd8'],ed:['Extrême droite','#5a45c8'],x:['Non classés','#6b6f8f']};
@@ -802,7 +802,7 @@ const AGENDA = [
  ['2026-12-21','21-22 déc.','Emmanuel Macron au Liban, auprès des soldats français de la Finul : il propose une nouvelle mission multinationale','Défense'],
  ['2026-12-21','21 déc.','Budgets 2027 : dernier jour pour saisir le Conseil constitutionnel','Parlement'],
  ['2026-12-23','23 déc.','L\'Élysée avance la présidentielle d\'une semaine : 1er tour le 11 avril, 2nd tour le 25 avril','Élection'],
- ['2026-12-31','31 déc. au plus tard','Décision du Conseil constitutionnel sur les budgets 2027','Parlement'],
+ ['2026-12-30','30 déc.','Conseil constitutionnel : décisions attendues sur les budgets 2027','Parlement'],
  ['2027-01-12','12 janv.','Débat proposé aux quatre candidats de la droite et du centre par 187 parlementaires (à confirmer)','Campagne'],
  ['2027-01-15','15 janv.','Grand Oral de la jeunesse : les candidats face aux étudiants, à La Villette','Campagne'],
  ['2027-01-18','18 janv.','Parcoursup : ouverture des vœux, jusqu\'au 11 mars','Jeunesse'],
@@ -863,6 +863,15 @@ const GLOSS = [
  ['Inéligibilité','Interdiction, décidée par un juge, de se présenter à une élection pendant une durée donnée.'],
 ];
 const NEWS = [
+{id:"trump-repond-macron-cuba",d:'2026-12-29',g:"Politique",h:"Cuba : Trump s'en prend à Macron",
+ t:"Après avoir déploré lundi les frappes américaines sur Cuba, Emmanuel Macron a été pris à partie par Donald Trump sur son réseau Truth Social. Le président américain l'a invité à se concentrer sur la « Révolution française » qui, selon lui, semble se dérouler en ce moment, et pas sur Cuba. Mardi, l'entourage du chef de l'État a défendu une position « très claire », selon franceinfo.",
+ w:"La personne élue en avril héritera de la relation avec Washington : la politique étrangère est l'un des premiers domaines du président.",
+ v:["elK5lWdu4YU", "franceinfo", "Cuba : Trump répond à Macron"],
+ s:[["franceinfo, la réponse de l'entourage de Macron", "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/la-preuve-que-notre-reaction-n-est-pas-si-anodine-apres-les-critiques-de-donald-trump-l-entourage-d-emmanuel-macron-defend-une-position-tres-claire-sur-cuba_8348234.html"], ["CNEWS, le message de Donald Trump", "https://www.cnews.fr/monde/2026-12-29/frappes-americaines-contre-cuba-donald-trump-tacle-emmanuel-macron-et-lui"]]},
+{id:"conseil-constitutionnel-budgets-mercredi",d:'2026-12-29',g:"Parlement",h:"Budget 2027 : le Conseil constitutionnel doit trancher mercredi",
+ t:"Le Conseil constitutionnel doit se prononcer mercredi 30 décembre sur les budgets 2027 de l'État et de la Sécurité sociale, selon une source proche du dossier citée par l'AFP. Il a été saisi onze fois : sept fois sur le budget de l'État et quatre sur celui de la Sécu, par la gauche, la droite, des députés du centre, l'extrême droite et le gouvernement lui-même. Sont notamment contestés l'imposition des indemnités de licenciement et de rupture conventionnelle, la fin anticipée de contrats de rachat d'électricité solaire et, par la gauche, la « taxe lapin » sur les rendez-vous médicaux manqués.",
+ w:"Le Conseil peut retirer certaines mesures sans annuler tout le budget. Les deux textes doivent être promulgués avant la fin de l'année.",
+ s:[["MoneyVox (dépêche AFP), les décisions attendues", "https://www.moneyvox.fr/actu/111909/budgets-les-decisions-du-conseil-constitutionnel-attendues-mercredi"], ["LCP, la suite du budget", "https://lcp.fr/actualites/budget-et-maintenant-la-balle-est-au-conseil-constitutionnel-447217"]]},
 {id:"cuba-frappes-candidats",d:'2026-12-28',g:"Campagne",h:"Frappes américaines sur Cuba : les candidats réagissent",
  t:"Donald Trump a annoncé lundi des frappes américaines contre Cuba. Emmanuel Macron a déploré une action « menée en violation du droit international ». Les candidats qui ont réagi critiquent l'opération, avec des demandes différentes. Jean-Luc Mélenchon veut que la France saisisse l'ONU et juge que le gouvernement « fait honte à la France » ; Fabien Roussel réclame une action immédiate ; Raphaël Glucksmann dénonce « la politique de la canonnière ». Pour Gabriel Attal, « se désoler par tweet » condamne à l'impuissance. Édouard Philippe et Dominique de Villepin veulent que le Conseil de sécurité de l'ONU soit saisi. Bruno Retailleau juge que rien ne justifie l'opération « en l'état ». David Lisnard appelle à une médiation internationale. Marine Le Pen demande à la France de condamner les frappes, sans pour autant absoudre le régime cubain. Le soir, LFI et le PCF ont organisé des rassemblements.",
  w:"Le président de la République est le chef des armées et pèse sur la politique étrangère : ces réactions montrent comment les candidats envisagent ce rôle face à une crise.",
@@ -982,18 +991,18 @@ const NEWS = [
 ];
 /* Bandeau défilant : 4 à 5 titres très courts (moins de 55 caractères), les plus importants du moment */
 const TICKER = [
+ ["Politique", "Cuba : Trump s'en prend à Macron", "#actu-trump-repond-macron-cuba"],
+ ["Parlement", "Budget 2027 : décision du Conseil mercredi", "#actu-conseil-constitutionnel-budgets-mercredi"],
  ["Campagne", "Cuba : les candidats critiquent les frappes", "#actu-cuba-frappes-candidats"],
  ["Programmes", "Lisnard veut rétablir le septennat", "#actu-lisnard-septennat-propositions"],
- ["Campagne", "Glucksmann critiqué par 140 militants PS", "#actu-tribune-militants-ps-glucksmann"],
- ["Campagne", "Villepin : 120 personnalités signent pour lui", "#actu-villepin-tribune-120-soutiens"],
  ["Jeunesse", "18 ans mi-avril ? Pour certains, 2nd tour seulement", "#actu-vote-18-ans-nouvelles-dates"]
 ]
 /* STORY : n = id d'une actu de NEWS (le bouton « Voir plus » ouvre sa page) ; sinon go = rubrique */
-const STORY = {d:'2026-12-28', slides:[
- {"k": "Lundi 28 décembre", "h": "J-104 avant le 1er tour", "t": "Ton point présidentielle en 30 secondes. Tape à droite pour avancer, à gauche pour revenir.", "bg": "#2b35ff"},
- {"k": "Monde", "h": "Frappes sur Cuba", "t": "Les candidats qui ont réagi critiquent l'attaque américaine, mais ne demandent pas tous la même chose à la France.", "bg": "#c2456e", "n": "cuba-frappes-candidats"},
- {"k": "Programmes", "h": "Le retour du septennat ?", "t": "David Lisnard veut un mandat de sept ans au lieu de cinq, et gouverner largement par ordonnances.", "bg": "#0e1033", "n": "lisnard-septennat-propositions"},
- {"k": "Gauche", "h": "Glucksmann critiqué chez lui", "t": "140 militants PS lui reprochent d'avoir mis Mélenchon et Le Pen sur le même plan.", "bg": "#2b35ff", "n": "tribune-militants-ps-glucksmann"},
+const STORY = {d:'2026-12-29', slides:[
+ {"k": "Mardi 29 décembre", "h": "J-103 avant le 1er tour", "t": "Ton point présidentielle en 30 secondes. Tape à droite pour avancer, à gauche pour revenir.", "bg": "#2b35ff"},
+ {"k": "Monde", "h": "Trump répond à Macron", "t": "Après les frappes sur Cuba, le président américain invite Emmanuel Macron à s'occuper de la France.", "bg": "#c2456e", "n": "trump-repond-macron-cuba"},
+ {"k": "Budget", "h": "Verdict attendu mercredi", "t": "Le Conseil constitutionnel doit dire quelles mesures du budget 2027 sont conformes à la Constitution.", "bg": "#0e1033", "n": "conseil-constitutionnel-budgets-mercredi"},
+ {"k": "Campagne", "h": "Cuba dans la campagne", "t": "Les candidats qui ont réagi critiquent les frappes, mais ne demandent pas tous la même chose à la France.", "bg": "#2b35ff", "n": "cuba-frappes-candidats"},
  {"k": "Jeunesse", "h": "18 ans en avril ?", "t": "Si tu es né entre le 11 et le 24 avril 2009, tu pourras voter au second tour seulement. Vérifie ton inscription.", "bg": "#0e1033", "n": "vote-18-ans-nouvelles-dates"},
  {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"50 affirmations, cinq minutes, et tu sais quels candidats pensent comme toi.",bg:'#c2456e',go:'#match',cta:"Faire le Match"},
 ]};
