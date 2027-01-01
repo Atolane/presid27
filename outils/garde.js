@@ -106,7 +106,7 @@ module.exports = ({ miseEnPage = false } = {}) => {
   D.TICKER.forEach((t, i) => { const o = 'Flash info ' + (i + 1); texte(o, t[1]); if (t[1] && t[1].length > 60) E(o, `titre trop long (${t[1].length} caractères, 55 au plus)`); if (/^#actu-/.test(t[2] || '')) { if (!ids.has(t[2].slice(6))) E(o, `lien mort : ${t[2]}`) } else if (!i) E(o, 'le 1er titre, seul affiché, doit mener à une actu (#actu-<id>)'); if (t[3] && !D.POLLS[t[3]]) E(o, 'fiche introuvable : ' + t[3]) });
 
   /* Match */
-  if (D.Q.length !== 50) E('Match', `${D.Q.length} affirmations au lieu de 50 (les textes de l'appli disent 50)`);
+  if (D.Q.length !== 53) E('Match', `${D.Q.length} affirmations au lieu de 53 (les textes de l'appli disent 53)`);
   D.Q.forEach((q, i) => { const o = 'Match, affirmation ' + (i + 1); texte(o, q.s); texte(o + ', explication', q.c); const p = Object.entries(q.p || {}); if (!p.length) E(o, 'plus aucun candidat n\'a de position : elle ne compte pour personne. Retrouve au moins une position sourcée, ou remplace l\'affirmation par une autre (et change QV)'); p.forEach(([k, v]) => { if (!D.MAIN.includes(k) || (v !== 1 && v !== -1)) E(o, `position incorrecte : ${k} ${v}`) }) });
   D.MAIN.forEach(m => { if (!cid.has(m)) return E('MAIN', 'candidat inconnu : ' + m); const v = D.Q.map(q => (q.p || {})[m]).filter(Boolean), y = v.filter(x => x > 0).length; if (v.length >= 5) { const k = Math.max(y, v.length - y) / v.length; if (k > .6001) A('Match', `${m} : répondre toujours pareil le place à ${Math.round(k * 100)} % (la méthode annonce 60 % au plus)`) } });
   const pages = new Set([...((html.match(/VIEWS\s*=\s*\[([^\]]*)\]/) || [])[1] || '').matchAll(/'(\w+)'/g)].map(x => x[1]));

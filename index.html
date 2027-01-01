@@ -65,7 +65,7 @@
     <a class="tile t-match" href="#match">
       <span class="tm-k">Match</span>
       <h2>Match : de qui <span style="white-space:nowrap">es-tu</span> le plus proche ?</h2>
-      <p class="tm-badge"><span>≈ 5 min</span><span>50 affirmations</span><span>14 thèmes</span></p>
+      <p class="tm-badge"><span>≈ 5 min</span><span>53 affirmations</span><span>14 thèmes</span></p>
       <span class="tm-btn">Faire le Match <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       <span class="tm-deck" aria-hidden="true"><i></i><i></i><i><b>D'accord ?</b></i></span>
     </a>
@@ -170,7 +170,7 @@
 <section class="view" id="v-match" aria-label="Match">
   <h1 class="sr">Match : le quiz de la présidentielle 2027</h1>
   <h2>Match : de qui <span style="white-space:nowrap">es-tu</span> le plus proche ?</h2>
-  <p class="lede">50 affirmations, 14 thèmes, environ 5 minutes. Tes réponses sont comparées aux <b id="mainn">8</b> principaux candidats. Glisse à droite si t'es d'accord, à gauche sinon, et touche <b>« Comprendre la question »</b> si c'est pas clair. Tu peux revenir en arrière et t'arrêter quand tu veux. <a href="#methode" data-to="m-match">Comment c'est calculé</a></p>
+  <p class="lede">53 affirmations, 14 thèmes, environ 5 minutes. Tes réponses sont comparées aux <b id="mainn">8</b> principaux candidats. Glisse à droite si t'es d'accord, à gauche sinon, et touche <b>« Comprendre la question »</b> si c'est pas clair. Tu peux revenir en arrière et t'arrêter quand tu veux. <a href="#methode" data-to="m-match">Comment c'est calculé</a></p>
   <div class="mwrap">
     <div class="mleft">
       <div class="mtop"><button class="undo" id="undo" type="button" aria-label="Revenir à la question précédente" title="Question précédente" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><div class="prog" role="progressbar" aria-label="Avancement du Match" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><i id="prog" style="width:0"></i></div><div class="live" id="live" role="group" aria-label="Classement en direct, 3 premiers"></div></div>
@@ -273,7 +273,7 @@
   <li>Les candidats sans étiquette claire sont placés à part.</li></ul></div>
 
   <div class="mcard"><h2>Le Match</h2>
-  <ul><li><b>50 affirmations</b> sur <b>14 grands thèmes</b> de la campagne, chacune avec une explication neutre (bouton « i ») pour comprendre le sujet sans être orienté.</li>
+  <ul><li><b>53 affirmations</b> sur <b>14 grands thèmes</b> de la campagne, chacune avec une explication neutre (bouton « i ») pour comprendre le sujet sans être orienté.</li>
   <li>La position d'un candidat n'est comptée que s'il s'est <b>exprimé publiquement</b> sur le sujet, d'après une source vérifiable. Sinon, le sujet ne compte pas pour lui.</li>
   <li>Les phrases sont tournées <b>tantôt dans un sens, tantôt dans l'autre</b> : répondre « d'accord » à tout, ou « pas d'accord » à tout, ne place aucun candidat au-dessus de 60 %.</li>
   <li>Le classement suit simplement <b>ton pourcentage d'accord</b> avec chaque candidat, sur les sujets où il a pris position. À pourcentage égal, celui qui a le plus de sujets en commun avec toi passe devant, et l'égalité est signalée.</li>
@@ -628,7 +628,7 @@ const PROGRAMMES = {
  zemmour:['Ses priorités, sur ericzemmour.fr','https://www.ericzemmour.fr/priorites','pas encore publié en entier ; ses cinq priorités et le plan budgétaire de son équipe sont en ligne.'],
 };
 const MAIN = ['lepen','melenchon','lisnard','glucksmann','philippe','attal','retailleau','zemmour'];
-/* Quiz Match : 50 affirmations, 14 thèmes. th = thème, s = affirmation, c = explication neutre (bouton i),
+/* Quiz Match : 53 affirmations, 14 thèmes. th = thème, s = affirmation, c = explication neutre (bouton i),
    p = positions sourcées des candidats (1 d'accord, -1 pas d'accord ; absent = pas de position publique trouvée).
    Les phrases sont tournées tantôt dans un sens, tantôt dans l'autre, pour que répondre « d'accord » partout ne favorise aucun camp. */
 const QV = 'q6-2026-12';
@@ -700,6 +700,9 @@ const Q = [
  {th:'Jeunesse et éducation',s:'L\'État doit payer le permis de conduire des jeunes de 18 ans.',c:'Passer le permis B coûte souvent entre 1 500 et 2 000 €. Des aides existent déjà, par exemple 500 € pour les apprentis.',p:{lepen:1}},
  {th:'Jeunesse et éducation',s:'Le repas au resto U (Crous) devrait coûter 1 € pour tous les étudiants.',c:'Aujourd\'hui, un repas au Crous coûte 3,30 € pour la plupart des étudiants, et 1 € pour les boursiers et les étudiants en difficulté.',p:{melenchon:1}},
  {th:'Jeunesse et éducation',s:'TikTok doit rester autorisé en France.',c:'TikTok est une application de vidéos courtes appartenant au groupe chinois ByteDance. Certains pays l\'ont restreinte, en invoquant la sécurité des données ou la protection des jeunes.',p:{glucksmann:-1}},
+ {th:'Retraites',s:'L\'âge légal de départ à la retraite doit disparaître : seule la durée de cotisation compterait.',c:'L\'âge légal est l\'âge minimum pour partir à la retraite. La durée de cotisation est le nombre d\'années travaillées nécessaires pour toucher une pension complète.',p:{attal:1,philippe:-1,lisnard:-1,lepen:-1,retailleau:-1,melenchon:-1}},
+ {th:'Impôts et dette',s:'Les droits de succession entre parents et enfants doivent être supprimés.',c:'Les droits de succession sont l\'impôt payé sur un héritage. Aujourd\'hui, chaque enfant ne paie rien jusqu\'à 100 000 € reçus de chacun de ses parents.',p:{zemmour:1,lisnard:1,melenchon:-1,glucksmann:-1}},
+ {th:'Immigration',s:'Le droit du sol doit être supprimé.',c:'Le droit du sol permet à un enfant né en France de parents étrangers de devenir français, sous conditions. Sans lui, la nationalité viendrait des parents ou d\'une naturalisation.',p:{lepen:1,zemmour:1,retailleau:1,melenchon:-1}}
 ];
 const AGG = [
  ['Sondax','31 déc.',31.3,18.0,16.4,'https://sondax.fr/'],
@@ -841,7 +844,7 @@ const FAQ = [
  ['La Prez 27', [
   ["Qui fait La Prez 27 ? Le site est-il neutre ?", "C'est un projet personnel, indépendant et gratuit, sans lien avec un candidat, un parti ou un média, sans pub ni financement (il s'appelait Présid'27 jusqu'en décembre 2026). Chaque info vient d'une source reconnue (citée sous l'info), le classement gauche-droite suit la grille officielle du ministère de l'Intérieur, et toutes les règles sont expliquées dans <a href=\"#methode\">Notre méthode</a>."],
   ["Pourquoi les sondages donnent des fourchettes ?", "Un institut teste plusieurs listes de candidats possibles, et le score d'un candidat change selon la liste : on montre le plus bas et le plus haut. La page <a href=\"#sondages\">Sondages</a> explique aussi la moyenne des agrégateurs et la marge d'erreur. Un sondage reste une photo à un instant T, pas une prédiction."],
-  ["Comment marche le Match ? Qui voit mes réponses ?", "Tu réponds à 50 affirmations, et le site calcule ton pourcentage d'accord avec chaque candidat, seulement sur les sujets où il a pris position publiquement. Tes réponses restent sur ton téléphone : personne ne les voit, pas même nous. <a href=\"#match\">Faire le Match</a>"],
+  ["Comment marche le Match ? Qui voit mes réponses ?", "Tu réponds à 53 affirmations, et le site calcule ton pourcentage d'accord avec chaque candidat, seulement sur les sujets où il a pris position publiquement. Tes réponses restent sur ton téléphone : personne ne les voit, pas même nous. <a href=\"#match\">Faire le Match</a>"],
   ["Le site est mis à jour quand ?", "Deux fois par jour : tôt le matin et en fin de soirée, avec l'aide d'une intelligence artificielle qui suit des règles strictes (sources reconnues, neutralité, rien d'inventé). L'heure de la dernière mise à jour est affichée en haut de chaque page."],
   ["J'ai vu une erreur, je fais quoi ?", "Signale-la avec le <a href=\"https://tally.so/r/8NKV75?page=/faq\" target=\"_blank\" rel=\"noopener\">formulaire « Signaler un problème »</a> : une minute, sans compte. Toute erreur vérifiée est corrigée."],
   ["Je peux l'installer comme une appli ?", "Oui. Sur iPhone : dans Safari, bouton Partager puis « Sur l'écran d'accueil ». Sur Android : dans Chrome, menu ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil »."]
@@ -1023,7 +1026,7 @@ const STORY = {d:'2027-01-01', slides:[
  {"k": "Jeunesse", "h": "APL ou avantage fiscal", "t": "À la rentrée 2027, environ 80 000 étudiants pourraient ne plus toucher l'aide au logement. Vérifie si tu es concerné·e.", "bg": "#c2456e", "n": "apl-80000-etudiants"},
  {"k": "Campagne", "h": "Les vœux des candidats", "t": "Renouveau, redressement, rassemblement, paix : chacun donne le ton des 100 derniers jours.", "bg": "#2b35ff", "n": "voeux-candidats-2027"},
  {"k": "Élysée", "h": "Les adieux de Macron", "t": "Pour ses derniers vœux, il défend son bilan et présente le vote comme un « acte de résistance ».", "bg": "#0e1033", "n": "macron-derniers-voeux"},
- {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"50 affirmations, cinq minutes, et tu sais quels candidats pensent comme toi.",bg:'#c2456e',go:'#match',cta:"Faire le Match"},
+ {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"53 affirmations, cinq minutes, et tu sais quels candidats pensent comme toi.",bg:'#c2456e',go:'#match',cta:"Faire le Match"},
 ]};
 /* Ce que ça change pour toi : mesures par profil et par candidat (absent = rien de précis trouvé) */
 const PROFILS = {
