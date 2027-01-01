@@ -38,7 +38,7 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="preload" href="fonts/inter.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/plus-jakarta-sans.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="app.css?v=16">
+<link rel="stylesheet" href="app.css?v=17">
 <script>/* Thème posé avant l'affichage : aucun éclair blanc en mode sombre */(function(){var h=document.documentElement,m='light';try{m=JSON.parse(localStorage.getItem('p27mode2'))||'light'}catch(e){}var d=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);h.dataset.theme=d?'dark':'light';document.querySelector('meta[name=color-scheme]').content=d?'dark':'light';document.querySelector('meta[name=theme-color]').content=d?'#0e1033':'#f8f9fa';if(navigator.standalone===true)h.classList.add('ios-appli')})()</script>
 </head>
 <body>
@@ -1907,20 +1907,49 @@ route();gcCount();requestAnimationFrame(reveal);
   for(let i=0;i<n;i++){const f=document.createElement('i'),gros=i%3===0,t=gros?10+Math.random()*7:4+Math.random()*4,d=10+Math.random()*10;if(gros)f.className='flocon';
    f.style.cssText=`left:${((i+Math.random())/n*100).toFixed(1)}%;width:${t.toFixed(1)}px;height:${t.toFixed(1)}px;opacity:${(.55+Math.random()*.4).toFixed(2)};animation-duration:${d.toFixed(1)}s;animation-delay:-${(Math.random()*d).toFixed(1)}s;--x:${(Math.random()*90-45).toFixed(0)}px`;neige.appendChild(f)}
   document.body.appendChild(neige);setTimeout(()=>neige.remove(),reste)}}
-/* Feu d'artifice du 1er janvier 2027 (heure de Paris), à la place de la neige. Test : ajouter ?test-feu à l'adresse. */
+/* Feu d'artifice du 1er janvier 2027 (heure de Paris), à la place de la neige : ciel de nuit, fusées, « 2027 » écrit en étincelles.
+   Une fois par visite, toucher l'écran pour passer. Test : ajouter ?test-feu à l'adresse. */
 {const d0=Date.parse('2027-01-01T00:00:00+01:00'),test=/[?&]test-feu/.test(location.search);
  const feu=()=>{
+  if(document.hidden||$('#modal').classList.contains('on')||$('#sv').classList.contains('on')){setTimeout(feu,600);return}
+  if(!test){try{if(sessionStorage.getItem('p27feu'))return;sessionStorage.setItem('p27feu','1')}catch(e){}}
   if(RMO()){toast('Bonne année 2027 !');return}
-  const cv=document.createElement('canvas'),t=document.createElement('div');cv.className='feu';cv.setAttribute('aria-hidden','true');t.className='feu-txt';t.setAttribute('role','status');document.body.append(cv,t);t.textContent='Bonne année 2027';
-  const r=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*r;cv.height=H*r;const x=cv.getContext('2d');x.scale(r,r);
-  const cs=['#2b35ff','#ff3d55','#e3a21a','#22c55e','#e0628d','#8b5cf6'];let P=[],prochain=0,debut=null,avant=0;
-  const pas=ts=>{if(debut===null){debut=ts;avant=ts}const age=ts-debut,k=Math.min(3,(ts-avant)/16.7);avant=ts;
-    if(age<6500&&age>=prochain){prochain=age+380;const cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.4),c=cs[Math.floor(Math.random()*cs.length)],v=2.4+Math.random()*2;
-      for(let i=0;i<44;i++){const a=i/44*Math.PI*2,s=v*(.55+Math.random()*.55);P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c,v:1})}}
-    x.clearRect(0,0,W,H);
-    P=P.filter(p=>p.v>0);P.forEach(p=>{p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.035*k;p.vx*=Math.pow(.98,k);p.v-=.012*k;x.globalAlpha=Math.max(0,p.v);x.strokeStyle=p.c;x.lineWidth=2.5;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*3,p.y-p.vy*3);x.stroke()});
-    if(age<8500)requestAnimationFrame(pas);else{cv.remove();t.remove()}};
-  requestAnimationFrame(pas);
+  const W=innerWidth,H=innerHeight,r=Math.min(devicePixelRatio||1,2),fs=Math.min(W*.34,H*.24,220),cy=H*.45,jours=Math.round((ELECTION-today)/864e5);
+  const o=document.createElement('div');o.className='feu';
+  o.innerHTML=`<canvas aria-hidden="true"></canvas><div role="status" aria-label="Bonne année 2027"><p class="feu-haut">Bonne année&nbsp;!</p>${jours>0?`<p class="feu-bas">J-${jours} avant le 1er tour</p>`:''}</div><button type="button" class="feu-x">Passer</button>`;
+  document.body.appendChild(o);
+  o.querySelector('.feu-haut').style.bottom=(H-cy+fs*.55)+'px';const bas=o.querySelector('.feu-bas');if(bas)bas.style.top=(cy+fs*.55)+'px';
+  const cv=o.querySelector('canvas');cv.width=W*r;cv.height=H*r;const x=cv.getContext('2d');x.scale(r,r);
+  let fin=false,t0=null,avant=0;
+  const touche=e=>{if(e.key==='Escape')fermer()},fermer=()=>{if(fin)return;fin=true;o.classList.add('out');removeEventListener('keydown',touche);setTimeout(()=>o.remove(),650)};
+  o.onclick=fermer;addEventListener('keydown',touche);
+  const cs=['#ffd166','#ffffff','#7c86ff','#ff5d73','#3ddc97','#ff8fc7','#b18cff'];
+  const spr=cs.map(c=>{const s=document.createElement('canvas');s.width=s.height=32;const g=s.getContext('2d'),d=g.createRadialGradient(16,16,0,16,16,16);d.addColorStop(0,'#ffffff');d.addColorStop(.18,c);d.addColorStop(.42,c+'55');d.addColorStop(1,c+'00');g.fillStyle=d;g.fillRect(0,0,32,32);return s});
+  const point=(X,Y,t,i,al)=>{x.globalAlpha=al;x.drawImage(spr[i],X-t/2,Y-t/2,t,t)};
+  /* Les points qui dessinent « 2027 » : on l'écrit hors écran et on relève les pixels */
+  const pas2=Math.max(4,Math.round(fs/30)),L=[];
+  {const m=document.createElement('canvas');m.width=W;m.height=Math.ceil(fs*1.3);const g=m.getContext('2d');g.font=`800 ${fs}px Jakarta,system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('2027',W/2,m.height/2);const d=g.getImageData(0,0,m.width,m.height).data;
+   for(let Y=0;Y<m.height;Y+=pas2)for(let X=0;X<m.width;X+=pas2)if(d[(Y*m.width+X)*4+3]>128){const a=Math.random()*6.283,R=Math.max(W,H)*(.15+Math.random()*.35);
+     L.push({tx:X,ty:cy-m.height/2+Y,sx:W/2+Math.cos(a)*R,sy:cy+Math.sin(a)*R,d:Math.random()*450,i:Math.random()<.92?0:1,ph:Math.random()*6.283})}}
+  /* Les tirs : [instant en ms, position en largeur, en hauteur, couleur, forme] */
+  const tirs=[[100,.3,.28,2,'boule'],[450,.74,.2,3,'anneau'],[850,.5,.16,0,'saule'],[1250,.2,.55,4,'double'],[1600,.8,.5,6,'boule'],[3300,.18,.18,5,'anneau'],[3900,.82,.74,2,'boule'],[4600,.22,.77,0,'double'],[5200,.78,.17,4,'boule'],
+    [6100,.2,.28,3,'double'],[6250,.8,.24,2,'double'],[6400,.5,.15,0,'saule'],[6700,.32,.66,4,'boule'],[6850,.7,.62,5,'boule'],[7100,.5,.4,6,'anneau']];
+  let F=[],P=[],eclate=false;
+  const boum=(X,Y,i,forme)=>{const n=forme==='anneau'?44:forme==='saule'?64:76,v=Math.min(W,600)/105*(.9+Math.random()*.3);
+    for(let k=0;k<n;k++){const a=k/n*6.283+(forme==='anneau'?0:Math.random()*.25),s=forme==='anneau'?v:v*(forme==='saule'?.25+Math.random()*.6:.15+Math.sqrt(Math.random()));
+      P.push({x:X,y:Y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,i:forme==='saule'?0:forme==='double'&&k%2?1:i,v:1,d:forme==='saule'?.007:.013+Math.random()*.007,g:forme==='saule'?.028:.04,t:forme==='saule'?9:12})}};
+  const etoiles=Array.from({length:60},()=>[Math.random()*W,Math.random()*H*.85,Math.random()*6.283]);
+  const image=ts=>{if(fin)return;if(t0===null)t0=avant=ts;const age=ts-t0,k=Math.min(3,(ts-avant)/16.7);avant=ts;
+    x.globalCompositeOperation='destination-out';x.globalAlpha=1;x.fillStyle=`rgba(0,0,0,${1-Math.pow(.74,k)})`;x.fillRect(0,0,W,H);x.globalCompositeOperation='lighter';
+    etoiles.forEach(([X,Y,ph])=>point(X,Y,5,1,.12+.1*Math.sin(age/400+ph)));
+    while(tirs.length&&age>=tirs[0][0]){const[,fx,fy,i,forme]=tirs.shift();F.push({x0:W*fx+(Math.random()-.5)*80,x1:W*fx,y1:H*fy,t:0,dur:600+Math.random()*200,i,forme})}
+    F=F.filter(f=>{f.t+=k*16.7;const u=Math.min(1,f.t/f.dur),e=1-(1-u)*(1-u),X=f.x0+(f.x1-f.x0)*e,Y=H+10+(f.y1-H-10)*e;point(X,Y,11,0,1);if(u<1)return true;boum(f.x1,f.y1,f.i,f.forme);return false});
+    P=P.filter(p=>p.v>0);P.forEach(p=>{p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=p.g*k;p.vx*=Math.pow(.975,k);p.vy*=Math.pow(.975,k);p.v-=p.d*k;point(p.x,p.y,p.t*(.5+p.v*.5),p.i,Math.max(0,p.v)*(p.v<.45?.5+Math.random()*.5:1))});
+    if(age>=2200&&age<6000)L.forEach(p=>{const u=Math.min(1,Math.max(0,(age-2200-p.d)/900));if(!u)return;const e=1-Math.pow(1-u,3);point(p.sx+(p.tx-p.sx)*e,p.sy+(p.ty-p.sy)*e,pas2*2.3,p.i,u*(.2+.17*Math.sin(age/110+p.ph)))});
+    if(age>=6000&&!eclate){eclate=true;L.forEach(p=>{const a=Math.atan2(p.ty-cy,p.tx-W/2)+(Math.random()-.5),s=1+Math.random()*4;P.push({x:p.tx,y:p.ty,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,i:p.i,v:.8,d:.01+Math.random()*.012,g:.06,t:pas2*2.4})})}
+    if(age>=2900)o.classList.add('on');
+    if(age<9300)requestAnimationFrame(image);else fermer()};
+  requestAnimationFrame(image);
  };
  const now=Date.now();
  if(test||(now>=d0&&now<d0+864e5))setTimeout(feu,700);else if(now<d0&&d0-now<2e9)setTimeout(feu,d0-now)}

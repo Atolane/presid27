@@ -1073,10 +1073,17 @@ details.step[open],.macc[open],.faq details[open],.why2[open]{box-shadow:var(--s
 .chk label{display:flex;align-items:center;gap:12px;min-height:32px;font-weight:700;cursor:pointer}
 .chk input{width:24px;height:24px;flex:none;accent-color:var(--blue)}
 .chk p{margin:4px 0 0 36px}
-.feu{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
-.feu-txt{position:fixed;left:50%;top:28%;transform:translateX(-50%);z-index:61;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);padding:14px 22px;border-radius:999px;background:var(--card);border:1px solid var(--line2);box-shadow:var(--sh3);text-align:center;font:800 clamp(24px,7vw,44px)/1.15 var(--ft);color:var(--ink)}
+.feu{position:fixed;inset:0;z-index:60;overflow:hidden;cursor:pointer;color:#fff;text-align:center;background:radial-gradient(120% 90% at 50% 100%,#232a6e,#0e1033 55%,#070818);animation:feu-in .45s ease backwards;transition:opacity .6s}
+.feu.out{opacity:0;pointer-events:none}
+.feu canvas{position:absolute;inset:0;width:100%;height:100%}
+.feu p{position:absolute;left:16px;right:16px;margin:0;font-family:var(--ft);font-weight:800;text-shadow:0 2px 18px rgba(0,0,0,.65);opacity:0;transform:translateY(12px) scale(.94);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1.35)}
+.feu.on p{opacity:1;transform:none}
+.feu-haut{font-size:clamp(30px,9.5vw,60px);line-height:1.15}
+.feu-bas{font-size:clamp(17px,4.8vw,25px);color:#ffd166}
+.feu-x{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:44px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font:700 15px var(--ft);cursor:pointer}
+@keyframes feu-in{from{opacity:0}}
 @media(max-height:700px){.wg{grid-template-columns:repeat(var(--n),minmax(0,40px))}.wc{font-size:18px}.kk{height:44px}}
-@media print{.feu,.feu-txt{display:none}}
+@media print{.feu{display:none}}
 
 /* Vidéos des actus : rien ne se charge avant l'accord */
 .vid{margin:20px 0}
