@@ -12,7 +12,7 @@ const ROOT=path.join(__dirname,'..'),SITE='https://laprez27.fr';
 const esc=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const noPoll=t=>String(t||'').split(/(?<=[.!?])\s+/).filter(x=>!D.POLLRX.test(x)).join(' ');
 const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
-const upd=new Date(D.UPDATED),updTxt=upd.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'});
+const upd=new Date(D.UPDATED),updTxt=upd.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'}).replace(/^1 /,'1er ');
 const ini=n=>n.split(/\s+/).filter(w=>/^[A-ZÉÈ]/.test(w)).map(w=>w[0]).slice(0,2).join(''); /* comme l'appli */
 /* Texte blanc ou encre sur la couleur de la famille, selon le contraste (comme l'appli) */
 const onCol=h=>{const L=x=>{const v=parseInt(x,16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)},m=h.replace('#','');return 1.05/(.2126*L(m.slice(0,2))+.7152*L(m.slice(2,4))+.0722*L(m.slice(4,6))+.05)>=4.5?'#fff':'#0e1033'};
