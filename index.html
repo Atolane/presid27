@@ -407,7 +407,7 @@
 <script>
 {
 /* ======================= DONNÉES (à mettre à jour) ======================= */
-const UPDATED = '2027-01-01T06:15'; /* date et heure de la dernière mise à jour, heure de Paris */
+const UPDATED = '2027-01-02T13:28'; /* date et heure de la dernière mise à jour, heure de Paris */
 const ELECTION = new Date(2027,3,11); /* 1er tour (le mois commence à 0 : 3 = avril) */
 const ELECTION2 = new Date(2027,3,25); /* 2nd tour */
 const BLOCS = {eg:['Extrême gauche','#8e1b2e'],g:['Gauche','#e0628d'],c:['Centre','#e3a21a'],d:['Droite','#3a6fd8'],ed:['Extrême droite','#5a45c8'],x:['Non classés','#6b6f8f']};
@@ -707,7 +707,7 @@ const Q = [
 const AGG = [
  ['Sondax','31 déc.',31.3,18.0,16.4,'https://sondax.fr/'],
  ['PrésiTracker','21 déc.',32.6,18.3,17.4,'https://presitracker.fr/'],
- ['Votons','31 déc.',30.8,17.7,14.9,'https://votons-2027.fr/sondages'],
+ ['Votons','2 janv.',30.7,17.7,15.0,'https://votons-2027.fr/sondages'],
 ];
 /* Fiches techniques des sondages repris (obligatoire : institut, commanditaire, dates, échantillon, marge d'erreur).
    me = marge d'erreur ; quand l'institut ne la publie pas, elle est calculée par référence à la méthode aléatoire (calc:1). */
@@ -866,10 +866,18 @@ const GLOSS = [
  ['Inéligibilité','Interdiction, décidée par un juge, de se présenter à une élection pendant une durée donnée.'],
 ];
 const NEWS = [
+{id:"refere-fausses-infos-presidentielle",d:'2027-01-01',g:"Élection",h:"Fausses infos : un juge peut désormais être saisi en urgence",
+ t:"Depuis le 1er janvier, comme avant chaque présidentielle, une procédure d'urgence est ouverte contre la désinformation électorale. Le juge des référés peut être saisi par le procureur, un candidat ou un parti quand des affirmations fausses ou trompeuses, capables de fausser le vote, sont diffusées en ligne de façon massive et artificielle ou automatisée. Il doit se prononcer dans les 48 heures et peut ordonner de faire cesser la diffusion.",
+ w:"Tu vas voir passer beaucoup de contenus sur les candidats d'ici avril. Cette procédure ne vérifie pas tout : avant de partager, regarde d'où vient l'information.",
+ s:[["Toute l'Europe, le calendrier de la présidentielle","https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-calendrier-dates-inscription-candidats-vote/"],["CNEWS, le calendrier du scrutin","https://www.cnews.fr/france/2026-12-27/presidentielle-2027-voici-le-nouveau-calendrier-du-scrutin-1916899"],["Vie publique, les référés contre les fausses informations","https://www.vie-publique.fr/loi/304122-ingerences-etrangeres-ingerences-electorales-projet-de-loi-nunez"]]},
+{id:"ce-qui-change-janvier-2027",d:'2027-01-01',g:"Pouvoir d'achat",h:"1er janvier : ce qui change pour ton budget",
+ t:"Les APL et la prime d'activité sont gelées en 2027. Le prix repère du gaz augmente de 3,9 %, la lettre verte passe de 1,52 € à 1,67 € et les tarifs des transports changent en Île-de-France. Certains remboursements de santé baissent et de nouvelles règles s'appliquent aux aides au logement en cas de loyer impayé. Les chèques énergie 2027 partent à partir de janvier. Le Smic ne bouge pas : il a déjà été relevé au 1er décembre, à 12,51 € brut de l'heure.",
+ w:"Un gel veut dire que le barème de ces aides n'est pas relevé cette année, même si des prix montent. Si tu touches les APL ou la prime d'activité, prévois-le dans ton budget.",
+ s:[["Service-public.fr, ce qui change en janvier","https://www.service-public.gouv.fr/particuliers/actualites/A18706"],["franceinfo, ce qui change en janvier","https://www.franceinfo.fr/economie/pouvoir-achat/thermostat-obligatoire-dans-les-logements-neufs-hausse-du-prix-du-gaz-revalorisation-des-pensions-de-retraite-ce-qui-change-en-janvier_8338436.html"],["Ouest-France, gaz, loyers impayés et timbre","https://www.ouest-france.fr/economie/consommation/prix-du-gaz-loyers-impayes-prix-du-timbre-et-des-colis-carte-dinvalidite-ce-qui-change-a-partir-du-1er-janvier-2027-2667d1de-fde4-11f1-83ca-55352d6cd7ec"],["France 3, santé et gaz au 1er janvier","https://france3-regions.franceinfo.fr/centre-val-de-loire/cigarettes-impots-remboursement-par-l-assurance-maladie-prix-du-gaz-ce-qui-change-au-1er-janvier-2027-3473732.html"]]},
 {id:"voeux-candidats-2027",d:'2026-12-31',g:"Campagne",h:"Nouvel an : les vœux des candidats pour 2027",
- t:"Jeudi 31 décembre, plusieurs candidats ont adressé leurs vœux. Par ordre alphabétique : Gabriel Attal (Renaissance) demande « Et si en 2027 les choses se passaient bien ? » et appelle à faire mentir les prévisions les plus sombres. Raphaël Glucksmann (PS et Place publique) défend une « France libre », dans une vidéo générée par intelligence artificielle. Marine Le Pen (RN) juge que « le moment des choix arrive » et souhaite une année de renouveau. David Lisnard (Nouvelle Énergie) espère que 2027 marque le début du redressement. Jean-Luc Mélenchon (LFI) publie une rétrospective avec ces mots : « Hâte de 2027 ? ». Édouard Philippe (Horizons) s'engage à « défendre la République » et à « rassembler les Français », avec un programme d'« ordre » et de « progrès ». Natacha Polony souhaite que le pays retrouve confiance. Fabien Roussel (PCF) rappelle que le vote pèsera sur les salaires, les retraites et les services publics. Dominique de Villepin souhaite la paix, la justice, l'égalité et la fraternité. François Hollande, qui n'est pas candidat à ce stade, a aussi publié les siens. Nous n'avons pas trouvé de compte rendu des vœux des autres candidats, dont Bruno Retailleau et Éric Zemmour.",
+ t:"Jeudi 31 décembre, plusieurs candidats ont adressé leurs vœux. Par ordre alphabétique : Gabriel Attal (Renaissance) demande « Et si en 2027 les choses se passaient bien ? » et appelle à faire mentir les prévisions les plus sombres. Raphaël Glucksmann (PS et Place publique) défend une « France libre », dans une vidéo générée par intelligence artificielle. Marine Le Pen (RN) juge que « le moment des choix arrive » et souhaite une année de renouveau. David Lisnard (Nouvelle Énergie) espère que 2027 marque le début du redressement. Jean-Luc Mélenchon (LFI) publie une rétrospective avec ces mots : « Hâte de 2027 ? ». Édouard Philippe (Horizons) s'engage à « défendre la République » et à « rassembler les Français », avec un programme d'« ordre » et de « progrès ». Natacha Polony souhaite que le pays retrouve confiance. Fabien Roussel (PCF) rappelle que le vote pèsera sur les salaires, les retraites et les services publics. Dominique de Villepin souhaite la paix, la justice, l'égalité et la fraternité. François Hollande, qui n'est pas candidat à ce stade, a aussi publié les siens. Éric Zemmour (Reconquête) dit entrer en 2027 « plein d'espoir » et veut une « France fière d'elle-même » (ajouté le 2 janvier). Nous n'avons pas pu vérifier le message de Bruno Retailleau.",
  w:"Ces messages donnent le ton de la dernière ligne droite : le 1er tour a lieu le 11 avril, le second le 25. Un vœu n'est pas un programme : pour comparer les propositions, va voir la rubrique Positions.",
- s:[["franceinfo, les vœux du 31 décembre", "https://www.franceinfo.fr/monde/nouvel-an-2026/direct-nouvel-an-la-republique-des-kiribati-et-la-nouvelle-zelande-parmi-les-premiers-pays-a-avoir-bascule-en-2027_8351315.html"], ["franceinfo, le fil en direct (page qui évolue)", "https://www.franceinfo.fr/en-direct/"], ["Sud Radio, les vœux des candidats", "https://www.sudradio.fr/sud-radio/hate-de-2027-avec-melenchon-hollande-dans-la-place-les-voeux-des-candidats-en-vue-de-la-presidentielle"], ["Europe 1, les vœux de Marine Le Pen", "https://www.europe1.fr/politique/le-moment-des-choix-arrive-marine-le-pen-forme-des-voeux-desperance-a-100-jours-de-la-presidentielle-1266850"]]},
+ s:[["franceinfo, les vœux des candidats","https://www.franceinfo.fr/elections/entre-critiques-d-emmanuel-macron-ambitions-et-promesses-de-renouveau-les-candidats-a-l-election-presidentielle-adressent-leurs-v-ux-pour-2027_8352263.html"],["franceinfo, les vœux du 31 décembre", "https://www.franceinfo.fr/monde/nouvel-an-2026/direct-nouvel-an-la-republique-des-kiribati-et-la-nouvelle-zelande-parmi-les-premiers-pays-a-avoir-bascule-en-2027_8351315.html"], ["franceinfo, le fil en direct (page qui évolue)", "https://www.franceinfo.fr/en-direct/"], ["Sud Radio, les vœux des candidats", "https://www.sudradio.fr/sud-radio/hate-de-2027-avec-melenchon-hollande-dans-la-place-les-voeux-des-candidats-en-vue-de-la-presidentielle"], ["Europe 1, les vœux de Marine Le Pen", "https://www.europe1.fr/politique/le-moment-des-choix-arrive-marine-le-pen-forme-des-voeux-desperance-a-100-jours-de-la-presidentielle-1266850"]]},
 {id:"macron-derniers-voeux",d:'2026-12-31',g:"Politique",h:"Les derniers vœux d'Emmanuel Macron",
  t:"Jeudi soir, Emmanuel Macron a présenté ses dixièmes et derniers vœux de président. Pas d'annonce : il a surtout défendu son bilan, assurant avoir « rendu la France plus forte » tout en reconnaissant n'avoir pas tout réussi. Il a appelé à l'unité, redit son soutien à l'Ukraine jusqu'à la fin de son mandat, qualifié le vote d'« acte de résistance » et promis de lutter contre les ingérences et les manipulations pendant la campagne. « Le temps passera, l'Histoire jugera », a-t-il dit. Jean-Luc Mélenchon, Fabien Roussel et l'eurodéputé LR François-Xavier Bellamy ont critiqué l'intervention ; un député Horizons en a salué le ton.",
  w:"Son mandat s'achève en mai et il ne peut pas se représenter en 2027 : ton vote d'avril désignera la personne qui lui succédera.",
@@ -1013,19 +1021,18 @@ const NEWS = [
 ];
 /* Bandeau défilant : 4 à 5 titres très courts (moins de 55 caractères), les plus importants du moment */
 const TICKER = [
- ["Parlement", "Budget 2027 validé et promulgué", "#actu-budgets-2027-valides-promulgues"],
- ["Jeunesse", "APL : 80 000 étudiants pourraient la perdre", "#actu-apl-80000-etudiants"],
- ["Campagne", "Les vœux des candidats pour 2027", "#actu-voeux-candidats-2027"],
- ["Politique", "Macron présente ses derniers vœux", "#actu-macron-derniers-voeux"],
- ["Politique", "Cuba : Trump s'en prend à Macron", "#actu-trump-repond-macron-cuba"]
+["Élection","Fausses infos : un juge peut être saisi en urgence","#actu-refere-fausses-infos-presidentielle"],
+["Pouvoir d'achat","1er janvier : ce qui change pour ton budget","#actu-ce-qui-change-janvier-2027"],
+["Campagne","Les vœux des candidats pour 2027","#actu-voeux-candidats-2027"],
+["Parlement","Budget 2027 validé et promulgué","#actu-budgets-2027-valides-promulgues"],
+["Jeunesse","APL : 80 000 étudiants pourraient la perdre","#actu-apl-80000-etudiants"]
 ]
 /* STORY : n = id d'une actu de NEWS (le bouton « Voir plus » ouvre sa page) ; sinon go = rubrique */
-const STORY = {d:'2027-01-01', slides:[
- {"k": "Vendredi 1er janvier", "h": "J-100 avant le 1er tour", "t": "Bonne année ! Ton point présidentielle en 30 secondes. Tape à droite pour avancer, à gauche pour revenir.", "bg": "#2b35ff"},
- {"k": "Budget", "h": "2027 a son budget", "t": "Validé pour l'essentiel par le Conseil constitutionnel, puis promulgué. Les APL sont gelées cette année.", "bg": "#0e1033", "n": "budgets-2027-valides-promulgues"},
- {"k": "Jeunesse", "h": "APL ou avantage fiscal", "t": "À la rentrée 2027, environ 80 000 étudiants pourraient ne plus toucher l'aide au logement. Vérifie si tu es concerné·e.", "bg": "#c2456e", "n": "apl-80000-etudiants"},
- {"k": "Campagne", "h": "Les vœux des candidats", "t": "Renouveau, redressement, rassemblement, paix : chacun donne le ton des 100 derniers jours.", "bg": "#2b35ff", "n": "voeux-candidats-2027"},
- {"k": "Élysée", "h": "Les adieux de Macron", "t": "Pour ses derniers vœux, il défend son bilan et présente le vote comme un « acte de résistance ».", "bg": "#0e1033", "n": "macron-derniers-voeux"},
+const STORY = {d:'2027-01-02', slides:[
+ {k:"Samedi 2 janvier",h:"J-99 avant le 1er tour",t:"Ton point présidentielle en 30 secondes. Tape à droite pour avancer, à gauche pour revenir.",bg:"#2b35ff"},
+ {k:"Élection",h:"Un juge contre les fausses infos",t:"Depuis le 1er janvier, il peut être saisi en urgence contre une diffusion massive et artificielle.",bg:"#0e1033",n:"refere-fausses-infos-presidentielle"},
+ {k:"Ton budget",h:"Ce qui change au 1er janvier",t:"APL et prime d'activité gelées, gaz et timbre plus chers, Smic inchangé.",bg:"#c2456e",n:"ce-qui-change-janvier-2027"},
+ {k:"Campagne",h:"Les vœux des candidats",t:"Renouveau, redressement, rassemblement, paix : chacun donne le ton des derniers mois.",bg:"#2b35ff",n:"voeux-candidats-2027"},
  {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"53 affirmations, cinq minutes, et tu sais quels candidats pensent comme toi.",bg:'#c2456e',go:'#match',cta:"Faire le Match"},
 ]};
 /* Ce que ça change pour toi : mesures par profil et par candidat (absent = rien de précis trouvé) */
