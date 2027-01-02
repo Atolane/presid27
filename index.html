@@ -407,7 +407,7 @@
 <script>
 {
 /* ======================= DONNÉES (à mettre à jour) ======================= */
-const UPDATED = '2027-01-02T13:28'; /* date et heure de la dernière mise à jour, heure de Paris */
+const UPDATED = '2027-01-02T13:33'; /* date et heure de la dernière mise à jour, heure de Paris */
 const ELECTION = new Date(2027,3,11); /* 1er tour (le mois commence à 0 : 3 = avril) */
 const ELECTION2 = new Date(2027,3,25); /* 2nd tour */
 const BLOCS = {eg:['Extrême gauche','#8e1b2e'],g:['Gauche','#e0628d'],c:['Centre','#e3a21a'],d:['Droite','#3a6fd8'],ed:['Extrême droite','#5a45c8'],x:['Non classés','#6b6f8f']};
@@ -866,6 +866,10 @@ const GLOSS = [
  ['Inéligibilité','Interdiction, décidée par un juge, de se présenter à une élection pendant une durée donnée.'],
 ];
 const NEWS = [
+{id:"fasquelle-rallie-lisnard",d:'2027-01-02',g:"Campagne",h:"Le trésorier de campagne de Retailleau rallie Lisnard",
+ t:"Samedi 2 janvier, Daniel Fasquelle, maire du Touquet et trésorier de la campagne de Bruno Retailleau, a appelé le candidat des Républicains à s'engager aux côtés de David Lisnard (Nouvelle Énergie). « Mon devoir d'homme de droite est d'aider David Lisnard à gagner », dit-il. Bruno Retailleau a été désigné candidat par les militants LR en avril 2026.",
+ w:"Plusieurs candidats de droite s'adressent aux mêmes électeurs. Les soutiens des prochaines semaines diront s'ils se regroupent avant le 1er tour du 11 avril.",
+ s:[["CNEWS, l'annonce de Daniel Fasquelle","https://www.cnews.fr/france/2027-01-02/je-prends-mes-responsabilites-le-tresorier-de-campagne-de-bruno-retailleau"],["franceinfo, les candidats déclarés","https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html"]]},
 {id:"refere-fausses-infos-presidentielle",d:'2027-01-01',g:"Élection",h:"Fausses infos : un juge peut désormais être saisi en urgence",
  t:"Depuis le 1er janvier, comme avant chaque présidentielle, une procédure d'urgence est ouverte contre la désinformation électorale. Le juge des référés peut être saisi par le procureur, un candidat ou un parti quand des affirmations fausses ou trompeuses, capables de fausser le vote, sont diffusées en ligne de façon massive et artificielle ou automatisée. Il doit se prononcer dans les 48 heures et peut ordonner de faire cesser la diffusion.",
  w:"Tu vas voir passer beaucoup de contenus sur les candidats d'ici avril. Cette procédure ne vérifie pas tout : avant de partager, regarde d'où vient l'information.",
@@ -873,7 +877,12 @@ const NEWS = [
 {id:"ce-qui-change-janvier-2027",d:'2027-01-01',g:"Pouvoir d'achat",h:"1er janvier : ce qui change pour ton budget",
  t:"Les APL et la prime d'activité sont gelées en 2027. Le prix repère du gaz augmente de 3,9 %, la lettre verte passe de 1,52 € à 1,67 € et les tarifs des transports changent en Île-de-France. Certains remboursements de santé baissent et de nouvelles règles s'appliquent aux aides au logement en cas de loyer impayé. Les chèques énergie 2027 partent à partir de janvier. Le Smic ne bouge pas : il a déjà été relevé au 1er décembre, à 12,51 € brut de l'heure.",
  w:"Un gel veut dire que le barème de ces aides n'est pas relevé cette année, même si des prix montent. Si tu touches les APL ou la prime d'activité, prévois-le dans ton budget.",
+ v:["kdTdUX2LTjY","TF1 INFO","Ce qui coûtera plus cher en 2027"],
  s:[["Service-public.fr, ce qui change en janvier","https://www.service-public.gouv.fr/particuliers/actualites/A18706"],["franceinfo, ce qui change en janvier","https://www.franceinfo.fr/economie/pouvoir-achat/thermostat-obligatoire-dans-les-logements-neufs-hausse-du-prix-du-gaz-revalorisation-des-pensions-de-retraite-ce-qui-change-en-janvier_8338436.html"],["Ouest-France, gaz, loyers impayés et timbre","https://www.ouest-france.fr/economie/consommation/prix-du-gaz-loyers-impayes-prix-du-timbre-et-des-colis-carte-dinvalidite-ce-qui-change-a-partir-du-1er-janvier-2027-2667d1de-fde4-11f1-83ca-55352d6cd7ec"],["France 3, santé et gaz au 1er janvier","https://france3-regions.franceinfo.fr/centre-val-de-loire/cigarettes-impots-remboursement-par-l-assurance-maladie-prix-du-gaz-ce-qui-change-au-1er-janvier-2027-3473732.html"]]},
+{id:"lecornu-prochain-quinquennat",d:'2026-12-31',g:"Politique",h:"Lecornu : le pire quinquennat pourrait être « le prochain »",
+ t:"Depuis la Guyane, où il passait le réveillon auprès de militaires, le Premier ministre Sébastien Lecornu s'est exprimé pour la première fois sur la présidentielle. Défendant le bilan d'Emmanuel Macron, il a déclaré : « Il est possible que le pire quinquennat de la Ve République soit le prochain. » Début décembre, Édouard Philippe, candidat et ancien Premier ministre d'Emmanuel Macron, avait jugé que le second quinquennat était le plus raté de la Ve République.",
+ w:"Ce sont des jugements politiques, pas des faits. Le bilan des dix dernières années sera l'un des sujets de la campagne.",
+ s:[["franceinfo, Lecornu depuis la Guyane","https://www.franceinfo.fr/elections/il-est-possible-que-le-pire-quinquennat-de-la-ve-republique-soit-le-prochain-depuis-la-guyane-sebastien-lecornu-defend-le-bilan-d-emmanuel-macron_8352197.html"]]},
 {id:"voeux-candidats-2027",d:'2026-12-31',g:"Campagne",h:"Nouvel an : les vœux des candidats pour 2027",
  t:"Jeudi 31 décembre, plusieurs candidats ont adressé leurs vœux. Par ordre alphabétique : Gabriel Attal (Renaissance) demande « Et si en 2027 les choses se passaient bien ? » et appelle à faire mentir les prévisions les plus sombres. Raphaël Glucksmann (PS et Place publique) défend une « France libre », dans une vidéo générée par intelligence artificielle. Marine Le Pen (RN) juge que « le moment des choix arrive » et souhaite une année de renouveau. David Lisnard (Nouvelle Énergie) espère que 2027 marque le début du redressement. Jean-Luc Mélenchon (LFI) publie une rétrospective avec ces mots : « Hâte de 2027 ? ». Édouard Philippe (Horizons) s'engage à « défendre la République » et à « rassembler les Français », avec un programme d'« ordre » et de « progrès ». Natacha Polony souhaite que le pays retrouve confiance. Fabien Roussel (PCF) rappelle que le vote pèsera sur les salaires, les retraites et les services publics. Dominique de Villepin souhaite la paix, la justice, l'égalité et la fraternité. François Hollande, qui n'est pas candidat à ce stade, a aussi publié les siens. Éric Zemmour (Reconquête) dit entrer en 2027 « plein d'espoir » et veut une « France fière d'elle-même » (ajouté le 2 janvier). Nous n'avons pas pu vérifier le message de Bruno Retailleau.",
  w:"Ces messages donnent le ton de la dernière ligne droite : le 1er tour a lieu le 11 avril, le second le 25. Un vœu n'est pas un programme : pour comparer les propositions, va voir la rubrique Positions.",
@@ -1021,18 +1030,19 @@ const NEWS = [
 ];
 /* Bandeau défilant : 4 à 5 titres très courts (moins de 55 caractères), les plus importants du moment */
 const TICKER = [
+["Campagne","Le trésorier de Retailleau rallie Lisnard","#actu-fasquelle-rallie-lisnard"],
 ["Élection","Fausses infos : un juge peut être saisi en urgence","#actu-refere-fausses-infos-presidentielle"],
 ["Pouvoir d'achat","1er janvier : ce qui change pour ton budget","#actu-ce-qui-change-janvier-2027"],
-["Campagne","Les vœux des candidats pour 2027","#actu-voeux-candidats-2027"],
-["Parlement","Budget 2027 validé et promulgué","#actu-budgets-2027-valides-promulgues"],
-["Jeunesse","APL : 80 000 étudiants pourraient la perdre","#actu-apl-80000-etudiants"]
+["Politique","Lecornu met en garde sur le prochain quinquennat","#actu-lecornu-prochain-quinquennat"],
+["Campagne","Les vœux des candidats pour 2027","#actu-voeux-candidats-2027"]
 ]
 /* STORY : n = id d'une actu de NEWS (le bouton « Voir plus » ouvre sa page) ; sinon go = rubrique */
 const STORY = {d:'2027-01-02', slides:[
  {k:"Samedi 2 janvier",h:"J-99 avant le 1er tour",t:"Ton point présidentielle en 30 secondes. Tape à droite pour avancer, à gauche pour revenir.",bg:"#2b35ff"},
+ {k:"Campagne",h:"Un ralliement à droite",t:"Le trésorier de campagne de Bruno Retailleau rejoint David Lisnard.",bg:"#c2456e",n:"fasquelle-rallie-lisnard"},
  {k:"Élection",h:"Un juge contre les fausses infos",t:"Depuis le 1er janvier, il peut être saisi en urgence contre une diffusion massive et artificielle.",bg:"#0e1033",n:"refere-fausses-infos-presidentielle"},
  {k:"Ton budget",h:"Ce qui change au 1er janvier",t:"APL et prime d'activité gelées, gaz et timbre plus chers, Smic inchangé.",bg:"#c2456e",n:"ce-qui-change-janvier-2027"},
- {k:"Campagne",h:"Les vœux des candidats",t:"Renouveau, redressement, rassemblement, paix : chacun donne le ton des derniers mois.",bg:"#2b35ff",n:"voeux-candidats-2027"},
+ {k:"Élysée",h:"Lecornu parle de 2027",t:"Pour le Premier ministre, le « pire quinquennat » pourrait être le prochain.",bg:"#2b35ff",n:"lecornu-prochain-quinquennat"},
  {k:"À toi de jouer",h:"De qui es-tu le plus proche ?",t:"53 affirmations, cinq minutes, et tu sais quels candidats pensent comme toi.",bg:'#c2456e',go:'#match',cta:"Faire le Match"},
 ]};
 /* Ce que ça change pour toi : mesures par profil et par candidat (absent = rien de précis trouvé) */
